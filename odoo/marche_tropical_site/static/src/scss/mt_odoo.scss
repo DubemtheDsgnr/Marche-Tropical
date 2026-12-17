@@ -1,0 +1,122 @@
+// Marché Tropical: brand layer over Odoo's own header, shop, cart and checkout.
+// The redesign's sections (inside .mt) are styled by mt_sections.scss.
+
+$mt-or: #FF6500;
+$mt-or-d: #E35A00;
+$mt-gr: #0F6D1E;
+$mt-gr-d: #0A4A15;
+$mt-ink: #16201A;
+$mt-sand: #F3ECE0;
+$mt-cream: #FBF6EE;
+$mt-line: #E6E1D8;
+$mt-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+#wrapwrap {
+  font-family: $mt-font;
+  --bs-body-font-family: #{$mt-font};
+  --bs-link-color: #{$mt-gr};
+  --bs-link-hover-color: #{$mt-or-d};
+  --bs-link-color-rgb: 15, 109, 30;
+  h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-family: $mt-font; letter-spacing: -0.02em; }
+
+  // buttons everywhere on the site, Odoo's included
+  .btn-primary {
+    --bs-btn-bg: #{$mt-or}; --bs-btn-border-color: #{$mt-or}; --bs-btn-color: #fff;
+    --bs-btn-hover-bg: #{$mt-or-d}; --bs-btn-hover-border-color: #{$mt-or-d}; --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: #{$mt-or-d}; --bs-btn-active-border-color: #{$mt-or-d};
+    --bs-btn-disabled-bg: #{$mt-or}; --bs-btn-disabled-border-color: #{$mt-or};
+    border-radius: 999px; font-weight: 700;
+    background-color: $mt-or !important; border-color: $mt-or !important; color: #fff !important;
+    &:hover, &:focus, &:active, &.active { background-color: $mt-or-d !important; border-color: $mt-or-d !important; color: #fff !important; }
+  }
+  .btn-secondary, .btn-outline-primary {
+    --bs-btn-color: #{$mt-gr}; --bs-btn-border-color: #{$mt-gr};
+    --bs-btn-hover-bg: #{$mt-gr}; --bs-btn-hover-border-color: #{$mt-gr}; --bs-btn-hover-color: #fff;
+    border-radius: 999px; font-weight: 600;
+  }
+  .text-primary { color: $mt-or !important; }
+  .bg-primary { background-color: $mt-or !important; }
+  .badge.text-bg-primary, .badge.bg-primary { background-color: $mt-or !important; }
+}
+
+// ---------- header ----------
+header#top {
+  font-family: $mt-font;
+  border-bottom: 1px solid $mt-line;
+  .navbar { background: #fff !important; box-shadow: none !important; }
+  .navbar-brand img, .navbar-brand .o_header_logo { max-height: 44px; width: auto; }
+  .nav-link { font-weight: 600; color: $mt-ink; border-radius: 8px; }
+  .nav-link:hover, .nav-link.active { color: $mt-or-d; }
+  .o_wsale_my_cart .my_cart_quantity, .my_cart_quantity {
+    background: $mt-or !important; color: #fff !important; border-radius: 999px; font-weight: 800;
+  }
+  .o_searchbar_form input, .oe_search_box { border-radius: 999px !important; }
+  .btn-primary {
+    --bs-btn-bg: #{$mt-or}; --bs-btn-border-color: #{$mt-or}; --bs-btn-color: #fff;
+    --bs-btn-hover-bg: #{$mt-or-d}; --bs-btn-hover-border-color: #{$mt-or-d}; --bs-btn-hover-color: #fff;
+    background-color: $mt-or; border-color: $mt-or; color: #fff; border-radius: 999px;
+  }
+  .btn-primary { --bs-btn-bg: #{$mt-or}; --bs-btn-border-color: #{$mt-or}; --bs-btn-hover-bg: #{$mt-or-d}; --bs-btn-hover-border-color: #{$mt-or-d}; --bs-btn-color: #fff; --bs-btn-hover-color: #fff; background-color: $mt-or; border-color: $mt-or; border-radius: 999px; }
+}
+.mt-util .util-r a { color: inherit; }
+@media (max-width: 991.98px) {
+  header#top .navbar-brand img, header#top .navbar-brand .o_header_logo { max-height: 34px; }
+  .mt-util .hide-s { display: none; }
+}
+
+// ---------- shop grid ----------
+.oe_website_sale, #products_grid, .o_wsale_products_page {
+  .oe_product_cart {
+    border: 1px solid $mt-line !important; border-radius: 16px !important; overflow: hidden; background: #fff;
+    transition: box-shadow .2s ease, transform .2s ease;
+    &:hover { box-shadow: 0 10px 28px rgba(22, 32, 26, .08); transform: translateY(-2px); }
+    .oe_product_image { background: #fff; }
+    .o_wsale_products_item_title a, .o_wsale_products_item_title { color: $mt-ink; font-weight: 600; }
+    .product_price, .oe_currency_value { font-weight: 800; color: $mt-ink; }
+    .o_wsale_product_btn .btn, .a-submit { border-radius: 999px; }
+  }
+  .o_wsale_products_searchbar_form input, .o_wsale_products_main_row .form-control { border-radius: 999px; }
+  .products_header, .o_wsale_products_opt_layout { font-family: $mt-font; }
+}
+// categories sidebar and chips
+#products_grid_before, .o_wsale_offcanvas, .o_wsale_filmstip_container {
+  a.nav-link.active, .nav-link.active, .o_category_pill.active { color: #fff !important; background: $mt-gr !important; border-radius: 999px; }
+}
+
+// ---------- product page ----------
+#product_detail, .o_wsale_product_page {
+  #product_details h1, h1[itemprop='name'] { font-weight: 800; letter-spacing: -0.025em; }
+  .product_price .oe_price, .oe_price { font-weight: 800; color: $mt-ink; }
+  #add_to_cart, .o_we_buy_now, #product_detail_main .btn-primary { border-radius: 999px; padding-inline: 1.6rem; }
+  .css_quantity { border-radius: 999px; overflow: hidden; }
+}
+
+// ---------- cart and checkout ----------
+.o_website_sale_checkout, .oe_cart, #shop_cart, .o_wsale_checkout {
+  .card, .o_total_card, .o_wsale_accordion { border-radius: 16px; border-color: $mt-line; }
+  h3, h4 { font-weight: 800; }
+  .btn-primary { min-height: 46px; }
+}
+.progress-wizard .progress-wizard-step.active .progress-wizard-dot, .o_wizard_circle_active { background-color: $mt-or !important; border-color: $mt-or !important; }
+
+// ---------- footer copyright row ----------
+.o_footer_copyright { font-family: $mt-font; background: $mt-gr-d !important; color: rgba(255, 255, 255, .8) !important;
+  a { color: #fff !important; }
+}
+
+// ---------- toast for add to cart ----------
+.mt-toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 1060;
+  transform: translate(-50%, 140%); transition: transform .3s ease;
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px; max-width: Min(92vw, 460px);
+  background: #fff; color: $mt-ink; border: 1px solid $mt-line; border-left: 4px solid $mt-gr; border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(22, 32, 26, .18); font: 600 14px/1.3 $mt-font;
+  &.on { transform: translate(-50%, 0); }
+  img { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; background: #fff; }
+  a { margin-left: auto; color: $mt-gr; font-weight: 700; white-space: nowrap; }
+}
+.mt button.add.busy, .mt .mt-addall.busy { opacity: .6; cursor: progress; }
+.mt .rbuy { display: grid; gap: 8px; margin-top: 18px; }
+.mt .rprods { display: grid; gap: 10px; }
+.mt .mt-panels .prow[hidden] { display: none !important; }
+.mt [hidden] { display: none !important; }

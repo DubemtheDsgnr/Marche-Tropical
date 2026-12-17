@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- Live product cards in the redesign's markup.
+     Parameters: tids (list of product.template ids, in display order) or under (price ceiling),
+     style ('pt' tile, 'bk' bulk row, 'rprod' recipe row), meta ({"<tid>": [cut out image, kitchen, kitchen class, brand and size, kg]}). -->
+<template id="cards" name="Marché Tropical: product cards">
+  <t t-set="PT" t-value="request.env['product.template']"/>
+  <t t-if="under">
+    <t t-set="prods" t-value="PT.search([('is_published', '=', True), ('sale_ok', '=', True), ('list_price', '&lt;', under), ('list_price', '&gt;', 0)], limit=12, order='list_price asc, website_sequence asc')"/>
+  </t>
+  <t t-else="">
+    <t t-set="found" t-value="PT.search([('id', 'in', tids or []), ('is_published', '=', True), ('sale_ok', '=', True)])"/>
+    <t t-set="byid" t-value="dict((x.id, x) for x in found)"/>
+    <t t-set="prods" t-value="[byid[i] for i in (tids or []) if i in byid]"/>
+  </t>
+  <t t-set="meta" t-value="meta or {}"/>
+  <t t-foreach="prods" t-as="p">
+    <t t-set="ci" t-value="p._get_combination_info()"/>
+    <t t-set="m" t-value="meta.get(str(p.id)) or ['', '', '', '', 0]"/>
+    <t t-set="img" t-value="m[0] or ('/web/image/product.template/%s/image_512' % p.id)"/>
+    <t t-set="oos" t-value="ci.get('is_storable') and ci.get('free_qty', 1) &lt;= 0 and not ci.get('allow_out_of_stock_order')"/>
+    <t t-set="url" t-value="p.website_url"/>
+    <article t-if="style == 'pt'" class="pt">
+      <div style="position:relative">
+        <a class="im" t-att-href="url" t-att-aria-label="p.name">
+          <img t-att-src="img" alt="" loading="lazy" decoding="async"/>
+          <span t-if="m[1]" t-attf-class="kit #{m[2]}" t-out="m[1]"/>
+          <span t-if="under" class="tag">Under 2 €</span>
+        </a>
+      </div>
+      <div class="pt-b">
+        <a class="nm" t-att-href="url" t-out="p.name"/>
+        <span t-if="m[3]" class="meta" t-out="m[3]"/>
+        <div class="pt-f">
+          <div class="pr">
+            <span class="pprice" t-out="ci['price']" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+            <span t-if="m[4]" class="unit"><t t-out="ci['price'] / m[4]" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/> / kg</span>
+          </div>
+          <div class="ctl">
+            <span t-if="oos" class="oos">Out of stock</span>
+            <button t-else="" type="button" class="add" t-att-data-tid="p.id" t-att-data-vid="ci['product_id']" t-att-data-name="p.name" t-att-data-img="img"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <a t-elif="style == 'bk'" class="bk" t-att-href="url">
+      <span class="im"><img t-att-src="img" alt="" loading="lazy" decoding="async"/></span>
+      <span><b t-out="p.name"/><small t-if="m[3]" t-out="m[3]"/></span>
+      <span class="p"><t t-out="ci['price']" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/><small t-if="m[4]"><t t-out="ci['price'] / m[4]" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/> / kg</small></span>
+    </a>
+    <div t-elif="style == 'rprod'" class="rprod">
+      <a class="im" t-att-href="url" t-att-aria-label="p.name"><img t-att-src="img" alt="" loading="lazy" decoding="async"/></a>
+      <div><a class="nm" t-att-href="url" t-out="p.name"/><span class="pp" t-out="ci['price']" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/></div>
+      <div class="ctl">
+        <span t-if="oos" class="oos">Out of stock</span>
+        <button t-else="" type="button" class="add" t-att-data-tid="p.id" t-att-data-vid="ci['product_id']" t-att-data-name="p.name" t-att-data-img="img"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+      </div>
+    </div>
+  </t>
+  <p t-if="not prods" class="muted small">These products are being restocked. <a href="/shop">Browse the shop</a></p>
+</template>
+
+<!-- Recipe page: add every ingredient that is on sale and in stock, one of each. -->
+<template id="addall" name="Marché Tropical: add all ingredients">
+  <t t-set="found" t-value="request.env['product.template'].search([('id', 'in', tids or []), ('is_published', '=', True), ('sale_ok', '=', True)])"/>
+  <t t-set="items" t-value="[]"/>
+  <t t-set="total" t-value="0"/>
+  <t t-foreach="found" t-as="p">
+    <t t-set="ci" t-value="p._get_combination_info()"/>
+    <t t-if="not (ci.get('is_storable') and ci.get('free_qty', 1) &lt;= 0 and not ci.get('allow_out_of_stock_order'))">
+      <t t-set="items" t-value="items + ['%s:%s' % (p.id, ci['product_id'])]"/>
+      <t t-set="total" t-value="total + ci['price']"/>
+    </t>
+  </t>
+  <div class="rbuy" t-if="items">
+    <button type="button" class="btn y lg mt-addall" t-att-data-items="';'.join(items)">Add all ingredients to cart</button>
+    <p class="rbuy-note"><t t-out="len(items)"/> products · <t t-out="total" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>. Adds one of each to your cart.</p>
+  </div>
+</template>
+</odoo>

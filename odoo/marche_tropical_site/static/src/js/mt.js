@@ -1,0 +1,172 @@
+/* Marché Tropical site behaviour on Odoo: slider, reveals, recipe and product tabs, videos,
+   delivery zone checker, next delivery and opening hours, and add to cart through Odoo's /shop/cart/add. */
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LANG = ((document.documentElement.lang || 'en').slice(0, 2));
+  const L = LANG === 'fr' ? 1 : LANG === 'de' ? 2 : 0;
+  const LOC = ['en-GB', 'fr-LU', 'de-LU'][L];
+  const S = {
+    winEve: ['20:00 to 22:00', '20h00 à 22h00', '20:00 bis 22:00 Uhr'],
+    winSat: ['11:00 to 20:00', '11h00 à 20h00', '11:00 bis 20:00 Uhr'],
+    today: ['Today', "Aujourd'hui", 'Heute'],
+    tomorrow: ['Tomorrow', 'Demain', 'Morgen'],
+    anytime: ['Order anytime', 'Commandez à tout moment', 'Jederzeit bestellen'],
+    open: ['Open today {h}', "Ouvert aujourd'hui {h}", 'Heute geöffnet {h}'],
+    closed: ['Closed today', "Fermé aujourd'hui", 'Heute geschlossen'],
+    isIn: ['{area} is in {zone}', '{area} est en {zone}', '{area} liegt in {zone}'],
+    min: ['Minimum order', 'Commande minimum', 'Mindestbestellwert'],
+    fee: ['Delivery fee', 'Frais de livraison', 'Liefergebühr'],
+    free: ['Free delivery from', 'Livraison offerte dès', 'Gratis Lieferung ab'],
+    next: ['Next delivery', 'Prochaine livraison', 'Nächste Lieferung'],
+    all: ['We deliver to all of Luxembourg, plus Perl (Germany) and Sierck les Bains (France).', "Nous livrons dans tout le Luxembourg, ainsi qu'à Perl (Allemagne) et Sierck les Bains (France).", 'Wir liefern in ganz Luxemburg sowie nach Perl (Deutschland) und Sierck les Bains (Frankreich).'],
+    nomatch: ['We could not match that postcode automatically. Please choose your area.', "Nous n'avons pas reconnu ce code postal. Choisissez votre zone.", 'Diese Postleitzahl konnten wir nicht zuordnen. Bitte wählen Sie Ihr Gebiet.'],
+    added: ['Added to cart', 'Ajouté au panier', 'In den Warenkorb gelegt'],
+    addedN: ['{n} products added to cart', '{n} produits ajoutés au panier', '{n} Produkte in den Warenkorb gelegt'],
+    goCart: ['View cart', 'Voir le panier', 'Zum Warenkorb'],
+    fail: ['Sorry, that could not be added. Please try again.', "Désolés, l'ajout a échoué. Réessayez.", 'Leider hat das nicht geklappt. Bitte erneut versuchen.'],
+    shopK: ['Shop the {k} kitchen', 'La cuisine {k} en rayon', 'Die {k} Küche im Shop'],
+    kit: { African: ['African', 'africaine', 'afrikanische'], Caribbean: ['Caribbean', 'caribéenne', 'karibische'], Asian: ['Asian', 'asiatique', 'asiatische'] }
+  };
+  const T = (k, v = {}) => (S[k][L] || S[k][0]).replace(/\{(\w+)\}/g, (_, x) => v[x] != null ? v[x] : '');
+  const eur = n => n.toLocaleString(LOC, { style: 'currency', currency: 'EUR' });
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+  /* ---------- delivery days: Mon to Fri 20:00 to 22:00, Sat 11:00 to 20:00, no Sunday ---------- */
+  function nextSlot() {
+    const now = new Date(), d = new Date(now); d.setHours(0, 0, 0, 0);
+    for (let i = 0; i < 14; i++) {
+      const day = new Date(d); day.setDate(d.getDate() + i); const dow = day.getDay(); if (dow === 0) continue;
+      const last = new Date(day); last.setHours(dow === 6 ? 20 : 22, 0, 0, 0);
+      if (now < last) return { date: day, sat: dow === 6, i };
+    }
+  }
+  const SLOT = nextSlot();
+  const dayName = s => s.i === 0 ? T('today') : s.i === 1 ? T('tomorrow') : cap(s.date.toLocaleDateString(LOC, { weekday: 'long' }));
+  const shortDay = s => cap(s.date.toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'short' }));
+  function fillDelivery() {
+    $$('.t-day').forEach(e => e.textContent = dayName(SLOT));
+    $$('.t-cut').forEach(e => e.textContent = `${T(SLOT.sat ? 'winSat' : 'winEve')} · ${T('anytime')}`);
+    const H = [null, '14:00', '14:00', '10:00', '10:00', '10:00', '10:00'][new Date().getDay()];
+    const o = $('#openToday'); if (o) o.textContent = H ? T('open', { h: `${H} ${['to', 'à', 'bis'][L]} 19:00` }) : T('closed');
+    const di = (new Date().getDay() + 6) % 7; $$('.mt .hours tbody').forEach(tb => tb.rows[di] && tb.rows[di].classList.add('today'));
+  }
+
+  /* ---------- delivery zones ---------- */
+  const ZONES = [{"id": "A", "name": "Zone A", "area": "Perl (Germany), postcode 66706", "min": 20, "fee": 4.5, "free": 30}, {"id": "B", "name": "Zone B", "area": "Sierck les Bains (France), postcode 57480", "min": 20, "fee": 5.5, "free": 35}, {"id": "1", "name": "Zone 1", "area": "Canton of Remich, postcodes 5500 to 5599", "min": 20, "fee": 3.5, "free": 25}, {"id": "2", "name": "Zone 2", "area": "Cantons of Luxembourg, Esch sur Alzette and Grevenmacher", "min": 25, "fee": 8.5, "free": 50}, {"id": "3", "name": "Zone 3", "area": "Cantons of Echternach, Mersch and Capellen", "min": 40, "fee": 9.5, "free": 70}, {"id": "4", "name": "Zone 4", "area": "Cantons of Diekirch and Redange", "min": 60, "fee": 11.5, "free": 100}, {"id": "5", "name": "Zone 5", "area": "Cantons of Vianden and Wiltz", "min": 125, "fee": 13.5, "free": 130}, {"id": "6", "name": "Zone 6", "area": "Canton of Clervaux", "min": 165, "fee": 15.5, "free": 170}];
+  const zoneOf = id => ZONES.find(z => z.id === id);
+  function fromPostcode(v) { v = v.replace(/\D/g, ''); const n = +v; if (v === '66706') return ['Perl, Germany', 'A']; if (v === '57480') return ['Sierck les Bains, France', 'B']; if (v.length === 4 && n >= 5500 && n <= 5599) return ['Remich', '1']; if (v.length === 4 && n >= 1000 && n <= 2999) return ['Luxembourg', '2']; return null; }
+  function zoneChecker() {
+    const pc = $('#zcPc'), sel = $('#zcArea'), out = $('#zcOut'); if (!pc || !sel || !out) return;
+    const show = (name, zid) => {
+      const z = zoneOf(zid); if (!z) return;
+      sel.value = `${name}|${zid}`;
+      out.innerHTML = `<span class="zn"></span><div class="z"><small>${T('min')}</small><b>${eur(z.min)}</b></div><div class="z"><small>${T('fee')}</small><b>${eur(z.fee)}</b></div><div class="z hl"><small>${T('free')}</small><b>${eur(z.free)}</b></div><div class="z"><small>${T('next')}</small><b style="font-size:16px">${shortDay(SLOT)}</b></div>`;
+      out.querySelector('.zn').textContent = T('isIn', { area: name, zone: z.name });
+      try { localStorage.setItem('mt-area', JSON.stringify([name, zid])); } catch (e) {}
+    };
+    out.innerHTML = `<p class="muted small">${T('all')}</p>`;
+    pc.addEventListener('input', () => { const r = fromPostcode(pc.value); if (r) show(...r); else if (pc.value.replace(/\D/g, '').length >= 4) out.innerHTML = `<p class="muted small">${T('nomatch')}</p>`; });
+    sel.addEventListener('change', () => { if (sel.value) show(...sel.value.split('|')); });
+    try { const a = JSON.parse(localStorage.getItem('mt-area') || 'null'); if (a) show(...a); } catch (e) {}
+  }
+
+  /* ---------- hero slider (always moving; pause button) ---------- */
+  function slider() {
+    const hero = $('.mt #hero'); if (!hero) return;
+    const slides = $$('#hsStage .hs', hero), dots = $$('#hsDots .hs-dot', hero), DUR = 6500; let i = 0, timer = null, paused = false;
+    hero.style.setProperty('--dur', DUR + 'ms');
+    const editing = () => document.body.classList.contains('editor_enable') || !!document.querySelector('.o_editable');
+    const schedule = () => { clearTimeout(timer); if (paused || editing()) return; timer = setTimeout(() => show(i + 1), DUR); };
+    const show = n => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => { const on = k === i; s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on)); s.querySelectorAll('a, button').forEach(x => x.tabIndex = on ? 0 : -1); });
+      dots.forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-current', String(k === i)); const b = d.querySelector('i'); if (b) b.replaceWith(b.cloneNode()); });
+      schedule();
+    };
+    const pr = $('#hsPrev', hero), nx = $('#hsNext', hero), pa = $('#hsPause', hero);
+    if (pr) pr.onclick = () => show(i - 1); if (nx) nx.onclick = () => show(i + 1);
+    dots.forEach(d => d.onclick = () => show(+d.dataset.go));
+    if (pa) pa.onclick = () => { paused = !paused; pa.setAttribute('aria-pressed', String(paused)); hero.classList.toggle('paused', paused); schedule(); };
+    hero.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+    let x0 = null; const st = $('#hsStage', hero);
+    st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    st.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 45) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+    document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : schedule());
+    show(0);
+  }
+
+  /* ---------- reveals, count up, videos ---------- */
+  function motion() {
+    const els = $$('.mt .rv, .mt .rv-zoom');
+    const count = box => { if (reduced()) return; box.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); };
+    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+    els.forEach(e => io.observe(e));
+    const facts = $('.mt .h3facts'); if (facts) { const fo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { count(e.target); fo.disconnect(); } })); fo.observe(facts); }
+    const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !reduced()) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }), { threshold: .25 });
+    $$('.mt .reel video').forEach(v => { v.muted = true; vio.observe(v); v.addEventListener('click', () => v.paused ? v.play() : v.pause()); });
+  }
+
+  /* ---------- tabs ---------- */
+  function tabs() {
+    const rt = $('#rcpTabs');
+    if (rt) rt.addEventListener('click', e => {
+      const b = e.target.closest('[data-rk]'); if (!b) return; const k = b.dataset.rk;
+      $$('[data-rk]', rt).forEach(x => x.setAttribute('aria-selected', String(x === b)));
+      $$('#rcpGrid .rcard').forEach(c => c.hidden = c.dataset.k !== k);
+      const sk = $('#rcpShopK'); if (sk) { sk.firstChild.textContent = T('shopK', { k: S.kit[k][L] }) + ' '; sk.href = k === 'Asian' ? '/shop/category/asian-51' : '/shop'; }
+    });
+    const ra = $('#rcpAllTabs');
+    if (ra) ra.addEventListener('click', e => {
+      const b = e.target.closest('[data-rka]'); if (!b) return; const k = b.dataset.rka;
+      $$('[data-rka]', ra).forEach(x => x.setAttribute('aria-selected', String(x === b)));
+      $$('#rcpAll .rcard').forEach(c => c.hidden = !!k && c.dataset.k !== k);
+    });
+    const pt = $('#pickTabs');
+    if (pt) pt.addEventListener('click', e => {
+      const b = e.target.closest('[data-tab]'); if (!b) return;
+      $$('[data-tab]', pt).forEach(x => x.setAttribute('aria-selected', String(x === b)));
+      $$('.mt-panels [data-panel]').forEach(p => p.hidden = p.dataset.panel !== b.dataset.tab);
+    });
+  }
+
+  /* ---------- cart ---------- */
+  let toastT = null;
+  function toast(html) {
+    let t = $('#mtToast'); if (!t) { t = document.createElement('div'); t.id = 'mtToast'; t.className = 'mt mt-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.innerHTML = html; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200);
+  }
+  async function rpc(url, params) {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', method: 'call', id: Date.now(), params }) });
+    const j = await r.json(); if (j.error) throw new Error(j.error.data && j.error.data.message || 'error'); return j.result;
+  }
+  function setQty(q) {
+    try { sessionStorage.setItem('website_sale_cart_quantity', q); } catch (e) {}
+    $$('.my_cart_quantity').forEach(el => { el.textContent = q; el.classList.toggle('d-none', !q); });
+    $$('li.o_wsale_my_cart').forEach(li => li.classList.remove('d-none'));
+  }
+  const add = (tid, vid) => rpc('/shop/cart/add', { product_template_id: +tid, product_id: +vid, quantity: 1 });
+  function cart() {
+    document.addEventListener('click', async e => {
+      const b = e.target.closest('.mt button.add[data-vid]');
+      const all = e.target.closest('.mt .mt-addall');
+      if (!b && !all) return;
+      e.preventDefault();
+      const btn = b || all; if (btn.disabled) return; btn.disabled = true; btn.classList.add('busy');
+      try {
+        let res, n = 0;
+        if (b) { res = await add(b.dataset.tid, b.dataset.vid); n = 1; }
+        else { for (const it of all.dataset.items.split(';')) { const [t, v] = it.split(':'); res = await add(t, v); n++; } }
+        if (res && res.cart_quantity != null) setQty(res.cart_quantity);
+        const img = b && b.dataset.img ? `<img src="${b.dataset.img}" alt="">` : '';
+        toast(`${img}<span>${n > 1 ? T('addedN', { n }) : T('added')}</span><a href="/shop/cart">${T('goCart')}</a>`);
+      } catch (err) { toast(`<span>${T('fail')}</span>`); }
+      btn.disabled = false; btn.classList.remove('busy');
+    });
+  }
+
+  function init() { if (!$('.mt')) return; fillDelivery(); zoneChecker(); slider(); motion(); tabs(); cart(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

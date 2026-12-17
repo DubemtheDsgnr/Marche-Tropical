@@ -1,0 +1,2792 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* marche_tropical_site
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:58+0000\n"
+"PO-Revision-Date: 2026-12-17 15:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.addall
+msgid ". Adds one of each to your cart."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.cards
+msgid "/ kg"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid "1 aubergine or courgette"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+msgid "1 cucumber"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid "1 kg chicken"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid "1 kg chicken pieces"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid "1 onion"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+msgid "1 scotch bonnet pepper"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+msgid "1 tablespoon brown sugar"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid "1 tablespoon sesame oil"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+msgid "1 tablespoon soy sauce"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+msgid "1 teaspoon ghee or butter"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid "1 teaspoon sugar"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "1 whole scotch bonnet pepper"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+msgid "1.2 kg chicken thighs and legs"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "100 g sugar"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+msgid "100 ml vegetable oil"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "105 min"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "10:00 to 19:00"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "14:00 to 19:00"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid "150 g green beans"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+msgid "150 ml palm oil"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid "2 bell peppers"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid "2 carrots"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "2 garlic cloves"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid "2 ingredients in store"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+msgid "2 limes"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid "2 onions"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "2 spring onions"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid "2 tablespoons fish sauce"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid "2 tablespoons ginger garlic paste"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid "2 tablespoons oyster sauce"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid "2 tomatoes"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+msgid "2 whole fish (tilapia or sea bream)"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid "200 g green beans"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "25 min"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid "250 g plain yoghurt"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid "250 ml palm oil"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid "3 ingredients in store"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid "3 onions"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+msgid "3 red bell peppers"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid "3 ripe plantains"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid "3 spring onions"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid "3 tablespoons green curry paste"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid "3 tablespoons soy sauce"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+msgid "3 tomatoes"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+msgid "300 g ground egusi"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid "300 g sliced eru (okok) leaves"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "35 min"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "39 Rue Enz, 5532 Remich<br/>+352 621 751 400 · info@marchetropical.lu"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "39 Rue Enz, Remich"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "4 allspice berries"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+msgid "4 garlic cloves"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "4 ingredients in store"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+msgid "4 spring onions"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid "400 g egg noodles"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid "400 g mixed vegetables"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+msgid "400 g spinach or bitterleaf"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "400 ml warm water"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "45 min"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid "5 ingredients in store"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid "500 g beef or cow skin"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid "500 g chicken breast"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "500 g plain flour"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid "500 g waterleaf or spinach"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "60 min"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+msgid "600 g beef or goat"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "7 g instant yeast"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+msgid "7 ingredients in store"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "70 min"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "75 min"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+msgid "750 ml chicken or vegetable stock"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "90 min"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<b data-count=\"8\">8</b><span>delivery zones</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"<b data-count=\"860\">860</b><b class=\"plus\">+</b><span>products in "
+"store</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<b>100,00 €</b>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<b>130,00 €</b>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<b>170,00 €</b>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<b>25,00 €</b>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<b>30,00 €</b>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<b>35,00 €</b>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<b>50,00 €</b>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<b>6</b><span>delivery days a week</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<b>70,00 €</b>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"<b>Fill your cart</b><span>Order anytime, day or night. There is no "
+"cutoff.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"<b>Pay at the door</b><span>No card needed online. Pay the driver when your "
+"order arrives.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"<b>We pack and deliver</b><span>Monday to Friday from 20:00 to 22:00, and "
+"Saturdays from 11:00 to 20:00, up to the 2nd floor in buildings without a "
+"lift.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"<select class=\"input\" id=\"zcArea\"><option value=\"\">Or choose your "
+"area</option><option value=\"Remich|1\">Remich</option><option "
+"value=\"Luxembourg|2\">Luxembourg</option><option value=\"Esch sur "
+"Alzette|2\">Esch sur Alzette</option><option "
+"value=\"Grevenmacher|2\">Grevenmacher</option><option "
+"value=\"Echternach|3\">Echternach</option><option "
+"value=\"Mersch|3\">Mersch</option><option "
+"value=\"Capellen|3\">Capellen</option><option "
+"value=\"Diekirch|4\">Diekirch</option><option "
+"value=\"Redange|4\">Redange</option><option "
+"value=\"Vianden|5\">Vianden</option><option "
+"value=\"Wiltz|5\">Wiltz</option><option "
+"value=\"Clervaux|6\">Clervaux</option><option value=\"Perl, "
+"Germany|A\">Perl, Germany</option><option value=\"Sierck les Bains, "
+"France|B\">Sierck les Bains, France</option></select>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"bc-tag\">Beans</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"bc-tag\">Canned</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"bc-tag\">Coconut Milk</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"bc-tag\">Dried Herbs</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"bc-tag\">Drinks</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"bc-tag\">Gari &amp; Fufu</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"bc-tag\">Hair &amp; beauty</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"bc-tag\">Rice</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"bc-tag\">Sauces &amp; Marinades</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"bc-tag\">Spices</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"bc-tag\">Sweets &amp; Snacks</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"bc-tag\">Tea &amp; Coffee</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"eyebrow hs-a\">African kitchen</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"eyebrow hs-a\">Asian kitchen</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"eyebrow hs-a\">Caribbean kitchen</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"eyebrow hs-a\">Delivered six days a week</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"eyebrow hs-a\">Tropical grocer · Remich, Luxembourg</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"eyebrow light\">Bulk buys</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"eyebrow light\">Visit the shop</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "<span class=\"eyebrow\">African kitchen</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+msgid "<span class=\"eyebrow\">Asian kitchen</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"eyebrow\">Browse the aisles</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "<span class=\"eyebrow\">Caribbean kitchen</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<span class=\"eyebrow\">Delivery</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"eyebrow\">From our shop to your door</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "<span class=\"eyebrow\">Keep cooking</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"eyebrow\">Real food, real tables</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"eyebrow\">Recipes from our kitchens</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "<span class=\"eyebrow\">Recipes</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"eyebrow\">This week</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+msgid "<span class=\"muted\">Shop by kitchen</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"n\">1</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"n\">2</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span class=\"n\">3</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid ""
+"<span class=\"rb\"><b>Attiéké with grilled fish</b><span "
+"class=\"rd\">Ivorian street food at home: fluffy cassava couscous, spiced "
+"fish and a fresh tomato salad.</span><span class=\"rf\"><span>4 ingredients "
+"in store · Serves 4</span><span class=\"go\">View recipe "
+"→</span></span></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid ""
+"<span class=\"rb\"><b>Chicken biryani</b><span class=\"rd\">Layers of spiced"
+" chicken and fragrant basmati, sealed and steamed until every grain is "
+"perfumed.</span><span class=\"rf\"><span>5 ingredients in store · Serves "
+"6</span><span class=\"go\">View recipe →</span></span></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid ""
+"<span class=\"rb\"><b>Chinese stir fried noodles</b><span class=\"rd\">A "
+"quick weeknight wok of noodles, crunchy vegetables and a glossy soy and "
+"garlic sauce.</span><span class=\"rf\"><span>2 ingredients in store · Serves"
+" 4</span><span class=\"go\">View recipe →</span></span></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid ""
+"<span class=\"rb\"><b>Egusi soup</b><span class=\"rd\">Nutty ground melon "
+"seed soup with leafy greens and assorted meat, made for fufu.</span><span "
+"class=\"rf\"><span>4 ingredients in store · Serves 6</span><span "
+"class=\"go\">View recipe →</span></span></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid ""
+"<span class=\"rb\"><b>Eru</b><span class=\"rd\">A rich Cameroonian green "
+"soup of eru leaves and waterleaf, served with eba or fufu.</span><span "
+"class=\"rf\"><span>3 ingredients in store · Serves 6</span><span "
+"class=\"go\">View recipe →</span></span></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid ""
+"<span class=\"rb\"><b>Jerk chicken</b><span class=\"rd\">Fiery, smoky "
+"Jamaican chicken, marinated overnight and grilled until charred at the "
+"edges.</span><span class=\"rf\"><span>4 ingredients in store · Serves "
+"4</span><span class=\"go\">View recipe →</span></span></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid ""
+"<span class=\"rb\"><b>Jollof rice</b><span class=\"rd\">The party classic: "
+"smoky, tomatoey rice cooked slowly in a rich pepper base.</span><span "
+"class=\"rf\"><span>7 ingredients in store · Serves 6</span><span "
+"class=\"go\">View recipe →</span></span></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid ""
+"<span class=\"rb\"><b>Perfect basmati rice</b><span class=\"rd\">Light, "
+"separate, fragrant grains every time, scented with cardamom, bay and "
+"cumin.</span><span class=\"rf\"><span>4 ingredients in store · Serves "
+"4</span><span class=\"go\">View recipe →</span></span></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid ""
+"<span class=\"rb\"><b>Poulet DG</b><span class=\"rd\">Cameroon's \"director "
+"general\" chicken, cooked with ripe plantains and colourful "
+"vegetables.</span><span class=\"rf\"><span>4 ingredients in store · Serves "
+"4</span><span class=\"go\">View recipe →</span></span></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid ""
+"<span class=\"rb\"><b>Puff puff</b><span class=\"rd\">Golden, pillowy fried "
+"dough balls, the snack every party runs out of first.</span><span "
+"class=\"rf\"><span>Simple pantry ingredients · Makes 30</span><span "
+"class=\"go\">View recipe →</span></span></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid ""
+"<span class=\"rb\"><b>Rice and peas</b><span class=\"rd\">Jamaica's Sunday "
+"side: rice cooked in coconut milk with red kidney beans and "
+"thyme.</span><span class=\"rf\"><span>4 ingredients in store · Serves "
+"6</span><span class=\"go\">View recipe →</span></span></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid ""
+"<span class=\"rb\"><b>Thai green curry</b><span class=\"rd\">Creamy, "
+"aromatic coconut curry with chicken and vegetables, ready in about half an "
+"hour.</span><span class=\"rf\"><span>2 ingredients in store · Serves "
+"4</span><span class=\"go\">View recipe →</span></span></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "<span class=\"rk af\">African</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "<span class=\"rk as\">Asian</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "<span class=\"rk ca\">Caribbean</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+msgid "<span class=\"sep\">·</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+msgid ""
+"<span class=\"util-l\"><span class=\"dot\"/><b>Delivery Monday to "
+"Saturday</b><span class=\"sep\">·</span>Pay on delivery<span class=\"sep "
+"hide-s\">·</span><span class=\"hide-s\">Free delivery in Remich from 25 "
+"€</span></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<span class=\"zone out\">Zone A</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<span class=\"zone out\">Zone B</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<span class=\"zone\">Zone 1</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<span class=\"zone\">Zone 2</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<span class=\"zone\">Zone 3</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<span class=\"zone\">Zone 4</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<span class=\"zone\">Zone 5</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "<span class=\"zone\">Zone 6</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+msgid "<span id=\"openToday\"/><span class=\"sep\">·</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"<span><span class=\"t-k\">Next delivery</span><b class=\"t-day\"/><span "
+"class=\"t-cut\"/></span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+msgid ""
+"<span>Add the drained rice, cover and cook on the lowest heat for 12 "
+"minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid ""
+"<span>Add the noodles, soy sauce, oyster sauce, garlic powder and crushed "
+"chilli, and toss for 2 minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid ""
+"<span>Add the sliced chicken, cook until sealed, then pour in the rest of "
+"the coconut milk.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid ""
+"<span>Add the smoked fish, crayfish and waterleaf or spinach and cook for 10"
+" minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+msgid ""
+"<span>Add the stock, fish, crayfish and pepper, then simmer for 15 "
+"minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid ""
+"<span>Add the vegetables, fish sauce and sugar, and simmer for 10 "
+"minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "<span>Add the warm water and beat into a smooth, sticky batter.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid ""
+"<span>Add the washed rice, the whole scotch bonnet and salt, and bring to "
+"the boil.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span>Africa Village</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+msgid ""
+"<span>Blend the jerk seasoning with the spring onions, garlic, lime juice, "
+"thyme, soy sauce and sugar.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+msgid ""
+"<span>Blend the peppers, scotch bonnet and one onion until smooth.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid ""
+"<span>Boil the meat with the onion, stock cubes and salt until "
+"tender.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid ""
+"<span>Boil the rinsed basmati with cardamom, bay leaves and cumin until "
+"almost cooked, then drain.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+msgid ""
+"<span>Bring 3 cups of water to the boil with salt, 2 cardamom pods, a bay "
+"leaf and a few cumin seeds.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+msgid ""
+"<span>Cook the meat with the onion, stock cubes and Adja seasoning until "
+"tender, and keep the stock.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid "<span>Cook the noodles, drain and toss with the sesame oil.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "<span>Cover and cook on low heat for 25 minutes until fluffy.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid ""
+"<span>Cover and leave in a warm place for about 1 hour, until "
+"doubled.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span>Daawat</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"<span>Daawat</span><span>Tropical Sun</span><span>Dudu "
+"Osun</span><span>Cantu</span><span>Old "
+"Jamaica</span><span>Chaokoh</span><span>Goya</span><span>Tilda</span><span>Encona</span><span>Power"
+" Malt</span><span>Aunt "
+"Jackie's</span><span>Shan</span><span>Knorr</span><span>Vimto</span><span>Africa"
+" Village</span><span>Creme of Nature</span><span>Daawat</span><span>Tropical"
+" Sun</span><span>Dudu Osun</span><span>Cantu</span><span>Old "
+"Jamaica</span><span>Chaokoh</span><span>Goya</span><span>Tilda</span><span>Encona</span><span>Power"
+" Malt</span><span>Aunt "
+"Jackie's</span><span>Shan</span><span>Knorr</span><span>Vimto</span><span>Africa"
+" Village</span><span>Creme of Nature</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+msgid ""
+"<span>Dice the tomatoes, onion and cucumber, dress with lime and oil, and "
+"serve with the fish, attiéké and hot sauce.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "<span>Drain on paper and dust with sugar if you like.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid ""
+"<span>Drain the kidney beans and simmer them with the coconut milk, 400 ml "
+"water, garlic, spring onions, allspice and thyme for 10 minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid ""
+"<span>Drop spoonfuls into oil heated to 170 °C and fry until golden all "
+"over.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid ""
+"<span>Finish with basil and lime leaves and serve with steamed rice.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid "<span>Finish with sliced spring onions and serve straight away.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+msgid ""
+"<span>Fluff with a fork and serve with fried plantain and chicken.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid ""
+"<span>Fry the curry paste in the thick cream from the top of the coconut "
+"milk for 2 minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+msgid ""
+"<span>Fry the second onion, sliced, in the oil. Add the tomato paste and fry"
+" for 5 minutes, then add the pepper blend and cook down for 20 "
+"minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid ""
+"<span>Fry the sliced onions until golden, add the tomatoes and the chicken, "
+"and cook for 20 minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+msgid ""
+"<span>Grill or bake the fish for 20 to 25 minutes, turning once.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+msgid ""
+"<span>Grill or roast at 200 °C for 40 to 45 minutes, basting with jerk BBQ "
+"sauce for the last 10 minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span>Jumbo</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid ""
+"<span>Layer the rice over the chicken, scatter herbs and fried onions, cover"
+" tightly and steam on low heat for 20 minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span>Maaza</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid ""
+"<span>Marinate the chicken with the yoghurt, ginger garlic paste and Shan "
+"biryani mix for 1 hour.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+msgid ""
+"<span>Mix the egusi with a little water into a thick paste. Heat the palm "
+"oil and fry the paste for 5 minutes, stirring.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid ""
+"<span>Mix the flour, sugar, yeast, nutmeg and salt in a large bowl.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span>Old Jamaica</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span>Power Malt</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span>Praise</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid ""
+"<span>Remove the pepper and thyme stems, fluff with a fork and serve.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+msgid ""
+"<span>Rest for 5 minutes off the heat, stir in the ghee and fluff with a "
+"fork.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid ""
+"<span>Return the chicken with a little water, simmer for 25 minutes, fold in"
+" the plantains and serve.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+msgid ""
+"<span>Rinse 2 cups of rice until the water runs clear, then soak for 20 "
+"minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+msgid ""
+"<span>Rub into the slashed chicken and marinate for at least 4 hours, "
+"ideally overnight.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid ""
+"<span>Season the chicken with stock cubes, garlic powder, thyme and cayenne,"
+" brown it in oil and set aside.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+msgid ""
+"<span>Season the fish with bouillon powder, cayenne, crushed garlic and lime"
+" juice, then rest for 20 minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+msgid ""
+"<span>Season with jollof seasoning, stock cubes, curry powder, thyme and bay"
+" leaves, then pour in the stock.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid "<span>Serve with gari prepared as eba, or with fufu.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+msgid "<span>Serve with rice and peas and a dash of hot pepper sauce.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span>Shan</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid "<span>Slice the plantains and fry until golden.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid ""
+"<span>Soften the onions, tomatoes and ginger, then add the carrots, green "
+"beans and peppers.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+msgid ""
+"<span>Steam the attiéké for 5 minutes, or warm it in the microwave with a "
+"splash of water, then fluff with a fork.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid ""
+"<span>Stir fry the chicken or prawns over high heat, then add the "
+"vegetables.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid ""
+"<span>Stir in the eru leaves and palm oil, season with cayenne and simmer "
+"uncovered for 15 minutes.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+msgid ""
+"<span>Stir in the greens, cook for 5 more minutes and serve with plantain "
+"fufu.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+msgid ""
+"<span>Stir in the washed rice, cover tightly and cook on low heat for about "
+"30 minutes until the liquid is absorbed.</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "<span>Tropical Sun</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"<text fill=\"#5B665F\" font-family=\"Inter, Arial\" font-size=\"10\" font-"
+"weight=\"600\" x=\"44\" y=\"56\">marchetropical.lu</text>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid ""
+"<text fill=\"#FF6500\" font-family=\"Inter, Arial\" font-size=\"21\" font-weight=\"800\" x=\"44\" y=\"56\">Marché</text><text fill=\"#0F6D1E\" font-family=\"Inter, Arial\" font-size=\"21\" font-weight=\"800\" x=\"130\" y=\"56\">Tropical</text>\n"
+"<text fill=\"#16201A\" font-family=\"Inter, Arial\" font-size=\"11\" font-weight=\"600\" opacity=\".6\" x=\"44\" y=\"76\">marchetropical.lu</text>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"<text fill=\"#fff\" font-family=\"Inter, Arial\" font-size=\"17\" font-"
+"weight=\"800\" text-anchor=\"middle\" y=\"6\">1</text>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"<text fill=\"#fff\" font-family=\"Inter, Arial\" font-size=\"17\" font-"
+"weight=\"800\" text-anchor=\"middle\" y=\"6\">2</text>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"<text fill=\"#fff\" font-family=\"Inter, Arial\" font-size=\"17\" font-"
+"weight=\"800\" text-anchor=\"middle\" y=\"6\">3</text>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"A Marché Tropical truck leaving the warehouse and driving to a customer's "
+"home"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "A bowl of egusi soup with assorted meats"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "A box of fresh groceries"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "A buffet of jollof rice, fried rice, grilled chicken and fufu"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "A market trader beside his fruit stand"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "A pinch of salt"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid ""
+"A quick weeknight wok of noodles, crunchy vegetables and a glossy soy and "
+"garlic sauce."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid ""
+"A rich Cameroonian green soup of eru leaves and waterleaf, served with eba "
+"or fufu."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "A taste of home, served up"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "About the shop"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.cards
+msgid "Add"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.addall
+msgid "Add all ingredients to cart"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Africa Village Dry Pepper Soup Spices"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "African"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "African kitchen"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid ""
+"African, Caribbean and Asian groceries from our shop in Remich, delivered "
+"across Luxembourg and to Perl and Sierck les Bains."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_home
+msgid ""
+"African, Caribbean and Asian groceries from our shop in Remich, delivered "
+"across Luxembourg."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"African, Caribbean and Asian groceries from our shop in Remich. Order "
+"anytime, we deliver every weekday evening and on Saturdays, and you pay at "
+"the door."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Aisles"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "All"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+msgid "All departments"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "All products"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "All recipes <span aria-hidden=\"true\" class=\"arr\">→</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "All recipes <span aria-hidden=\"true\">→</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid ""
+"Anytime, 7 days a week, there is no cutoff. You choose your delivery slot at"
+" checkout. There is no delivery on Sundays, so Sunday orders are delivered "
+"from Monday."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Area"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "Asian"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "Asian kitchen"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+msgid "Attiéké with grilled fish"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Basmati for every pot, <em>from 1kg to 20kg.</em>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Beans"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Black Tea Bags"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "Breadcrumb"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.cards
+msgid "Browse the shop"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+msgid "Bulk"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "Bulk buys"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid ""
+"Cameroon's \"director general\" chicken, cooked with ripe plantains and "
+"colourful vegetables."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Canned"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Canton of Clervaux"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Canton of Remich, postcodes 5500 to 5599"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Cantons of Diekirch and Redange"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Cantons of Echternach, Mersch and Capellen"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Cantons of Luxembourg, Esch sur Alzette and Grevenmacher"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Cantons of Vianden and Wiltz"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "Caribbean"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "Caribbean kitchen"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Check your delivery zone"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Check your delivery zone <span aria-hidden=\"true\" class=\"arr\">→</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Check your zone"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid "Chicken biryani"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid "Chicken or prawns (optional)"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Chicken, jollof and fufu"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid "Chinese stir fried noodles"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Closed"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Coconut Milk"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Cold drinks"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"Come in for fresh produce, frozen fish and meat, and everything that doesn't"
+" fit on a website."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "Complaints and returns"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "Contact us"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Cook the way you do at home"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Cooking for a crowd?"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid ""
+"Creamy, aromatic coconut curry with chicken and vegetables, ready in about "
+"half an hour."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Daawat Extra Long Basmati Rice 2kg"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"Daawat, Tilda, Laila and President rice, biryani mixes, dal, cumin and "
+"creamy coconut milk."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:website.menu,name:marche_tropical_site.menu_delivery
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+msgid "Delivery"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Delivery details"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid ""
+"Delivery is guaranteed up to the 2nd floor in buildings without a lift."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_delivery
+msgid "Delivery zones, fees and times for Marché Tropical."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+msgid "Departments"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid ""
+"Dishes from Africa, the Caribbean and Asia, with the ingredients we stock "
+"ready to add to your cart."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Do you carry orders upstairs?"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Dried Herbs"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Drinks"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+msgid "Egusi soup"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Egusi, gari and fufu, <em>just like home.</em>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Enter a postcode or pick your area to see your fee and minimum order."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid "Eru"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Fee"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+msgid ""
+"Fiery, smoky Jamaican chicken, marinated overnight and grilled until charred"
+" at the edges."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Fill your cart with the taste of home"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Flour &amp; Grains"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid ""
+"For fresh and frozen products, email us photos on the day of delivery or the"
+" next day before midnight."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Free from"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid "Fresh coriander and mint"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid "Fresh ginger"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Friday"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "From our shelves"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "From the terms of sale, section 7.1."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Gari & Fufu"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Gari &amp; Fufu"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+msgid "Gari &amp; fufu"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"Gari from Ghana and Togo, plantain fufu, attiéké, pepper soup spice and the "
+"seasonings that make the pot."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Get directions"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Get recipe ideas"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Go to slide 1"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Go to slide 2"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Go to slide 3"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Go to slide 4"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Go to slide 5"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid ""
+"Golden, pillowy fried dough balls, the snack every party runs out of first."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid "Ground crayfish"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Hair & beauty"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Hair &amp; beauty"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Hands serving chicken biryani"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+msgid "Help"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Highlights"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "How do I pay?"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "Ingredients"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+msgid ""
+"Ivorian street food at home: fluffy cassava couscous, spiced fish and a "
+"fresh tomato salad."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_recipe_ricepeas
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid ""
+"Jamaica's Sunday side: rice cooked in coconut milk with red kidney beans and"
+" thyme."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Jamaican jerk chicken with rice and peas"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+msgid "Jerk chicken"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Jerk season, <em>all year round.</em>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"Jerk seasoning, hot pepper sauce, pigeon peas and ice cold ginger beer for a"
+" proper Caribbean cookout."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Jollof and grilled chicken"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+msgid "Jollof rice"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Jollof rice with grilled fish"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"Jollof rice, fried rice, grilled chicken and fufu: the dishes our shelves "
+"are stocked for."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Jumbo Jollof Rice Seasoning 1kg"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid ""
+"Layers of spiced chicken and fragrant basmati, sealed and steamed until "
+"every grain is perfumed."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "Legal information"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+msgid ""
+"Light, separate, fragrant grains every time, scented with cardamom, bay and "
+"cumin."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Maaza Mango 1L"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "Makes 30"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Marché"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "Marché Tropical"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "Marché Tropical home"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "Method"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Minimum order"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Monday"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "Monday to Saturday"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "More African recipes"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+msgid "More Asian recipes"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "More Caribbean recipes"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Next slide"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+msgid ""
+"Nutty ground melon seed soup with leafy greens and assorted meat, made for "
+"fufu."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid "Oil"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "Oil for frying"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid "Oil or ghee"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Old Jamaica Ginger Beer 50cl Bottle"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"Order anytime. We pack it in our Remich warehouse and deliver Monday to "
+"Friday from 20:00 to 22:00, and Saturdays from 11:00 to 20:00."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Order today, <em>eat well</em> tonight."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.cards
+msgid "Out of stock"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "PG TIPS"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "PG Tips Black Tea Bags (40 bags)"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Packed in Remich, at your door tonight"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Pantry staples"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Party jollof"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Pause slideshow"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+msgid "Perfect basmati rice"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Perl (Germany), postcode 66706"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Popular in the shop"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Popular products"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Postcode"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Postcode, e.g. 5532"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid "Poulet DG"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Power Malt Can"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Praise Gari Ghana 1kg"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Previous slide"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "Puff puff"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:website.menu,name:marche_tropical_site.menu_recipes
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "Recipes"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_recipes
+msgid ""
+"Recipes from our African, Caribbean and Asian kitchens, with the ingredients"
+" from our shelves."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipes
+msgid "Recipes from our kitchens"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Rice"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "Rice and peas"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"Rice by the sack works out cheaper per kilo, and delivery is free once your "
+"order passes your zone's threshold."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "Salt"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Saturday"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+msgid "Sauces"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Sauces & Marinades"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Sauces &amp; Marinades"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+msgid "Serves 4"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "Serves 6"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Shan Biryani Mix"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "Shop"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Shop the African kitchen <span aria-hidden=\"true\" class=\"arr\">→</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Shop the African kitchen <span aria-hidden=\"true\">→</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Shop the Asian kitchen <span aria-hidden=\"true\" class=\"arr\">→</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Shop the Caribbean kitchen <span aria-hidden=\"true\" class=\"arr\">→</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Sierck les Bains (France), postcode 57480"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "Simple pantry ingredients"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid "Smoked fish"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Something arrived damaged?"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Spice rack"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Spices"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"Spices, rice, gari, cold drinks, sauces and hair care. Everything on our "
+"shelves, delivered to your door."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Start shopping <span aria-hidden=\"true\" class=\"arr\">→</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+msgid "Stockfish or dried fish"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Sunday"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Sweets & Snacks"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Sweets &amp; Snacks"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Tea & Coffee"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Tea &amp; Coffee"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid ""
+"Tell us at least 3 hours before your delivery time, by email or phone, if "
+"you cannot receive your order. If you are out, we may leave it at your door "
+"or with a neighbour, and put a note in your letterbox."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "Terms of sale"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid "Thai basil and lime leaves"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid "Thai green curry"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "The flavours of home, <em>delivered</em> across Luxembourg."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "The full spread"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model:ir.ui.view,website_meta_description:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+msgid ""
+"The party classic: smoky, tomatoey rice cooked slowly in a rich pepper base."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.cards
+msgid "These products are being restocked."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Thursday"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "To your door, six days a week."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Tropical"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Tropical Sun Jerk Seasoning"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Tuesday"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.cards
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_util
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Under 2 €"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Videos"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid ""
+"We deliver Monday to Friday from 20:00 to 22:00, and on Saturdays from 11:00"
+" to 20:00. Order anytime, 7 days a week, there is no cutoff. There is no "
+"delivery on Sundays. You pay on delivery."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"We deliver across Luxembourg and to Perl and Sierck les Bains from 20:00 to "
+"22:00 on weekdays, and from 11:00 to 20:00 on Saturdays. Order anytime, you "
+"pay at the door."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid ""
+"We deliver to all of Luxembourg, plus Perl (Germany) and Sierck les Bains "
+"(France)."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "Wednesday"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "What if I'm not home?"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "When can I order?"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "You pay the driver when your order arrives. No card is needed online."
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "You'll also need"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "Your account"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+msgid "Your cart"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Zone"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.mt_footer
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_delivery
+msgid "Zones and fees"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "carousel"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.addall
+msgid "products ·"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_home
+msgid "slide"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "½ teaspoon ground nutmeg"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_attieke
+msgid "› <span>Attiéké with grilled fish</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_biryani
+msgid "› <span>Chicken biryani</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_noodles
+msgid "› <span>Chinese stir fried noodles</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_egusi
+msgid "› <span>Egusi soup</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_eru
+msgid "› <span>Eru</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jerk
+msgid "› <span>Jerk chicken</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_jollof
+msgid "› <span>Jollof rice</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_rice
+msgid "› <span>Perfect basmati rice</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_pouletdg
+msgid "› <span>Poulet DG</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_puffpuff
+msgid "› <span>Puff puff</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_ricepeas
+msgid "› <span>Rice and peas</span>"
+msgstr ""
+
+#. module: marche_tropical_site
+#: model_terms:ir.ui.view,arch_db:marche_tropical_site.page_recipe_greencurry
+msgid "› <span>Thai green curry</span>"
+msgstr ""

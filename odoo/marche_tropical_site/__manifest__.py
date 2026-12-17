@@ -1,0 +1,13 @@
+{'name': 'Marché Tropical Website',
+    'version': '19.0.1.0.0',
+    'category': 'Website',
+    'summary': 'The Marché Tropical redesign: homepage, recipes, delivery page and brand styling for the shop',
+    'author': 'DubemtheDsgnr',
+    'license': 'LGPL-3',
+    'depends': ['website_sale'],
+    'data': ['views/components.xml',
+    'views/layout.xml',
+    'views/pages.xml',
+    'data/website_data.xml'],
+    'installable': True,
+    'application': False}
