@@ -368,3 +368,27 @@ g:nth-of-type(2) > .dpin { animation-delay: .8s; } g:nth-of-type(3) > .dpin { an
 @media (prefers-reduced-motion: reduce) { .dparcel { opacity: 1; } }
 @media (max-width: 1000px) { .d4steps { grid-template-columns: minmax(0, 1fr); } .d4zone { grid-template-columns: minmax(0, 1fr); } .d4zone .zc-row, .d4zone .zc-out { grid-column: 1; } .d4zone .zc-out { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .deliv4 { padding-top: 48px; } .d4scene { padding: 14px 10px 0; } .d4steps, .d4zone { padding: 18px; } .d4zone .zc-out { grid-template-columns: minmax(0, 1fr); } }
+
+/* live store */
+.oos { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; background: var(--sand, #F3ECE0); color: #6b6357; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#place[disabled] { opacity: .7; cursor: progress; }
+
+/* mobile comfort: sticky action bar, larger tap targets, form first at checkout */
+.mbar { display: none; }
+@media (max-width: 980px) {
+  .co-sum { order: 2; scroll-margin-top: 140px; }
+  .mbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(22, 32, 26, .08); grid-column: 1 / -1; }
+  .mbar { transition: transform .25s ease; }
+  .mbar.away { transform: translateY(110%); }
+  .mbar > div { display: grid; line-height: 1.2; }
+  .mbar b { font-size: 19px; }
+  .mbar .btn { margin: 0; min-height: 46px; padding-inline: 18px; }
+  .route[data-route="cart"]:not([hidden]) ~ footer, .route[data-route="checkout"]:not([hidden]) ~ footer { padding-bottom: 90px; }
+  .cartwrap, .cowrap { padding-bottom: 96px; }
+  .catnav a, .allbtn { min-height: 40px; display: inline-flex; align-items: center; }
+  .hs-dot { height: 44px; }
+  .more-l { display: inline-block; padding: 10px 0; }
+  .btn, .input, select.input { min-height: 44px; }
+  #toast { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}

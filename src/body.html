@@ -211,7 +211,7 @@
 <div class="btnrow"><a class="btn y" href="https://www.google.com/maps/search/?api=1&amp;query=39+Rue+Enz+5532+Remich" target="_blank" rel="noopener">Get directions</a><a class="btn ghost light" href="#about">About the shop</a></div></div>
 </div></section>
 
-<section class="wrap news3 rv"><div class="news-ill" data-illus="basket" aria-hidden="true"></div><div><h2>New on the shelves, first.</h2><p class="muted">Restocks and new arrivals, straight to your inbox.</p></div><form class="news-form" data-demo="Thanks! You're on the list for this demo."><label class="sr" for="nEm">Email address</label><input class="input" id="nEm" type="email" placeholder="you@example.com"><button class="btn y" type="submit">Subscribe</button></form></section>
+<section class="wrap news3 rv"><div class="news-ill" data-illus="basket" aria-hidden="true"></div><div><h2>New on the shelves, first.</h2><p class="muted">Restocks and new arrivals, straight to your inbox.</p></div><form class="news-form" data-demo="Thanks! You're on the list for this demo." data-live="newsletter"><label class="sr" for="nEm">Email address</label><input class="input" id="nEm" type="email" placeholder="you@example.com"><button class="btn y" type="submit">Subscribe</button></form></section>
 </section>
 
 <!-- RECIPES -->
@@ -312,18 +312,18 @@
 <div class="field"><label for="pc">Postcode</label><input class="input" id="pc" inputmode="numeric" autocomplete="postal-code"></div>
 <div class="field"><label for="ci">Town</label><input class="input" id="ci" autocomplete="address-level2"></div>
 <div class="field full"><label for="zone">Delivery area</label><select class="input" id="zone"></select><p class="hint" id="zoneHint">Your postcode can fill this in.</p></div>
-<div class="field full"><label for="fl">Floor and access notes (optional)</label><input class="input" id="fl" placeholder="For example: 2nd floor, no lift"></div>
+<div class="field full"><label for="fl">Floor and access notes (optional)</label><input class="input" id="fl" placeholder="For example: 2nd floor, no lift"></div><div class="hp" aria-hidden="true"><label for="hp">Website</label><input id="hp" name="website" tabindex="-1" autocomplete="off"></div>
 </div><p class="err" id="err1" role="alert" hidden></p></div></section>
 <section class="co-sec card"><h2><span>2</span> Delivery day</h2><div class="co-body"><div class="slots" id="slots"></div></div></section>
 <section class="co-sec card"><h2><span>3</span> Payment</h2><div class="co-body"><label class="radio"><input type="radio" checked name="pay"><span><b>Pay on delivery</b><br><span class="small muted">Pay the driver when your order arrives.</span></span></label></div></section>
 <section class="co-sec card"><h2><span>4</span> Review items</h2><div class="co-body" id="coLines"></div></section>
 </div>
-<aside class="card co-sum" id="coSum"></aside>
+<aside class="card co-sum" id="coSum"></aside><div class="mbar" id="coBar"></div>
 </div></div></section>
 
 <!-- ORDER -->
 <section class="route" data-route="order" hidden><div class="wrap">
-<div class="confirm4 rv"><div class="c-ill" data-illus="done" aria-hidden="true"></div><span class="eyebrow">Order placed</span><h1>Thank you, <span id="oName"></span>!</h1><p class="lead">This is a demo, so nothing was sent to the shop. On the live store, order <b id="oRef"></b> would be confirmed by email.</p><div id="oBody"></div><div class="btnrow" style="justify-content:center"><a class="btn y" href="#shop" data-cat="">Continue shopping</a><a class="btn ghost" href="#home">Back to home</a></div></div>
+<div class="confirm4 rv"><div class="c-ill" data-illus="done" aria-hidden="true"></div><span class="eyebrow">Order placed</span><h1>Thank you, <span id="oName"></span>!</h1><p class="lead" id="oLead">This is a demo, so nothing was sent to the shop. On the live store, order <b id="oRef"></b> would be confirmed by email.</p><div id="oBody"></div><div class="btnrow" style="justify-content:center"><a class="btn y" href="#shop" data-cat="">Continue shopping</a><a class="btn ghost" href="#home">Back to home</a></div></div>
 </div></section>
 
 <!-- WISHLIST -->
@@ -370,7 +370,7 @@
 
 <!-- CONTACT -->
 <section class="route" data-route="contact" hidden><div class="wrap">
-<div class="card page"><h1>Customer service</h1><div class="two"><form data-demo="Thanks, message received. On this demo nothing is sent yet."><div class="form-grid"><div class="field"><label for="cn">Name</label><input class="input" id="cn"></div><div class="field"><label for="ce">Email</label><input class="input" id="ce" type="email"></div><div class="field full"><label for="ct">Topic</label><select class="input" id="ct"><option>A product</option><option>My order</option><option>Delivery</option><option>Something else</option></select></div><div class="field full"><label for="cm">Message</label><textarea class="input" id="cm"></textarea></div><div class="full"><button class="btn y" type="submit">Send</button></div></div></form>
+<div class="card page"><h1>Customer service</h1><div class="two"><form data-demo="Thanks, message received. On this demo nothing is sent yet." data-live="contact"><div class="form-grid"><div class="field"><label for="cn">Name</label><input class="input" id="cn"></div><div class="field"><label for="ce">Email</label><input class="input" id="ce" type="email"></div><div class="field full"><label for="ct">Topic</label><select class="input" id="ct"><option>A product</option><option>My order</option><option>Delivery</option><option>Something else</option></select></div><div class="field full"><label for="cm">Message</label><textarea class="input" id="cm"></textarea></div><div class="full"><button class="btn y" type="submit">Send</button></div></div></form>
 <div><h2>Reach us</h2><p>+352 621 751 400<br>info@marchetropical.lu</p><p>39 Rue Enz, 5532 Remich</p><p class="muted small">We reply during opening hours: Monday and Tuesday 14:00 to 19:00, Wednesday to Saturday 10:00 to 19:00.</p></div></div></div>
 </div></section>
 

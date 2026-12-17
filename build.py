@@ -23,6 +23,10 @@ const IMG = {read("data/images.json")};
 {read("src/i18n.js")}
 {read("src/illustrations.js")}
 {read("src/recipes.js")}
+const ZONES_DATA = {read("data/zones.json")};
+{read("src/live.js")}
+</script>
+<script type="text/plain" id="app-src">
 {read("src/app.js")}
 </script>
 </body>

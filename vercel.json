@@ -1,0 +1,23 @@
+{
+  "cleanUrls": true,
+  "functions": { "api/*.js": { "maxDuration": 15 } },
+  "redirects": [
+    { "source": "/shop/:path*", "destination": "/#shop", "permanent": true },
+    { "source": "/shop", "destination": "/#shop", "permanent": true },
+    { "source": "/contactus", "destination": "/#contact", "permanent": true },
+    { "source": "/terms", "destination": "/#terms", "permanent": true },
+    { "source": "/aboutus", "destination": "/#about", "permanent": true },
+    { "source": "/fr", "destination": "/", "permanent": false },
+    { "source": "/fr/:path*", "destination": "/", "permanent": false },
+    { "source": "/de", "destination": "/", "permanent": false },
+    { "source": "/en", "destination": "/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/media/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, immutable" }] },
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+    ] }
+  ]
+}

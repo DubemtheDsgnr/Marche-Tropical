@@ -60,3 +60,29 @@ Product photos are the shop's own catalogue images, loaded live from the Odoo st
 * [Ingredient Atlas](https://github.com/ionmesca/ingredient-atlas) (personal care images)
 
 Products without a fallback photo use a drawn pack illustration (`src/packshot.js`).
+
+
+## Live store: Vercel + Odoo Online
+
+The site is hosted on Vercel and uses Odoo Online (Custom plan, external API) as its inventory and order system.
+
+* `index.html` is the built site. Rebuild it with `python3 build.py` after editing anything in `src/`.
+* `api/products.js` reads published products, prices with VAT, stock and categories from Odoo. Cached at the edge for 2 minutes.
+* `api/order.js` checks prices, stock and minimum order again, then creates the customer and a sales order (quotation) in Odoo with the delivery slot in the order note.
+* `api/contact.js` turns contact messages into CRM leads and newsletter sign ups into mailing contacts (or plain contacts if those apps are not installed).
+* `lib/odoo.js` is the Odoo JSON-RPC client. `lib/zones.json` holds the delivery zones, fees and minimums.
+* Outside Vercel (a preview, or opening the file directly) the site falls back to the bundled product list and demo checkout.
+
+### Environment variables (Vercel, Project Settings, Environment Variables)
+
+| Name | Value |
+| --- | --- |
+| ODOO_URL | https://jubo-service-de-mediation-et-consultance-jsmc.odoo.com |
+| ODOO_DB | jubo-service-de-mediation-et-consultance-jsmc |
+| ODOO_LOGIN | the login email of the Odoo user who owns the API key |
+| ODOO_API_KEY | the API key (Odoo, My Preferences, Account Security, New API Key) |
+| ODOO_DELIVERY_PRODUCT_ID | optional: id of a service product used for the delivery fee line |
+| ODOO_CONFIRM_ORDERS | optional: `true` confirms orders automatically instead of leaving quotations |
+| ODOO_MAILING_LIST_ID | optional: mailing list for newsletter sign ups |
+
+Never commit real values. `.env.example` lists the names.

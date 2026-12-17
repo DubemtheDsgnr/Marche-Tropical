@@ -1,0 +1,66 @@
+[
+ {
+  "id": "A",
+  "name": "Zone A",
+  "area": "Perl (Germany), postcode 66706",
+  "min": 20.0,
+  "fee": 4.5,
+  "free": 30.0
+ },
+ {
+  "id": "B",
+  "name": "Zone B",
+  "area": "Sierck les Bains (France), postcode 57480",
+  "min": 20.0,
+  "fee": 5.5,
+  "free": 35.0
+ },
+ {
+  "id": "1",
+  "name": "Zone 1",
+  "area": "Canton of Remich, postcodes 5500 to 5599",
+  "min": 20.0,
+  "fee": 3.5,
+  "free": 25.0
+ },
+ {
+  "id": "2",
+  "name": "Zone 2",
+  "area": "Cantons of Luxembourg, Esch sur Alzette and Grevenmacher",
+  "min": 25.0,
+  "fee": 8.5,
+  "free": 50.0
+ },
+ {
+  "id": "3",
+  "name": "Zone 3",
+  "area": "Cantons of Echternach, Mersch and Capellen",
+  "min": 40.0,
+  "fee": 9.5,
+  "free": 70.0
+ },
+ {
+  "id": "4",
+  "name": "Zone 4",
+  "area": "Cantons of Diekirch and Redange",
+  "min": 60.0,
+  "fee": 11.5,
+  "free": 100.0
+ },
+ {
+  "id": "5",
+  "name": "Zone 5",
+  "area": "Cantons of Vianden and Wiltz",
+  "min": 125.0,
+  "fee": 13.5,
+  "free": 130.0
+ },
+ {
+  "id": "6",
+  "name": "Zone 6",
+  "area": "Canton of Clervaux",
+  "min": 165.0,
+  "fee": 15.5,
+  "free": 170.0
+ }
+]

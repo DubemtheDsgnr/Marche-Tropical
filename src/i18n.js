@@ -1,5 +1,18 @@
 /* ===== Translations: English source → [French, German] ===== */
 const DICT = {
+"Review and place order": ["Vérifier et commander", "Prüfen und bestellen"],
+"Subtotal": ["Sous-total", "Zwischensumme"],
+"Out of stock": ["Rupture de stock", "Ausverkauft"],
+"Other": ["Autres", "Sonstiges"],
+"Placing your order…": ["Envoi de votre commande…", "Bestellung wird gesendet…"],
+"Some items just sold out and were removed from your cart. Please check your order and try again.": ["Certains articles viennent d'être épuisés et ont été retirés de votre panier. Vérifiez votre commande et réessayez.", "Einige Artikel sind gerade ausverkauft und wurden aus Ihrem Warenkorb entfernt. Bitte prüfen Sie Ihre Bestellung und versuchen Sie es erneut."],
+"We have fewer of some items than you asked for, so we updated the quantities. Please check your order and try again.": ["Nous avons moins de certains articles que demandé, nous avons donc ajusté les quantités. Vérifiez votre commande et réessayez.", "Von einigen Artikeln haben wir weniger als gewünscht, daher haben wir die Mengen angepasst. Bitte prüfen Sie Ihre Bestellung und versuchen Sie es erneut."],
+"Sorry, we could not send your order. Please try again in a moment, or call us on +352 621 751 400.": ["Désolés, votre commande n'a pas pu être envoyée. Réessayez dans un instant ou appelez-nous au +352 621 751 400.", "Leider konnte Ihre Bestellung nicht gesendet werden. Versuchen Sie es gleich noch einmal oder rufen Sie uns an: +352 621 751 400."],
+"Accounts are coming soon. You can already order as a guest.": ["Les comptes client arrivent bientôt. Vous pouvez déjà commander sans compte.", "Kundenkonten kommen bald. Sie können schon jetzt als Gast bestellen."],
+"Please fill in your name, email and message.": ["Merci d'indiquer votre nom, votre e-mail et votre message.", "Bitte geben Sie Name, E-Mail und Nachricht an."],
+"Thanks! You are on the list.": ["Merci ! Vous êtes inscrit.", "Danke! Sie sind angemeldet."],
+"Thanks, your message was sent. We reply during opening hours.": ["Merci, votre message a bien été envoyé. Nous répondons pendant les heures d'ouverture.", "Danke, Ihre Nachricht wurde gesendet. Wir antworten während der Öffnungszeiten."],
+"Sorry, that did not go through. Please email info@marchetropical.lu.": ["Désolés, l'envoi a échoué. Écrivez-nous à info@marchetropical.lu.", "Leider hat das nicht geklappt. Bitte schreiben Sie an info@marchetropical.lu."],
 "We deliver Monday to Friday from 20:00 to 22:00, and on Saturdays from 11:00 to 20:00. Order anytime, 7 days a week, there is no cutoff. There is no delivery on Sundays. You pay on delivery.": ["Nous livrons du lundi au vendredi de 20h00 à 22h00, et le samedi de 11h00 à 20h00. Commandez à tout moment, 7 jours sur 7, sans heure limite. Pas de livraison le dimanche. Vous payez à la livraison.", "Wir liefern Montag bis Freitag von 20:00 bis 22:00 Uhr und samstags von 11:00 bis 20:00 Uhr. Bestellen Sie jederzeit, 7 Tage die Woche, ohne Bestellschluss. Sonntags keine Lieferung. Sie zahlen bei Lieferung."],
 "Order anytime. We pack it in our Remich warehouse and deliver Monday to Friday from 20:00 to 22:00, and Saturdays from 11:00 to 20:00.": ["Commandez à tout moment. Nous préparons votre commande dans notre entrepôt de Remich et livrons du lundi au vendredi de 20h00 à 22h00, et le samedi de 11h00 à 20h00.", "Bestellen Sie jederzeit. Wir packen in unserem Lager in Remich und liefern Montag bis Freitag von 20:00 bis 22:00 Uhr und samstags von 11:00 bis 20:00 Uhr."],
 "Monday to Friday from 20:00 to 22:00, and Saturdays from 11:00 to 20:00, up to the 2nd floor in buildings without a lift.": ["Du lundi au vendredi de 20h00 à 22h00, et le samedi de 11h00 à 20h00, jusqu'au 2e étage dans les immeubles sans ascenseur.", "Montag bis Freitag von 20:00 bis 22:00 Uhr und samstags von 11:00 bis 20:00 Uhr, bis in den 2. Stock in Gebäuden ohne Aufzug."],
@@ -405,6 +418,8 @@ const DICT = {
 };
 /* Templates with variables: key → [en, fr, de] */
 const TPL = {
+  onlyLeft: ['Only {n} left in stock', 'Plus que {n} en stock', 'Nur noch {n} auf Lager'],
+  liveConfirm: ['Your order {ref} has reached the shop. We will contact you if anything changes, and you pay on delivery.', 'Votre commande {ref} est bien arrivée au magasin. Nous vous contactons en cas de changement, et vous payez à la livraison.', 'Ihre Bestellung {ref} ist im Geschäft eingegangen. Wir melden uns, falls sich etwas ändert, und Sie zahlen bei Lieferung.'],
   withinH: ['Order within {h} hrs {m} mins', 'Commandez dans {h} h {m} min', 'Bestellen Sie innerhalb von {h} Std. {m} Min.'],
   byDay: ['Order by {day} 17:00', 'Commandez avant {day} 17h00', 'Bestellen bis {day} 17:00 Uhr'],
   results: ['{a}-{b} of {n} results for', '{a}-{b} sur {n} résultats pour', '{a}-{b} von {n} Ergebnissen für'],

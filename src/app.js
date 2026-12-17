@@ -2,10 +2,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const eur = n => n.toFixed(2).replace('.', ',') + ' €';
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-const P = PRODUCTS, byId = id => P[+id];
-const SHOP_IDS = [262,256,255,254,253,252,251,250,248,244,242,240,239,238,237,236,235,234,233,225,223,222,217,215,213,212,211,209,208,196,189,188,184,181,179,178,177,176,175,174,173,171,168,164,163,162,161,160,159,157,156,154,153,148,143,130,129,128,127,124,123,122,121,120,117,116,115,113,112,110,109,107,106,105,104,102,100,95,94,93];
-const SHOP_IMG = 'https://www.marchetropical.lu/web/image/product.template/';
-P.forEach((p, i) => { p.real = SHOP_IMG + SHOP_IDS[i] + '/image_512'; p.page = 'https://www.marchetropical.lu/shop/' + SHOP_IDS[i]; });
+const P = PRODUCTS, byId = id => P[+id], PV = P.filter(p => !p.gone);
 const SV = {};
 const stock = (p, eager) => p.img ? `<img src="${IMG[p.img]}" alt="" ${eager ? '' : 'loading="lazy"'} decoding="async">` : (SV[p.id] || (SV[p.id] = packshot(p)));
 /* Real product photo from the shop; if it cannot load (offline, or a sandbox that blocks other sites), fall back to an illustrative image. */
@@ -14,7 +11,7 @@ window.fallbackImg = el => { const p = P[+el.dataset.fb]; if (!p) return; el.ins
 const price = (n, big) => { const [w, d] = n.toFixed(2).split('.'); return `<span class="pprice${big ? ' big' : ''}" aria-label="${eur(n)}"><span class="whole" aria-hidden="true">${w}</span><span class="dec" aria-hidden="true">,${d}</span><span class="cur" aria-hidden="true" style="margin-left:2px">€</span></span>`; };
 const kg = p => { const m = p.name.match(/(\d+(?:\.\d+)?)\s?kg/i); return m ? +m[1] : 0; };
 const isBulk = p => kg(p) >= 5;
-const CAT_ORDER = ['Spices & Seasoning', 'Rice, Pasta & Noodles', 'Gari & Fufu', 'Drinks', 'Sauces & Marinades', 'Hair, Beauty & Health', 'Beans', 'Canned', 'Coconut Milk', 'Flour & Grains', 'Sweets & Snacks', 'Tea & Coffee', 'Dried Herbs'];
+const CAT_ORDER = ['Spices & Seasoning', 'Rice, Pasta & Noodles', 'Gari & Fufu', 'Drinks', 'Sauces & Marinades', 'Hair, Beauty & Health', 'Beans', 'Canned', 'Coconut Milk', 'Flour & Grains', 'Sweets & Snacks', 'Tea & Coffee', 'Dried Herbs'].concat(P.some(p => p.cat === 'Other') ? ['Other'] : []);
 const ABOUT = {
   'Spices & Seasoning': ['A pantry essential for stews, jollof, curries, grills and marinades.', 'A little goes a long way: add gradually and taste as you cook.', 'Store in a cool, dry place with the lid tightly closed.'],
   'Dried Herbs': ['Dried and ready to use in soups, stews and rice.', 'Add early in cooking so the flavour has time to open up.', 'Store in a cool, dry place.'],
@@ -30,16 +27,7 @@ const ABOUT = {
   'Sweets & Snacks': ['A crunchy snack for any time of day.', 'Reseal the bag to keep it crisp.'],
   'Hair, Beauty & Health': ['A favourite for textured hair and skin care.', 'Follow the directions on the pack.', 'For external use only.']
 };
-const ZONES = [
-  { id: 'A', name: 'Zone A', area: 'Perl (Germany), postcode 66706', min: 20, fee: 4.5, free: 30 },
-  { id: 'B', name: 'Zone B', area: 'Sierck les Bains (France), postcode 57480', min: 20, fee: 5.5, free: 35 },
-  { id: '1', name: 'Zone 1', area: 'Canton of Remich, postcodes 5500 to 5599', min: 20, fee: 3.5, free: 25 },
-  { id: '2', name: 'Zone 2', area: 'Cantons of Luxembourg, Esch sur Alzette and Grevenmacher', min: 25, fee: 8.5, free: 50 },
-  { id: '3', name: 'Zone 3', area: 'Cantons of Echternach, Mersch and Capellen', min: 40, fee: 9.5, free: 70 },
-  { id: '4', name: 'Zone 4', area: 'Cantons of Diekirch and Redange', min: 60, fee: 11.5, free: 100 },
-  { id: '5', name: 'Zone 5', area: 'Cantons of Vianden and Wiltz', min: 125, fee: 13.5, free: 130 },
-  { id: '6', name: 'Zone 6', area: 'Canton of Clervaux', min: 165, fee: 15.5, free: 170 }
-];
+const ZONES = ZONES_DATA;
 const AREAS = [['Remich', '1'], ['Luxembourg', '2'], ['Esch sur Alzette', '2'], ['Grevenmacher', '2'], ['Echternach', '3'], ['Mersch', '3'], ['Capellen', '3'], ['Diekirch', '4'], ['Redange', '4'], ['Vianden', '5'], ['Wiltz', '5'], ['Clervaux', '6'], ['Perl, Germany', 'A'], ['Sierck les Bains, France', 'B']];
 const zoneOf = id => ZONES.find(z => z.id === id);
 const KIT_BRANDS = { African: ['Zena', 'Power Malt', 'Adja', 'Nouveau', 'AFP', 'Africa Village', 'Marguerite', 'African Beauty', 'Praise', 'Jumbo', 'Calnort', 'Dudu Osun', 'Checkers', 'De Rica', 'X Pression'], Caribbean: ['Tropical Sun', 'Encona', 'Old Jamaica', 'Goya', 'Sunny Isle', 'Jamaican Mango & Lime'], Asian: ['Daawat', 'Tilda', 'President', 'Laila', 'Desi', 'TRS', 'Shan', 'Chaokoh', 'Maaza'] };
@@ -57,7 +45,7 @@ const PER = 24;
 const ids = () => Object.keys(cart).filter(k => cart[k] > 0 && byId(k));
 const count = () => ids().reduce((a, k) => a + cart[k], 0);
 const subtotal = () => ids().reduce((a, k) => a + byId(k).price * cart[k], 0);
-const persist = () => { store.set('mt3-cart', cart); store.set('mt3-saved', saved); store.set('mt3-wish', wish); };
+const persist = () => { store.set('mt3-cart', cart); store.set('mt3-cart-t', Object.fromEntries(Object.keys(cart).filter(k => byId(k)).map(k => [byId(k).tid, cart[k]]))); store.set('mt3-saved', saved); store.set('mt3-wish', wish); };
 
 /* ---------- delivery days ---------- */
 /* Delivery: Monday to Friday 20:00 to 22:00, Saturday 11:00 to 20:00, no Sunday. Orders any time, no cutoff; same day while the window is still open. */
@@ -79,7 +67,7 @@ function cutoffText() { return `${win(SL[0])} · ${TR('Order anytime')}`; }
 const dayLabel = sl => sl.today ? TR('Today') : longDay(sl.date);
 
 /* ---------- tiles ---------- */
-function ctl(id) { const n = cart[id]; return n ? `<span class="stp" role="group" aria-label="Quantity in cart"><button data-dec="${id}" aria-label="Remove one">−</button><span>${n}</span><button data-inc="${id}" aria-label="Add one">+</button></span>` : `<button class="add" data-add="${id}" aria-label="${esc(T('addAria', { name: byId(id).name }))}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add</button>`; }
+function ctl(id) { const n = cart[id]; if (!n && byId(id).na) return `<span class="oos">${TR('Out of stock')}</span>`; return n ? `<span class="stp" role="group" aria-label="Quantity in cart"><button data-dec="${id}" aria-label="Remove one">−</button><span>${n}</span><button data-inc="${id}" aria-label="Add one">+</button></span>` : `<button class="add" data-add="${id}" aria-label="${esc(T('addAria', { name: byId(id).name }))}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add</button>`; }
 function tile(p, o = {}) {
   const w = wish.includes(p.id), k = kitchenOf(p), sz = sizeOf(p), kgv = kg(p);
   const tag = isBulk(p) ? '<span class="tag g">Bulk</span>' : (p.price < 2 && o.deal ? '<span class="tag">Under 2 €</span>' : '');
@@ -98,7 +86,7 @@ function drawHome() {
   $$('.t-day').forEach(e => e.textContent = dayLabel(SL[0])); $$('.t-cut').forEach(e => e.textContent = cutoffText());
   drawRecipesHome();
   const AI = [['Spices & Seasoning', 4], ['Rice, Pasta & Noodles', 9], ['Gari & Fufu', 72], ['Drinks', 14], ['Sauces & Marinades', 5], ['Beans', 74], ['Canned', 30], ['Coconut Milk', 24], ['Flour & Grains', 67], ['Sweets & Snacks', 25], ['Dried Herbs', 0], ['Tea & Coffee', 17], ['Hair, Beauty & Health', 43]];
-  const cc = {}; P.forEach(p => cc[p.cat] = (cc[p.cat] || 0) + 1);
+  const cc = {}; PV.forEach(p => cc[p.cat] = (cc[p.cat] || 0) + 1);
   /* products piled into the big cart: back row first, front row last */
   const slots = [[4, 3, 24, -8], [21, 0, 22, 6], [37, -4, 24, -3], [55, -2, 22, 7], [72, 2, 24, -6],
                  [9, 22, 25, 5], [28, 20, 24, -4], [47, 18, 25, 4], [66, 21, 25, -7],
@@ -107,7 +95,7 @@ function drawHome() {
   $('#cartItems').innerHTML = order.slice(0, slots.length).map((k, n) => { const [c, id] = AI[k], [l, t, w, r] = slots[n]; const lbl = c.replace(', Pasta & Noodles', '').replace(' & Seasoning', '').replace(', Beauty & Health', ' & beauty'); return `<a class="bc-it" href="#shop" data-cat="${esc(c)}" style="left:${l}%;top:${t}%;width:${w}%;--r:${r}deg;--i:${n}" aria-label="${esc(lbl)}"><span class="bc-img">${pic(P[id], true)}</span><span class="bc-tag">${esc(lbl)}</span></a>`; }).join('');
   $('#aisleChips').innerHTML = AI.map(([c]) => { const lbl = c.replace(', Pasta & Noodles', '').replace(' & Seasoning', '').replace(', Beauty & Health', ' & beauty'); return `<li><a href="#shop" data-cat="${esc(c)}">${esc(lbl)}<small>${cc[c]}</small></a></li>`; }).join('');
   drawPicks('staples');
-  $('#bulkList').innerHTML = P.filter(isBulk).map(p => `<a class="bk" href="#product" data-pid="${p.id}"><span class="im">${pic(p)}</span><span><b>${esc(p.name)}</b><small>${esc(p.brand)}</small></span><span class="p">${eur(p.price)}<small>${eur(p.price / kg(p))} / kg</small></span></a>`).join('');
+  $('#bulkList').innerHTML = PV.filter(isBulk).map(p => `<a class="bk" href="#product" data-pid="${p.id}"><span class="im">${pic(p)}</span><span><b>${esc(p.name)}</b><small>${esc(p.brand)}</small></span><span class="p">${eur(p.price)}<small>${eur(p.price / kg(p))} / kg</small></span></a>`).join('');
   $('#zcArea').innerHTML = '<option value="">Or choose your area</option>' + AREAS.map(([n, z]) => `<option value="${esc(n)}|${z}">${esc(n)}</option>`).join('');
   drawZC(); drawRecent(); drawZoneInfo();
   $('#mosaic').innerHTML = [9, 24, 5, 72, 2, 15, 43, 74].map(i => `<span>${pic(P[i])}</span>`).join('');
@@ -118,7 +106,7 @@ function drawHome() {
 }
 const PICKS = { staples: [9, 63, 73, 72, 71, 58, 54, 10, 11, 67], spice: [2, 78, 62, 29, 1, 4, 27, 66, 61, 60, 75], drinks: [20, 14, 15, 8, 28, 22, 19, 16, 18, 23], under2: null };
 let pickTab = 'staples';
-function drawPicks(t) { pickTab = t; const L = t === 'under2' ? P.filter(p => p.price < 2).sort((a, b) => a.price - b.price) : PICKS[t].map(byId); $('#pickRow').innerHTML = L.map(p => tile(p, { deal: t === 'under2' })).join(''); swapAnim($('#pickRow')); $$('#pickTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t)); }
+function drawPicks(t) { pickTab = t; const L = t === 'under2' ? PV.filter(p => p.price < 2).sort((a, b) => a.price - b.price) : PICKS[t].map(byId).filter(p => !p.gone); $('#pickRow').innerHTML = L.map(p => tile(p, { deal: t === 'under2' })).join(''); swapAnim($('#pickRow')); $$('#pickTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t)); }
 $('#pickTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) drawPicks(b.dataset.tab); });
 function drawZC() {
   const z = area ? zoneOf(area[1]) : null, o = $('#zcOut'); if (!o) return;
@@ -141,7 +129,7 @@ const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const BANDS = [['u2', 'Under 2 €', p => p.price < 2], ['2-5', '2 € to 5 €', p => p.price >= 2 && p.price < 5], ['5-10', '5 € to 10 €', p => p.price >= 5 && p.price < 10], ['10+', '10 € and above', p => p.price >= 10]];
 function base() {
   const t = norm(F.q);
-  return P.filter(p => (!t || t.split(/\s+/).every(w => norm(p.name + ' ' + p.brand + ' ' + p.cat).includes(w))) && (!F.deal || (F.deal === 'under2' ? p.price < 2 : isBulk(p))) && (!F.kitchen || kitchenOf(p) === F.kitchen));
+  return PV.filter(p => (!t || t.split(/\s+/).every(w => norm(p.name + ' ' + p.brand + ' ' + p.cat).includes(w))) && (!F.deal || (F.deal === 'under2' ? p.price < 2 : isBulk(p))) && (!F.kitchen || kitchenOf(p) === F.kitchen));
 }
 function results() {
   let L = base().filter(p => (!F.cat || p.cat === F.cat) && (!F.brands.size || F.brands.has(p.brand)) && (!F.band || BANDS.find(b => b[0] === F.band)[2](p)));
@@ -182,7 +170,7 @@ $('#scat').innerHTML = '<option value="">All</option>' + CAT_ORDER.map(c => `<op
 let sIdx = -1;
 function suggest() {
   const t = norm($('#hq').value.trim()), box = $('#suggest'); if (t.length < 2) { box.hidden = true; return; }
-  const sc = $('#scat').value; const L = P.filter(p => (!sc || p.cat === sc) && t.split(/\s+/).every(w => norm(p.name + ' ' + p.brand + ' ' + p.cat).includes(w)));
+  const sc = $('#scat').value; const L = PV.filter(p => (!sc || p.cat === sc) && t.split(/\s+/).every(w => norm(p.name + ' ' + p.brand + ' ' + p.cat).includes(w)));
   box.innerHTML = L.length ? L.slice(0, 7).map(p => `<a href="#product" data-pid="${p.id}"><span class="th">${pic(p)}</span><span>${esc(p.name)}</span><span>${eur(p.price)}</span></a>`).join('') + `<a href="#shop" class="all" data-search>See all ${L.length} results</a>` : `<p>No products match “${esc($('#hq').value)}”.</p>`;
   box.hidden = false; sIdx = -1;
 }
@@ -217,8 +205,8 @@ function drawProduct() {
   $('#bbDay').textContent = dayLabel(SL[0]); $('#bbWin').textContent = win(SL[0]) + '.';
   const z = area ? zoneOf(area[1]) : zoneOf('1'); $('#bbFee').textContent = T(area ? 'freeOver' : 'freeOverRemich', { x: eur(z.free) });
   setWishBtn();
-  const rel = P.filter(x => x.cat === p.cat && x.id !== p.id); $('#related').innerHTML = rel.map(x => tile(x)).join(''); $('#relH').textContent = T('moreIn', { cat: TR(p.cat) });
-  const br = P.filter(x => x.brand === p.brand && x.id !== p.id && x.cat !== p.cat || (x.brand === p.brand && x.id !== p.id && !rel.includes(x)));
+  const rel = PV.filter(x => x.cat === p.cat && x.id !== p.id); $('#related').innerHTML = rel.map(x => tile(x)).join(''); $('#relH').textContent = T('moreIn', { cat: TR(p.cat) });
+  const br = PV.filter(x => x.brand === p.brand && x.id !== p.id && x.cat !== p.cat || (x.brand === p.brand && x.id !== p.id && !rel.includes(x)));
   $('#brandWrap').hidden = !br.length; $('#brandH').textContent = T('moreFrom', { brand: p.brand }); $('#brandRow').innerHTML = br.map(x => tile(x)).join('');
   drawZoneInfo();
 }
@@ -233,8 +221,9 @@ $('#pdBrandLink').onclick = () => { resetF(); F.brands.add(cur.brand); drawResul
 /* ---------- cart, saved, wishlist ---------- */
 let tt;
 function toast(html, p) { const t = $('#toast'); t.innerHTML = (p ? `<span class="ti">${pic(p)}</span>` : '') + `<span>${html}</span>`; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3000); }
-function addToCart(id, n = 1) { cart[id] = Math.min(99, (cart[id] || 0) + n); persist(); updCart(); refreshTiles(); toast(`Added to cart <a href="#cart">Go to cart</a>`, byId(id)); }
-function setQty(id, n) { if (n <= 0) delete cart[id]; else cart[id] = Math.min(99, n); persist(); updCart(); refreshTiles(); }
+function addToCart(id, n = 1) { if (byId(id).na) { toast(esc(TR('Out of stock')), byId(id)); return; } if ((cart[id] || 0) + n > maxQ(id)) { toast(esc(T('onlyLeft', { n: maxQ(id) })), byId(id)); return; } cart[id] = (cart[id] || 0) + n; persist(); updCart(); refreshTiles(); toast(`Added to cart <a href="#cart">Go to cart</a>`, byId(id)); }
+const maxQ = id => { const p = byId(id); return p && p.qty != null && !p.na ? Math.min(99, p.qty) : 99; };
+function setQty(id, n) { if (n > maxQ(id)) { n = maxQ(id); toast(esc(T('onlyLeft', { n }))); } if (n <= 0) delete cart[id]; else cart[id] = n; persist(); updCart(); refreshTiles(); }
 function toggleWish(id) { id = +id; const i = wish.indexOf(id); i >= 0 ? wish.splice(i, 1) : wish.push(id); persist(); updWish(); $$(`[data-wish="${id}"]`).forEach(b => { b.setAttribute('aria-pressed', i < 0); b.setAttribute('aria-label', (i < 0 ? 'Remove from' : 'Add to') + ' wishlist'); }); if (cur.id === id) setWishBtn(); if (location.hash === '#wishlist') drawWish(); toast(i >= 0 ? 'Removed from your Wishlist' : 'Saved to your Wishlist <a href="#wishlist">View</a>', byId(id)); }
 function updWish() { const b = $('#wishCount'); b.textContent = wish.length; b.hidden = !wish.length; }
 function refreshTiles() { $$('[data-ctl]').forEach(el => el.innerHTML = ctl(el.dataset.ctl)); }
@@ -249,6 +238,7 @@ function drawCart() {
   const sv = saved.map(byId).filter(Boolean);
   const savedHtml = sv.length ? `<div class="card saved" style="grid-column:1/-1"><h2>${TR('Saved for later')} (${sv.length})</h2><div class="savedgrid">${sv.map(p => `<article class="pt"><a class="im" href="#product" data-pid="${p.id}" aria-label="${esc(p.name)}">${pic(p)}</a><a class="nm" href="#product" data-pid="${p.id}">${esc(p.name)}</a>${price(p.price)}<div class="act"><button class="btn w" data-move="${p.id}">Move to cart</button><button class="lnk" data-unsave="${p.id}">Delete</button></div></article>`).join('')}</div></div>` : '';
   $('#cartPage').innerHTML = main + side + savedHtml; drawIllus($('#cartPage'));
+  $('#cartPage').insertAdjacentHTML('beforeend', I.length ? `<div class="mbar"><div><span class="small muted">${esc(TR('Subtotal'))}</span><b>${eur(s)}</b></div><a class="btn y" href="#checkout">${esc(TR('Proceed to checkout'))}</a></div>` : '');
 }
 function drawWish() {
   const L = wish.map(byId).filter(Boolean);
@@ -267,7 +257,7 @@ document.addEventListener('click', e => {
   const mv = t.closest('[data-move]'); if (mv) { const id = +mv.dataset.move; saved = saved.filter(x => x !== id); cart[id] = (cart[id] || 0) + 1; persist(); updCart(); return; }
   const us = t.closest('[data-unsave]'); if (us) { saved = saved.filter(x => x !== +us.dataset.unsave); persist(); drawCart(); return; }
   const rid = t.closest('[data-rid]'); if (rid) { curR = RX(rid.dataset.rid) || curR; store.set('mt-rcp', curR.id); drawRecipe(); if (location.hash === '#recipe') scrollTo(0, 0); }
-  const aa = t.closest('[data-addall]'); if (aa) { const r = RX(aa.dataset.addall); r.prods.forEach(id => cart[id] = Math.min(99, (cart[id] || 0) + 1)); persist(); updCart(); refreshTiles(); flyToCart(aa, P[r.prods[0]]); toast(`${esc(T('addedN', { n: r.prods.length }))} <a href="#cart">${TR('Go to cart')}</a>`); return; }
+  const aa = t.closest('[data-addall]'); if (aa) { const r = RX(aa.dataset.addall); r.prods.forEach(id => { if (!byId(id).na && (cart[id] || 0) < maxQ(id)) cart[id] = (cart[id] || 0) + 1; }); persist(); updCart(); refreshTiles(); flyToCart(aa, P[r.prods[0]]); toast(`${esc(T('addedN', { n: r.prods.length }))} <a href="#cart">${TR('Go to cart')}</a>`); return; }
   const pid = t.closest('[data-pid]'); if (pid) { openProduct(byId(pid.dataset.pid)); $('#suggest').hidden = true; if (location.hash === '#product') scrollTo(0, 0); }
   const c = t.closest('[data-cat]'); if (c) { resetF(); F.cat = c.dataset.cat; $('#hq').value = ''; drawResults(); closeSide(); if (location.hash === '#shop') scrollTo(0, 0); }
   const kk = t.closest('[data-kitchen]'); if (kk) { resetF(); F.kitchen = kk.dataset.kitchen; $('#hq').value = ''; drawResults(); closeSide(); if (location.hash === '#shop') scrollTo(0, 0); }
@@ -282,7 +272,7 @@ document.addEventListener('click', e => {
   if (t.closest('[data-goto-zone]')) window.__gotoZone = true;
   const lg = t.closest('[data-lang]'); if (lg) setLang(lg.dataset.lang);
   if (!t.closest('#hsearch')) $('#suggest').hidden = true;
-  if (t.closest('[data-demo-btn]')) toast('Accounts are not part of this demo yet.');
+  if (t.closest('[data-demo-btn]')) toast(LIVE ? TR('Accounts are coming soon. You can already order as a guest.') : 'Accounts are not part of this demo yet.');
 });
 
 /* ---------- side nav ---------- */
@@ -322,6 +312,7 @@ function drawCheckout() {
   ${f.below ? `<p class="note-min">${esc(T('minFor', { zone: f.z.name, min: eur(f.z.min), x: eur(f.z.min - f.s) }))}</p>` : ''}${f.z && f.fee ? `<p class="small muted">${esc(T('freeTo', { area: TR(area[0]), x: eur(f.z.free) }))}</p>` : ''}
   <div class="srow tot"><span>Order total:</span><span>${eur(f.total)}</span></div><p class="small muted">Pay on delivery. Prices include VAT.</p>`;
   $('#place').onclick = place;
+  const bar = $('#coBar'); if (bar) { bar.innerHTML = `<div><span class="small muted">${esc(TR('Order total:'))}</span><b>${eur(f.total)}</b></div><button class="btn y" type="button" id="coBarBtn">${esc(TR('Review and place order'))}</button>`; $('#coBarBtn').onclick = () => $('#coSum').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); }
 }
 $('#slots').addEventListener('click', e => { const b = e.target.closest('[data-slot]'); if (!b) return; slot = +b.dataset.slot; drawCheckout(); });
 function place() {
@@ -332,13 +323,52 @@ function place() {
   if (f.below) { e3.hidden = false; e3.innerHTML = `${esc(T('minForLink', { zone: f.z.name, min: eur(f.z.min) }))} <a href="#shop" data-cat="">${T('addMore')}</a>`; return; }
   if (!$('#agree').checked) { e3.hidden = false; e3.textContent = 'Please accept the terms of sale.'; $('#agree').focus(); return; }
   FIELDS.forEach(k => co[k] = $('#' + k).value); store.set('mt3-co', co);
+  if (LIVE) return placeLive(f, e3);
   $('#oName').textContent = co.fn; $('#oRef').textContent = '#MT' + String(Date.now()).slice(-7);
   $('#oBody').innerHTML = `<div class="rvw"><div><h4>Delivery</h4>${longDay(SL[slot].date)}<br>${esc(win(SL[slot]))}</div><div><h4>Address</h4>${esc(co.ad)}<br>${esc(co.pc)} ${esc(co.ci)}</div><div><h4>Pay on delivery</h4><b style="font-size:20px">${eur(f.total)}</b><br>${esc(f.fee ? T('orderItems', { n: count(), x: eur(f.fee) }) : T('orderItemsFree', { n: count() }))}</div></div>`;
   cart = {}; persist(); updCart(); location.hash = 'order';
 }
 
+/* On phones the sticky checkout bar steps aside while the order summary itself is on screen. */
+if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => $('#coBar').classList.toggle('away', e.isIntersecting)), { threshold: .25 }).observe($('#coSum'));
+
+/* Live order: sent to Odoo through /api/order, which checks prices and stock again and creates the sales order. */
+let placing = false;
+async function placeLive(f, e3) {
+  if (placing) return; placing = true;
+  const btn = $('#place'); btn.disabled = true; btn.textContent = TR('Placing your order…');
+  const s = SL[slot], d = s.date, iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const body = { customer: co, zone: f.z.id, area: area ? area[0] : '', slot: { date: iso, label: `${longDay(d)}, ${win(s)}` }, items: ids().map(k => ({ tid: byId(k).tid, qty: cart[k] })), lang: LANG, website: ($('#hp') || {}).value || '' };
+  let r = null;
+  try { const res = await fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); r = await res.json(); } catch (e) { r = null; }
+  placing = false; btn.disabled = false; btn.textContent = TR('Place your order');
+  if (!r || !r.ok) {
+    e3.hidden = false;
+    if (r && r.error === 'unavailable') { (r.tids || []).forEach(tid => { const p = P.find(x => x.tid === tid); if (p) { p.na = true; delete cart[p.id]; } }); persist(); updCart(); drawCheckout(); $('#err3').hidden = false; $('#err3').textContent = TR('Some items just sold out and were removed from your cart. Please check your order and try again.'); return; }
+    if (r && r.error === 'not_enough_stock') { (r.items || []).forEach(x => { const p = P.find(y => y.tid === x.tid); if (p) { p.qty = x.left; cart[p.id] = x.left; } }); persist(); updCart(); drawCheckout(); $('#err3').hidden = false; $('#err3').textContent = TR('We have fewer of some items than you asked for, so we updated the quantities. Please check your order and try again.'); return; }
+    if (r && r.error === 'below_minimum') { e3.innerHTML = `${esc(T('minForLink', { zone: f.z.name, min: eur(r.min) }))} <a href="#shop" data-cat="">${T('addMore')}</a>`; return; }
+    e3.textContent = TR('Sorry, we could not send your order. Please try again in a moment, or call us on +352 621 751 400.'); return;
+  }
+  $('#oName').textContent = co.fn;
+  $('#oLead').innerHTML = esc(T('liveConfirm', { ref: '\u00a7' })).replace('\u00a7', `<b id="oRef">${esc(r.ref)}</b>`);
+  $('#oBody').innerHTML = `<div class="rvw"><div><h4>Delivery</h4>${longDay(d)}<br>${esc(win(s))}</div><div><h4>Address</h4>${esc(co.ad)}<br>${esc(co.pc)} ${esc(co.ci)}</div><div><h4>Pay on delivery</h4><b style="font-size:20px">${eur(r.subtotal + r.fee)}</b><br>${esc(r.fee ? T('orderItems', { n: count(), x: eur(r.fee) }) : T('orderItemsFree', { n: count() }))}</div></div>`;
+  cart = {}; persist(); updCart(); location.hash = 'order';
+}
+
 /* ---------- demo forms ---------- */
-$$('form[data-demo]').forEach(fm => fm.addEventListener('submit', e => { e.preventDefault(); let n = fm.querySelector('.formnote'); if (!n) { n = document.createElement('p'); n.className = 'formnote'; n.setAttribute('role', 'status'); fm.appendChild(n); } n.textContent = fm.dataset.demo; }));
+$$('form[data-demo]').forEach(fm => fm.addEventListener('submit', async e => {
+  e.preventDefault(); let n = fm.querySelector('.formnote'); if (!n) { n = document.createElement('p'); n.className = 'formnote'; n.setAttribute('role', 'status'); fm.appendChild(n); }
+  const kind = fm.dataset.live;
+  if (!LIVE || !kind) { n.textContent = LIVE ? TR('Accounts are coming soon. You can already order as a guest.') : fm.dataset.demo; return; }
+  const v = id => (($('#' + id) || {}).value || '').trim();
+  const body = kind === 'newsletter' ? { kind, email: v('nEm'), lang: LANG } : { kind, name: v('cn'), email: v('ce'), topic: v('ct'), message: v('cm'), lang: LANG };
+  if (!/.+@.+\..+/.test(body.email) || (kind === 'contact' && (!body.name || !body.message))) { n.textContent = TR('Please fill in your name, email and message.'); return; }
+  const btn = fm.querySelector('[type=submit]'); btn.disabled = true;
+  let ok = false; try { const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); ok = (await r.json()).ok; } catch (x) {}
+  btn.disabled = false;
+  n.textContent = ok ? TR(kind === 'newsletter' ? 'Thanks! You are on the list.' : 'Thanks, your message was sent. We reply during opening hours.') : TR('Sorry, that did not go through. Please email info@marchetropical.lu.');
+  if (ok) fm.reset();
+}));
 $('#backTop').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
 /* ---------- router ---------- */
