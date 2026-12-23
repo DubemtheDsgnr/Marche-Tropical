@@ -19,8 +19,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install the module into Odoo
         env:
-          ODOO_URL: ${{ vars.ODOO_URL }}
-          ODOO_DB: ${{ vars.ODOO_DB }}
+          ODOO_URL: ${{ vars.ODOO_URL || 'https://jubo-service-de-mediation-et-consultance-jsmc.odoo.com' }}
+          ODOO_DB: ${{ vars.ODOO_DB || 'jubo-service-de-mediation-et-consultance-jsmc' }}
           ODOO_LOGIN: ${{ secrets.ODOO_LOGIN }}
           ODOO_API_KEY: ${{ secrets.ODOO_API_KEY }}
         run: python3 odoo/deploy.py

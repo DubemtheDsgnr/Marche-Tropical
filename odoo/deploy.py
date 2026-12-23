@@ -2,7 +2,7 @@
 """Install the website module into Odoo Online through Odoo's external API.
 
 Used by .github/workflows/deploy-odoo.yml on every push that changes odoo/marche_tropical_site.
-Settings come from GitHub: variables ODOO_URL and ODOO_DB, secrets ODOO_LOGIN and ODOO_API_KEY.
+Settings come from GitHub: secrets ODOO_LOGIN and ODOO_API_KEY (ODOO_URL and ODOO_DB have defaults in the workflow).
 """
 import base64, io, json, os, sys, urllib.request, zipfile
 
@@ -14,7 +14,7 @@ LOGIN = os.environ.get('ODOO_LOGIN') or ''
 KEY = os.environ.get('ODOO_API_KEY') or ''
 
 if not (URL and DB and LOGIN and KEY):
-    print('::warning::Odoo deploy skipped: set ODOO_URL and ODOO_DB (variables) and ODOO_LOGIN and ODOO_API_KEY (secrets) in the repository settings.')
+    print('::warning::Odoo deploy skipped: add the ODOO_LOGIN and ODOO_API_KEY secrets in the repository settings.')
     sys.exit(0)
 
 
