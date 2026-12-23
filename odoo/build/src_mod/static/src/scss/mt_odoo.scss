@@ -44,7 +44,11 @@ header#top {
   font-family: $mt-font;
   border-bottom: 1px solid $mt-line;
   .navbar { background: #fff !important; box-shadow: none !important; }
-  .navbar-brand img, .navbar-brand .o_header_logo { max-height: 44px; width: auto; }
+  // The shop's logo file is a square with wide margins around the wordmark: show the wordmark band only.
+  .navbar-brand img, .navbar-brand .o_header_logo {
+    height: 52px !important; max-height: none !important; width: auto !important; max-width: none !important;
+    aspect-ratio: 3 / 1; object-fit: cover; object-position: 50% 50%;
+  }
   .nav-link { font-weight: 600; color: $mt-ink; border-radius: 8px; }
   .nav-link:hover, .nav-link.active { color: $mt-or-d; }
   .o_wsale_my_cart .my_cart_quantity, .my_cart_quantity {
@@ -60,7 +64,7 @@ header#top {
 }
 .mt-util .util-r a { color: inherit; }
 @media (max-width: 991.98px) {
-  header#top .navbar-brand img, header#top .navbar-brand .o_header_logo { max-height: 34px; }
+  header#top .navbar-brand img, header#top .navbar-brand .o_header_logo { height: 42px !important; }
   .mt-util .hide-s { display: none; }
 }
 
@@ -120,3 +124,6 @@ header#top {
 .mt .rprods { display: grid; gap: 10px; }
 .mt .mt-panels .prow[hidden] { display: none !important; }
 .mt [hidden] { display: none !important; }
+
+// footer logo: same crop of the square logo file
+.mt-footer .ftlogo img { height: 54px !important; width: auto !important; max-width: none !important; aspect-ratio: 3 / 1; object-fit: cover; object-position: 50% 50%; background: transparent; }
