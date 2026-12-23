@@ -69,10 +69,8 @@ def img_src(uri):
 
 
 def prod_img(i):
-    p = PRODS[i]
-    if p['img'] and p['img'] in IMG:
-        return save_data_uri(IMG[p['img']], p['img'])
-    return f"/web/image/product.template/{p['tid']}/image_512"
+    # Product pictures always come from the product in Odoo, so they match the inventory.
+    return f"/web/image/product.template/{PRODS[i]['tid']}/image_512"
 
 
 def prod_url(i):
@@ -142,7 +140,7 @@ def meta_json(idx_list):
     out = {}
     for i in idx_list:
         p = PRODS[i]
-        out[p['tid']] = [prod_img(i) if p['img'] else '', p['kit'], p['kcls'], ' · '.join(x for x in (p['brand'], p['size']) if x), p['kg']]
+        out[p['tid']] = ['', p['kit'], p['kcls'], ' · '.join(x for x in (p['brand'], p['size']) if x), p['kg']]
     return out
 
 
@@ -202,6 +200,17 @@ def build_home():
     # hero ticket text is filled by JS
     for t in s.select('.t-day, .t-cut'):
         t.clear()
+    # product pictures in the hero floaters and the big cart come from the products in Odoo
+    for a in s.select('.floaters .pcardh[data-pid]'):
+        im = a.find('img')
+        if im is not None:
+            im['src'] = prod_img(int(a['data-pid']))
+            im['loading'] = 'lazy'
+    ai = dict(re.findall(r"\['([^']+)', (\d+)\]", re.search(r'const AI = \[(.*?)\];', open(os.path.join(REPO, 'src/app.js')).read()).group(1)))
+    for a in s.select('#cartItems .bc-it'):
+        im = a.find('img')
+        if im is not None and a.get('data-cat') in ai:
+            im['src'] = prod_img(int(ai[a['data-cat']]))
     # hero floaters: prices come from Odoo on the product page, so the floaters show the brand only
     for b in s.select('.floaters .pcardh b'):
         b.decompose()
@@ -432,7 +441,7 @@ def main():
     open(f'{OUT}/data/website_data.xml', 'w').write(data)
     manifest = {
         'name': 'Marché Tropical Website',
-        'version': '19.0.1.0.1',
+        'version': '19.0.1.0.2',
         'category': 'Website',
         'summary': 'The Marché Tropical redesign: homepage, recipes, delivery page and brand styling for the shop',
         'author': 'DubemtheDsgnr',

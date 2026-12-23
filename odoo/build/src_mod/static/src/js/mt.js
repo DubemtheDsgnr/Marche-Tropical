@@ -25,6 +25,9 @@
     added: ['Added to cart', 'Ajouté au panier', 'In den Warenkorb gelegt'],
     addedN: ['{n} products added to cart', '{n} produits ajoutés au panier', '{n} Produkte in den Warenkorb gelegt'],
     goCart: ['View cart', 'Voir le panier', 'Zum Warenkorb'],
+    soldOut: ['Sorry, this product just sold out.', "Désolés, ce produit vient d'être épuisé.", 'Leider ist dieses Produkt gerade ausverkauft.'],
+    someSold: ['some items are sold out', 'certains articles sont épuisés', 'einige Artikel sind ausverkauft'],
+    outOfStock: ['Out of stock', 'Rupture de stock', 'Ausverkauft'],
     fail: ['Sorry, that could not be added. Please try again.', "Désolés, l'ajout a échoué. Réessayez.", 'Leider hat das nicht geklappt. Bitte erneut versuchen.'],
     shopK: ['Shop the {k} kitchen', 'La cuisine {k} en rayon', 'Die {k} Küche im Shop'],
     kit: { African: ['African', 'africaine', 'afrikanische'], Caribbean: ['Caribbean', 'caribéenne', 'karibische'], Asian: ['Asian', 'asiatique', 'asiatische'] }
@@ -99,7 +102,7 @@
 
   /* ---------- reveals, count up, videos ---------- */
   function motion() {
-    const els = $$('.mt .rv, .mt .rv-zoom');
+    const els = $$('.mt .rv, .mt .rv-zoom, .mt .bigcart');
     const count = box => { if (reduced()) return; box.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); };
     if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
@@ -156,12 +159,15 @@
       e.preventDefault();
       const btn = b || all; if (btn.disabled) return; btn.disabled = true; btn.classList.add('busy');
       try {
-        let res, n = 0;
-        if (b) { res = await add(b.dataset.tid, b.dataset.vid); n = 1; }
-        else { for (const it of all.dataset.items.split(';')) { const [t, v] = it.split(':'); res = await add(t, v); n++; } }
+        let res, n = 0, warn = '';
+        const one = async (t, v) => { const r = await add(t, v); if (r && r.quantity) n++; else warn = (r && r.notification_info && r.notification_info.warning) || T('soldOut'); return r; };
+        if (b) res = await one(b.dataset.tid, b.dataset.vid);
+        else for (const it of all.dataset.items.split(';')) { const [t, v] = it.split(':'); res = await one(t, v); }
         if (res && res.cart_quantity != null) setQty(res.cart_quantity);
-        const img = b && b.dataset.img ? `<img src="${b.dataset.img}" alt="">` : '';
-        toast(`${img}<span>${n > 1 ? T('addedN', { n }) : T('added')}</span><a href="/shop/cart">${T('goCart')}</a>`);
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const img = b && b.dataset.img ? `<img src="${esc(b.dataset.img)}" alt="">` : '';
+        if (!n) { toast(`${img}<span>${esc(warn)}</span>`); if (b) { const o = document.createElement('span'); o.className = 'oos'; o.textContent = T('outOfStock'); b.replaceWith(o); } }
+        else toast(`${img}<span>${n > 1 ? T('addedN', { n }) : T('added')}${warn ? ' · ' + esc(T('someSold')) : ''}</span><a href="/shop/cart">${T('goCart')}</a>`);
       } catch (err) { toast(`<span>${T('fail')}</span>`); }
       btn.disabled = false; btn.classList.remove('busy');
     });

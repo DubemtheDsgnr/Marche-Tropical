@@ -18,7 +18,7 @@
     <t t-set="ci" t-value="p._get_combination_info()"/>
     <t t-set="m" t-value="meta.get(str(p.id)) or ['', '', '', '', 0]"/>
     <t t-set="img" t-value="m[0] or ('/web/image/product.template/%s/image_512' % p.id)"/>
-    <t t-set="oos" t-value="ci.get('is_storable') and ci.get('free_qty', 1) &lt;= 0 and not ci.get('allow_out_of_stock_order')"/>
+    <t t-set="oos" t-value="p._is_sold_out()"/>
     <t t-set="url" t-value="p.website_url"/>
     <article t-if="style == 'pt'" class="pt">
       <div style="position:relative">
@@ -67,7 +67,7 @@
   <t t-set="total" t-value="0"/>
   <t t-foreach="found" t-as="p">
     <t t-set="ci" t-value="p._get_combination_info()"/>
-    <t t-if="not (ci.get('is_storable') and ci.get('free_qty', 1) &lt;= 0 and not ci.get('allow_out_of_stock_order'))">
+    <t t-if="not p._is_sold_out()">
       <t t-set="items" t-value="items + ['%s:%s' % (p.id, ci['product_id'])]"/>
       <t t-set="total" t-value="total + ci['price']"/>
     </t>
