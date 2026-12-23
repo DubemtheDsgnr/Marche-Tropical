@@ -1,0 +1,26 @@
+name: Deploy to Odoo
+
+# Every change to the Odoo module on main is installed into the live Odoo Online database.
+on:
+  push:
+    branches: [main]
+    paths: ['odoo/marche_tropical_site/**', 'odoo/deploy.py']
+  workflow_dispatch: {}
+
+concurrency:
+  group: odoo-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the module into Odoo
+        env:
+          ODOO_URL: ${{ vars.ODOO_URL }}
+          ODOO_DB: ${{ vars.ODOO_DB }}
+          ODOO_LOGIN: ${{ secrets.ODOO_LOGIN }}
+          ODOO_API_KEY: ${{ secrets.ODOO_API_KEY }}
+        run: python3 odoo/deploy.py

@@ -5,8 +5,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap"/>
-    <link rel="stylesheet" href="/marche_tropical_site/static/src/css/mt.css?v=9713edec62"/>
-    <script src="/marche_tropical_site/static/src/js/mt.js?v=9713edec62" defer="defer"></script>
+    <link rel="stylesheet" href="/marche_tropical_site/static/src/css/mt.css?v=a08595fe52"/>
+    <script src="/marche_tropical_site/static/src/js/mt.js?v=a08595fe52" defer="defer"></script>
   </xpath>
 </template>
 <template id="mt_util" inherit_id="website.layout" name="Marché Tropical: delivery bar and departments" priority="90">
@@ -24,8 +24,8 @@
 <div class="wrap ft3-top">
 <div class="ft3-brand"><a aria-label="Marché Tropical home" class="ftlogo" href="/"><img alt="Marché Tropical" class="logo-img" src="/web/image/website/1/logo"/></a><p>African, Caribbean and Asian groceries from our shop in Remich, delivered across Luxembourg and to Perl and Sierck les Bains.</p><p class="small">39 Rue Enz, 5532 Remich<br/>+352 621 751 400 · info@marchetropical.lu</p></div>
 <div><h4>Shop</h4><a href="/shop">All products</a><a href="/shop">African kitchen</a><a href="/shop">Caribbean kitchen</a><a href="/shop/category/asian-51">Asian kitchen</a><a href="/shop/category/rice-pasta-noodles-10">Bulk buys</a><a href="/recipes">Recipes</a></div>
-<div><h4>Delivery</h4><a href="/delivery">Zones and fees</a><a href="/delivery">Monday to Saturday</a><a href="/delivery-conditions">Complaints and returns</a></div>
-<div><h4>Help</h4><a href="/my">Your account</a><a href="/shop/cart">Your cart</a><a href="/contact-us">Contact us</a><a href="/terms-conditions">Terms of sale</a><a href="/legal-information">Legal information</a></div>
+<div><h4>Delivery</h4><a href="/delivery">Zones and fees</a><a href="/delivery">Monday to Saturday</a><a href="/terms-conditions#t8">Complaints and returns</a></div>
+<div><a href="/our-store">Our store</a><h4>Help</h4><a href="/my">Your account</a><a href="/shop/cart">Your cart</a><a href="/contact-us">Contact us</a><a href="/terms-conditions">Terms of sale</a><a href="/legal-information">Legal information</a></div>
 </div>
 
 </footer></div>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="ovr_our_store" model="ir.ui.view">
+  <field name="name">Marché Tropical: /our-store redesigned</field>
+  <field name="type">qweb</field>
+  <field name="priority">99</field>
+  <field name="inherit_id" search="[('page_ids.url', '=', '/our-store')]"/>
+  <field name="arch" type="xml"><data><xpath expr="//*[@id='wrap']" position="replace"><div id="wrap" class="mt mt-about"><t t-call="marche_tropical_site.body_about"/></div></xpath></data></field>
+</record>
+<record id="ovr_about_us" model="ir.ui.view">
+  <field name="name">Marché Tropical: /about-us redesigned</field>
+  <field name="type">qweb</field>
+  <field name="priority">99</field>
+  <field name="inherit_id" search="[('page_ids.url', '=', '/about-us')]"/>
+  <field name="arch" type="xml"><data><xpath expr="//*[@id='wrap']" position="replace"><div id="wrap" class="mt mt-about"><t t-call="marche_tropical_site.body_about"/></div></xpath></data></field>
+</record>
+<record id="ovr_contact_us" model="ir.ui.view">
+  <field name="name">Marché Tropical: /contact-us redesigned</field>
+  <field name="type">qweb</field>
+  <field name="priority">99</field>
+  <field name="inherit_id" search="[('page_ids.url', '=', '/contact-us')]"/>
+  <field name="arch" type="xml"><data><xpath expr="//*[@id='wrap']" position="replace"><div id="wrap" class="mt mt-contact"><t t-call="marche_tropical_site.body_contact"/></div></xpath></data></field>
+</record>
+<record id="ovr_contactus" model="ir.ui.view">
+  <field name="name">Marché Tropical: /contactus redesigned</field>
+  <field name="type">qweb</field>
+  <field name="priority">99</field>
+  <field name="inherit_id" search="[('page_ids.url', '=', '/contactus')]"/>
+  <field name="arch" type="xml"><data><xpath expr="//*[@id='wrap']" position="replace"><div id="wrap" class="mt mt-contact"><t t-call="marche_tropical_site.body_contact"/></div></xpath></data></field>
+</record>
+<record id="ovr_delivery_conditions" model="ir.ui.view">
+  <field name="name">Marché Tropical: /delivery-conditions redesigned</field>
+  <field name="type">qweb</field>
+  <field name="priority">99</field>
+  <field name="inherit_id" search="[('page_ids.url', '=', '/delivery-conditions')]"/>
+  <field name="arch" type="xml"><data><xpath expr="//*[@id='wrap']" position="replace"><div id="wrap" class="mt mt-delivery"><t t-call="marche_tropical_site.body_delivery"/></div></xpath></data></field>
+</record>
+<record id="ovr_terms_conditions" model="ir.ui.view">
+  <field name="name">Marché Tropical: /terms-conditions redesigned</field>
+  <field name="type">qweb</field>
+  <field name="priority">99</field>
+  <field name="inherit_id" search="[('page_ids.url', '=', '/terms-conditions')]"/>
+  <field name="arch" type="xml"><data><xpath expr="//*[@id='wrap']" position="replace"><div id="wrap" class="mt mt-terms"><t t-call="marche_tropical_site.body_terms"/></div></xpath></data></field>
+</record>
+<record id="ovr_legal_information" model="ir.ui.view">
+  <field name="name">Marché Tropical: /legal-information redesigned</field>
+  <field name="type">qweb</field>
+  <field name="priority">99</field>
+  <field name="inherit_id" search="[('page_ids.url', '=', '/legal-information')]"/>
+  <field name="arch" type="xml"><data><xpath expr="//*[@id='wrap']" position="replace"><div id="wrap" class="mt mt-legal"><t t-call="marche_tropical_site.body_legal"/></div></xpath></data></field>
+</record>
+<record id="ovr_products" model="ir.ui.view">
+  <field name="name">Marché Tropical: /products redesigned</field>
+  <field name="type">qweb</field>
+  <field name="priority">99</field>
+  <field name="inherit_id" search="[('page_ids.url', '=', '/products')]"/>
+  <field name="arch" type="xml"><data><xpath expr="//*[@id='wrap']" position="replace"><div id="wrap" class="mt mt-products"><t t-call="marche_tropical_site.body_products"/></div></xpath></data></field>
+</record>
+</odoo>

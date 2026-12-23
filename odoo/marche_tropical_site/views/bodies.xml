@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="body_about" name="Marché Tropical: about content">
+<section class="pagehero ph-about"><div class="wrap pagehero-in"><div class="rv"><span class="eyebrow">Our store</span><h1>A tropical market, in the heart of Remich.</h1><p class="lead">Our shop stocks African, Asian and Caribbean products alongside quality local and European goods. Whether you're cooking egusi, jerk chicken or biryani, you'll find the ingredients here.</p></div>
+<figure class="ph ph-about rv-zoom"><img alt="A market trader beside his fruit stand" class="photo" loading="lazy" src="https://images.unsplash.com/photo-1585540083814-ea6ee8af9e4f?w=1100&amp;q=72&amp;auto=format&amp;fit=crop"/><span aria-hidden="true" class="ph-fb" data-illus="stall"><svg preserveaspectratio="xMidYMid slice" viewbox="0 0 500 400"><rect fill="#FF9A4D" height="400" width="500"/><path d="M40 90h420v40H40z" fill="#0F6D1E"/><path d="M40 130q35 30 70 0t70 0 70 0 70 0 70 0 70 0" fill="#0F6D1E"/><rect fill="#8A5A2B" height="120" width="380" x="60" y="250"/><circle cx="120" cy="240" fill="#FFB400" r="24"/><circle cx="170" cy="236" fill="#FF6500" r="22"/><circle cx="220" cy="240" fill="#D9361F" r="24"/><ellipse cx="300" cy="238" fill="#FFB400" rx="40" ry="18"/><circle cx="380" cy="240" fill="#2E8B3E" r="22"/></svg></span></figure></div></section>
+<div class="wrap">
+<div class="values">
+<div class="val rv"><span aria-hidden="true" class="vi" data-illus="basket"><svg viewbox="0 0 220 180"><ellipse cx="110" cy="168" fill="#16201A" opacity=".08" rx="86" ry="8"/>
+<path d="M58 70C58 22 162 22 162 70" fill="none" stroke="#8A5A2B" stroke-linecap="round" stroke-width="10"/>
+<g transform="translate(80 78) rotate(-40) scale(0.9)"><path d="M0 0C-18-22-16-52 0-70 16-52 18-22 0 0z" fill="#0F6D1E"/><path d="M0-4V-62" opacity=".5" stroke="#0A4A15" stroke-width="2"/></g><g transform="translate(140 74) rotate(35) scale(0.85)"><path d="M0 0C-18-22-16-52 0-70 16-52 18-22 0 0z" fill="#2E8B3E"/><path d="M0-4V-62" opacity=".5" stroke="#0A4A15" stroke-width="2"/></g>
+<circle cx="92" cy="74" fill="#D9361F" r="20"/><path d="M92 54c4-6 10-8 14-6" fill="none" stroke="#0F6D1E" stroke-linecap="round" stroke-width="4"/>
+<path d="M118 58c20-6 34 6 30 20-12 2-26-4-30-20z" fill="#FFB400"/>
+<ellipse cx="128" cy="80" fill="#FF6500" rx="20" ry="13"/>
+<path d="M30 78h160l-18 82a10 10 0 0 1-10 8H58a10 10 0 0 1-10-8z" fill="#C08A52"/>
+<path d="M30 78h160l-4 18H34z" fill="#8A5A2B"/>
+<path d="M44 110h132M50 134h120M70 96l6 70M110 96v70M150 96l-6 70" opacity=".55" stroke="#8A5A2B" stroke-width="4"/></svg></span><h3>Brands you know</h3><p>The labels you grew up with, from Daawat and Tropical Sun to Dudu Osun and Cantu.</p></div>
+<div class="val rv" style="--d:.08s"><span aria-hidden="true" class="vi" data-illus="vanmini"><svg viewbox="0 0 48 32"><rect fill="#0F6D1E" height="18" rx="3" width="28" x="2" y="6"/><path d="M30 11h8l7 7v6H30z" fill="#FF6500"/><path d="M32 13h5l4 5h-9z" fill="#CDE7F3"/><circle cx="10" cy="26" fill="#16201A" r="4.5"/><circle cx="37" cy="26" fill="#16201A" r="4.5"/><circle cx="10" cy="26" fill="#fff" r="1.6"/><circle cx="37" cy="26" fill="#fff" r="1.6"/></svg></span><h3>Delivered six days a week</h3><p>Weekday evenings and Saturdays, across Luxembourg and to Perl and Sierck les Bains.</p></div>
+<div class="val rv" style="--d:.16s"><span aria-hidden="true" class="vi" data-illus="heart"><svg viewbox="0 0 220 170"><ellipse cx="110" cy="160" fill="#16201A" opacity=".08" rx="70" ry="7"/><g transform="translate(70 140) rotate(-45) scale(0.9)"><path d="M0 0C-18-22-16-52 0-70 16-52 18-22 0 0z" fill="#0F6D1E"/><path d="M0-4V-62" opacity=".5" stroke="#0A4A15" stroke-width="2"/></g><g transform="translate(150 140) rotate(45) scale(0.9)"><path d="M0 0C-18-22-16-52 0-70 16-52 18-22 0 0z" fill="#2E8B3E"/><path d="M0-4V-62" opacity=".5" stroke="#0A4A15" stroke-width="2"/></g><path d="M110 146S44 104 44 66a30 30 0 0 1 66-14 30 30 0 0 1 66 14c0 38-66 80-66 80z" fill="#FF6500"/><path d="M78 62a18 18 0 0 1 18-12" fill="none" opacity=".6" stroke="#fff" stroke-linecap="round" stroke-width="6"/></svg></span><h3>A shop, not a warehouse</h3><p>Come in, ask questions and discover fresh produce, frozen fish and meat.</p></div>
+</div>
+<div class="visitgrid">
+<div class="card page rv"><h2>Opening hours</h2><table class="hours"><tbody><tr><th>Monday</th><td>14:00 to 19:00</td></tr><tr><th>Tuesday</th><td>14:00 to 19:00</td></tr><tr><th>Wednesday</th><td>10:00 to 19:00</td></tr><tr class="today"><th>Thursday</th><td>10:00 to 19:00</td></tr><tr><th>Friday</th><td>10:00 to 19:00</td></tr><tr><th>Saturday</th><td>10:00 to 19:00</td></tr><tr><th>Sunday</th><td>Closed</td></tr></tbody></table></div>
+<div class="card page rv" style="--d:.08s"><h2>Find us</h2><p>39 Rue Enz<br/>5532 Remich, Luxembourg</p><p>+352 621 751 400<br/>info@marchetropical.lu</p><a class="btn y" href="https://www.google.com/maps/search/?api=1&amp;query=39+Rue+Enz+5532+Remich" rel="noopener" target="_blank">Get directions</a><div class="mosaic" id="mosaic"><span><img alt="" decoding="async" src="/web/image/product.template/244/image_512"/></span><span><img alt="" decoding="async" src="/web/image/product.template/213/image_512"/></span><span><img alt="" decoding="async" src="/web/image/product.template/252/image_512"/></span><span><img alt="" decoding="async" src="/web/image/product.template/106/image_512"/></span><span><img alt="" decoding="async" src="/web/image/product.template/255/image_512"/></span><span><img alt="" decoding="async" src="/web/image/product.template/236/image_512"/></span><span><img alt="" decoding="async" src="/web/image/product.template/179/image_512"/></span><span><img alt="" decoding="async" src="/web/image/product.template/104/image_512"/></span></div></div>
+</div></div>
+
+</template>
+<template id="body_delivery" name="Marché Tropical: delivery content">
+<section class="pagehero"><div class="wrap pagehero-in"><div class="rv"><span class="eyebrow">Delivery</span><h1>To your door, six days a week.</h1><p class="lead">We deliver Monday to Friday from 20:00 to 22:00, and on Saturdays from 11:00 to 20:00. Order anytime, 7 days a week, there is no cutoff. There is no delivery on Sundays. You pay on delivery.</p><a class="btn y" data-goto-zone="" href="/">Check your zone</a></div>
+<div aria-hidden="true" class="vanroad big rv" data-illus="van"><svg class="ill-van" viewbox="0 0 640 170"><path d="M0 150H640" stroke="#F3ECE0" stroke-width="4"/><path class="road" d="M0 150H640" stroke="#D8D2C6" stroke-dasharray="16 14" stroke-width="3"/>
+<g class="tree" transform="translate(560 150)"><rect fill="#8A5A2B" height="46" width="8" x="-4" y="-46"/><g transform="translate(0 -40) rotate(-30) scale(0.7)"><path d="M0 0C-18-22-16-52 0-70 16-52 18-22 0 0z" fill="#0F6D1E"/><path d="M0-4V-62" opacity=".5" stroke="#0A4A15" stroke-width="2"/></g><g transform="translate(0 -40) rotate(30) scale(0.7)"><path d="M0 0C-18-22-16-52 0-70 16-52 18-22 0 0z" fill="#2E8B3E"/><path d="M0-4V-62" opacity=".5" stroke="#0A4A15" stroke-width="2"/></g><g transform="translate(0 -44) rotate(0) scale(0.8)"><path d="M0 0C-18-22-16-52 0-70 16-52 18-22 0 0z" fill="#0F6D1E"/><path d="M0-4V-62" opacity=".5" stroke="#0A4A15" stroke-width="2"/></g></g>
+<g class="tree" transform="translate(40 150)"><rect fill="#8A5A2B" height="38" width="8" x="-4" y="-38"/><g transform="translate(0 -34) rotate(-35) scale(0.6)"><path d="M0 0C-18-22-16-52 0-70 16-52 18-22 0 0z" fill="#2E8B3E"/><path d="M0-4V-62" opacity=".5" stroke="#0A4A15" stroke-width="2"/></g><g transform="translate(0 -34) rotate(35) scale(0.6)"><path d="M0 0C-18-22-16-52 0-70 16-52 18-22 0 0z" fill="#0F6D1E"/><path d="M0-4V-62" opacity=".5" stroke="#0A4A15" stroke-width="2"/></g></g>
+<g class="van-g"><g transform="translate(170 40)">
+<rect fill="#FFFFFF" height="86" rx="10" stroke="#16201A" stroke-width="3" width="210" x="0" y="18"/>
+<path d="M210 40h52l36 34v30h-88z" fill="#FF6500" stroke="#16201A" stroke-linejoin="round" stroke-width="3"/>
+<path d="M222 50h36l24 24h-60z" fill="#CDE7F3" stroke="#16201A" stroke-linejoin="round" stroke-width="2.5"/>
+<rect fill="#0F6D1E" height="18" width="298" x="0" y="86"/>
+<circle cx="20" cy="50" fill="#FF6500" r="15"/><circle cx="20" cy="50" fill="#FFB400" r="9"/><circle cx="20" cy="50" fill="#D9361F" r="4"/>
+<text fill="#FF6500" font-family="Inter, Arial" font-size="21" font-weight="800" x="44" y="56">Marché</text><text fill="#0F6D1E" font-family="Inter, Arial" font-size="21" font-weight="800" x="130" y="56">Tropical</text>
+<text fill="#16201A" font-family="Inter, Arial" font-size="11" font-weight="600" opacity=".6" x="44" y="76">marchetropical.lu</text>
+<g transform="translate(60 108)"><g class="wheel"><circle fill="#16201A" r="20"/><circle fill="#F3ECE0" r="8"/><path d="M0-8V8M-8 0H8" stroke="#16201A" stroke-width="2"/></g></g>
+<g transform="translate(250 108)"><g class="wheel"><circle fill="#16201A" r="20"/><circle fill="#F3ECE0" r="8"/><path d="M0-8V8M-8 0H8" stroke="#16201A" stroke-width="2"/></g></g>
+<rect fill="#FFB400" height="8" rx="2" width="10" x="292" y="80"/>
+</g><g class="puff" fill="#F3ECE0"><circle cx="150" cy="128" r="8"/><circle cx="134" cy="122" r="6"/><circle cx="120" cy="128" r="4"/></g></g></svg></div></div></section>
+<div class="wrap">
+<div class="card page rv"><h2>Zones and fees</h2><p class="muted small">From the terms of sale, section 7.1.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Zone</th><th>Area</th><th>Minimum order</th><th>Fee</th><th>Free from</th></tr></thead><tbody id="zoneRows"><tr><td><span class="zone out">Zone A</span></td><td>Perl (Germany), postcode 66706</td><td>20,00 €</td><td>4,50 €</td><td><b>30,00 €</b></td></tr><tr><td><span class="zone out">Zone B</span></td><td>Sierck les Bains (France), postcode 57480</td><td>20,00 €</td><td>5,50 €</td><td><b>35,00 €</b></td></tr><tr><td><span class="zone">Zone 1</span></td><td>Canton of Remich, postcodes 5500 to 5599</td><td>20,00 €</td><td>3,50 €</td><td><b>25,00 €</b></td></tr><tr><td><span class="zone">Zone 2</span></td><td>Cantons of Luxembourg, Esch sur Alzette and Grevenmacher</td><td>25,00 €</td><td>8,50 €</td><td><b>50,00 €</b></td></tr><tr><td><span class="zone">Zone 3</span></td><td>Cantons of Echternach, Mersch and Capellen</td><td>40,00 €</td><td>9,50 €</td><td><b>70,00 €</b></td></tr><tr><td><span class="zone">Zone 4</span></td><td>Cantons of Diekirch and Redange</td><td>60,00 €</td><td>11,50 €</td><td><b>100,00 €</b></td></tr><tr><td><span class="zone">Zone 5</span></td><td>Cantons of Vianden and Wiltz</td><td>125,00 €</td><td>13,50 €</td><td><b>130,00 €</b></td></tr><tr><td><span class="zone">Zone 6</span></td><td>Canton of Clervaux</td><td>165,00 €</td><td>15,50 €</td><td><b>170,00 €</b></td></tr></tbody></table></div></div>
+<div class="faq rv">
+<details open=""><summary>When can I order?</summary><p>Anytime, 7 days a week, there is no cutoff. You choose your delivery slot at checkout. There is no delivery on Sundays, so Sunday orders are delivered from Monday.</p></details>
+<details><summary>What if I'm not home?</summary><p>Tell us at least 3 hours before your delivery time, by email or phone, if you cannot receive your order. If you are out, we may leave it at your door or with a neighbour, and put a note in your letterbox.</p></details>
+<details><summary>Do you carry orders upstairs?</summary><p>Delivery is guaranteed up to the 2nd floor in buildings without a lift.</p></details>
+<details><summary>How do I pay?</summary><p>You pay the driver when your order arrives. No card is needed online.</p></details>
+<details><summary>Something arrived damaged?</summary><p>For fresh and frozen products, email us photos on the day of delivery or the next day before midnight.</p></details>
+</div></div>
+
+</template>
+<template id="body_contact" name="Marché Tropical: contact content">
+<section class="wrap"><div class="card page mt-contact">
+<p class="eyebrow">We are here to help</p>
+<h1>Customer service</h1>
+<p class="lead muted">Questions about a product, an order or a delivery? Send us a message and we reply during opening hours, or call us.</p>
+<div class="two">
+<span class="hidden" data-for="mt_contact_form" t-att-data-values="{'email_to': res_company.email or 'info@marchetropical.lu'}"/>
+<section class="s_website_form mt-form" data-snippet="s_website_form" data-vcss="001">
+<form action="/website/form/" class="o_mark_required" data-mark="*" data-model_name="mail.mail" data-pre-fill="true" data-success-mode="redirect" data-success-page="/contactus-thank-you" enctype="multipart/form-data" id="mt_contact_form" method="post">
+<div class="s_website_form_rows row s_col_no_bgcolor">
+<div class="s_website_form_field mb-3 col-12 s_website_form_dnone" data-name="Field"><div class="row s_col_no_resize s_col_no_bgcolor"><label class="col-form-label col-sm-auto s_website_form_label"><span class="s_website_form_label_content"/></label><div class="col-sm"><input class="form-control s_website_form_input" name="email_to" type="hidden" value="info@marchetropical.lu"/></div></div></div>
+<div class="s_website_form_field mb-3 col-12 col-lg-6 s_website_form_custom s_website_form_required" data-name="Field" data-type="char"><div class="row s_col_no_resize s_col_no_bgcolor"><label class="col-form-label col-sm-auto s_website_form_label" for="mtc_name"><span class="s_website_form_label_content">Your name</span><span class="s_website_form_mark"> *</span></label><div class="col-sm"><input class="form-control s_website_form_input" data-fill-with="name" id="mtc_name" name="name" required="1" type="text"/></div></div></div>
+<div class="s_website_form_field mb-3 col-12 col-lg-6 s_website_form_custom" data-name="Field" data-type="tel"><div class="row s_col_no_resize s_col_no_bgcolor"><label class="col-form-label col-sm-auto s_website_form_label" for="mtc_phone"><span class="s_website_form_label_content">Phone</span></label><div class="col-sm"><input class="form-control s_website_form_input" data-fill-with="phone" id="mtc_phone" name="phone" type="tel"/></div></div></div>
+<div class="s_website_form_field mb-3 col-12 s_website_form_model_required" data-name="Field" data-type="email"><div class="row s_col_no_resize s_col_no_bgcolor"><label class="col-form-label col-sm-auto s_website_form_label" for="mtc_email"><span class="s_website_form_label_content">Your email</span><span class="s_website_form_mark"> *</span></label><div class="col-sm"><input class="form-control s_website_form_input" data-fill-with="email" id="mtc_email" name="email_from" required="" type="email"/></div></div></div>
+<div class="s_website_form_field mb-3 col-12 s_website_form_model_required" data-name="Field" data-type="char"><div class="row s_col_no_resize s_col_no_bgcolor"><label class="col-form-label col-sm-auto s_website_form_label" for="mtc_subject"><span class="s_website_form_label_content">Subject</span><span class="s_website_form_mark"> *</span></label><div class="col-sm"><input class="form-control s_website_form_input" id="mtc_subject" name="subject" placeholder="A product, my order, delivery…" required="" type="text"/></div></div></div>
+<div class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-name="Field" data-type="text"><div class="row s_col_no_resize s_col_no_bgcolor"><label class="col-form-label col-sm-auto s_website_form_label" for="mtc_msg"><span class="s_website_form_label_content">Your message</span><span class="s_website_form_mark"> *</span></label><div class="col-sm"><textarea class="form-control s_website_form_input" id="mtc_msg" name="description" required="1" rows="5"/></div></div></div>
+<div class="mb-0 py-2 col-12 s_website_form_submit s_website_form_no_submit_label" data-name="Submit Button"><div class="s_website_form_label"/><span id="s_website_form_result"/><a class="btn btn-primary s_website_form_send" href="#" role="button">Send message</a></div>
+</div>
+</form>
+</section>
+<div class="mt-reach">
+<h2>Reach us</h2>
+<p><b>Phone</b><br/>+352 621 751 400</p>
+<p><b>Email</b><br/>info@marchetropical.lu</p>
+<p><b>Shop</b><br/>39 Rue Enz, 5532 Remich, Luxembourg</p>
+<h3>Opening hours</h3>
+<table class="hours"><tbody>
+<tr><td>Monday</td><td>14:00 to 19:00</td></tr><tr><td>Tuesday</td><td>14:00 to 19:00</td></tr><tr><td>Wednesday</td><td>10:00 to 19:00</td></tr><tr><td>Thursday</td><td>10:00 to 19:00</td></tr><tr><td>Friday</td><td>10:00 to 19:00</td></tr><tr><td>Saturday</td><td>10:00 to 19:00</td></tr><tr><td>Sunday</td><td>Closed</td></tr>
+</tbody></table>
+<p class="muted small">Delivery Monday to Friday 20:00 to 22:00, Saturday 11:00 to 20:00. <a href="/delivery">Delivery zones and fees</a></p>
+</div>
+</div>
+</div></section>
+
+</template>
+<template id="body_terms" name="Marché Tropical: terms content">
+<section class="wrap"><div class="card page doc mt-legal">
+<p class="eyebrow">Marché Tropical</p>
+<h1>General terms and conditions of sale</h1>
+<p>These general terms and conditions of sale define the contractual relationship between the branch of the company Jubo Services, Médiation et Consultance Group (JSMCG) S.à.r.l.-S., namely “Marché Tropical”, and its customers.</p>
+<p>Any order placed on www.marchetropical.lu implies acceptance of these general terms and conditions of sale.</p>
+<nav aria-label="Contents" class="toc"><a href="#t1">1. Online purchase</a><a href="#t2">2. Our items</a><a href="#t3">3. Our prices</a><a href="#t4">4. Username and password</a><a href="#t5">5. Orders</a><a href="#t6">6. Payment by credit card</a><a href="#t7">7. Delivery</a><a href="#t8">8. Complaints</a><a href="#t9">9. Right of withdrawal</a><a href="#t10">10. Warranty clause</a><a href="#t11">11. Alcoholic beverages</a><a href="#t12">12. Data protection</a><a href="#t13">13. Intellectual property</a><a href="#t14">14. Information and useful links</a><a href="#t15">15. Mandatory information</a></nav>
+<h2 id="t1">1. Online purchase</h2>
+<p>Any order made by a customer on the website www.marchetropical.lu automatically entails acceptance of these general terms and conditions of sale.</p>
+<p>No final order may be submitted without the customer having previously accepted the general terms and conditions of sale by checking the box provided for this purpose.</p>
+<p>The customer has at any time the possibility to modify or not send their order.</p>
+<p>These present general terms and conditions of sale shall prevail over any other conditions appearing in any other document, except in the case of prior, express and written derogation.</p>
+<h2 id="t2">2. Our items</h2>
+<p>All our items are presented with their name, brand, content and quantity. The photos of the items appearing on the website www.marchetropical.lu are for illustrative purposes, knowing that they may sometimes be modified without notice by the manufacturers.</p>
+<p>The photos, images and other illustrations of our items do not fall within the contractual scope. The liability of Marché Tropical cannot under any circumstances be engaged in this regard.</p>
+<p>The items found on the Marché Tropical website are in principle available. However, it may happen that a product cannot be delivered. This missing product will then be deducted from the order and will not be charged. For this purpose, an information note will be attached to the delivery note. Nevertheless, we strive to ensure that our items are always available.</p>
+<p>Adding an item to the cart does not constitute validation of the order because the item in question may not be available between the time it is added to the cart and the final submission of the order by the customer.</p>
+<h2 id="t3">3. Our prices</h2>
+<p>The prices displayed on the website www.marchetropical.lu are inclusive of VAT and are valid on the day of consultation of the site.</p>
+<p>Delivery of orders is subject to conditions. Except in the case of display error, we guarantee the prices indicated. Marché Tropical cannot be held responsible following a display error.</p>
+<h2 id="t4">4. Username and password of the customer</h2>
+<p>The username and password shall serve as an electronic signature when confirming the order.</p>
+<p>The customer is solely responsible for their username and password.</p>
+<p>Marché Tropical cannot be held responsible in the event of loss and/or dishonest use resulting from it.</p>
+<p>In the event of a forgotten password, the customer has a function on the website allowing them to retrieve it and/or change it if necessary.</p>
+<h2 id="t5">5. Orders</h2>
+<p>Any order automatically generates an order confirmation sent by email to the address provided by the customer when registering their contact details.</p>
+<p>Marché Tropical reserves the right not to honor an order in the event of a dispute with the customer.</p>
+<p>Marché Tropical reserves the right to contact the customer in connection with an order in order to verify its accuracy and to agree with the customer on delivery details.</p>
+<p>Marché Tropical reserves the right to limit quantities sold in order to better manage available stock.</p>
+<p>In the case of an automatic order, the customer agrees to be delivered weekly on the same day and during the same time slot continuously until modification by the customer.</p>
+<p>The customer accepts that prices may fluctuate after the automatic order is activated. The prices of each item in the automatic order may increase or decrease according to market price developments.</p>
+<p>After each order, the customer will be contacted by Marché Tropical to schedule delivery of the items.</p>
+<h2 id="t6">6. Payment by credit card</h2>
+<p>We provide you with the “Worldline” system, a secure and accredited payment system that protects against fraud risks and guarantees the confidentiality of credit card numbers through cryptology procedures. We accept VISA and Mastercard.</p>
+<p>When paying for the order, the credit card is not debited, but we simply request a payment authorization from the issuing banking institutions as a guarantee. It is only after verification of the final delivery note on the day of delivery that the credit card is debited.</p>
+<p>At the time of the order and payment by credit card, an authorization request is made to financial institutions for the total amount of the order and a maximum safety margin of 10%, in order to ensure payment for any weight differences (meat, fish, fruits, vegetables and any other items in these categories).</p>
+<p>The order will only be accepted by the system after verification of the credit card. It is therefore the customer’s responsibility to ensure the validity of their card and to verify that it is among the accepted payment cards.</p>
+<h2 id="t7">7. Delivery</h2>
+<p>Marché Tropical reserves the right to define and/or modify its delivery days according to demand.</p>
+<p>However, deliveries are organized on the following days and times:</p>
+<ul><li>Monday to Friday, between 20:00 and 22:00</li><li>Saturday, between 11:00 and 20:00</li><li>No delivery on Sundays</li></ul>
+<h3>How to place your order</h3>
+<ul><li>Orders can be placed at any time, 7 days a week, with no cutoff time.</li><li>When ordering, the customer chooses a delivery slot among the available slots.</li><li>Orders placed on Sunday are delivered from Monday.</li></ul>
+<p>Delivery is ensured by Marché Tropical throughout the Grand Duchy of Luxembourg and The Moselle, including everywhere in the municipality of Perl in Germany and in the municipality of Sierck les Bains in France. When registering, the customer must indicate the exact delivery address including the postal code.</p>
+<p>Marché Tropical may also entrust delivery to a third party. In this case, that third party organizes its own delivery system and customers placing orders through that platform are subject to its terms and conditions.</p>
+<p>The delivery system is organized according to the 12 cantons of the country plus two zones A and B outside Luxembourg.</p>
+<h3>7.1. Explanation and breakdown of your costs</h3>
+<p>The total price of your order, including delivery, is divided as follows: a) total price of items + b) delivery and packaging fees depending on zones.</p>
+<div class="tbl"><table class="zt"><thead><tr><th>Zone</th><th>Area</th><th>Order range with fee</th><th>Fee</th><th>Free delivery from</th></tr></thead><tbody>
+<tr><td>A</td><td>Perl (Germany), postal code 66706</td><td>20 to 29 €</td><td>4.50 €</td><td>30 €</td></tr>
+<tr><td>B</td><td>Sierck les Bains (France), postal code 57480</td><td>20 to 34 €</td><td>5.50 €</td><td>35 €</td></tr>
+<tr><td>1</td><td>Canton of Remich, postal codes 5500 to 5599</td><td>20 to 24 €</td><td>3.50 €</td><td>25 €</td></tr>
+<tr><td>2</td><td>Cantons of Luxembourg, Esch sur Alzette, Grevenmacher</td><td>25 to 49 €</td><td>8.50 €</td><td>50 €</td></tr>
+<tr><td>3</td><td>Cantons of Echternach, Mersch, Capellen</td><td>40 to 69 €</td><td>9.50 €</td><td>70 €</td></tr>
+<tr><td>4</td><td>Cantons of Diekirch, Rédange</td><td>60 to 99 €</td><td>11.50 €</td><td>100 €</td></tr>
+<tr><td>5</td><td>Cantons of Vianden, Wiltz</td><td>125 to 129 €</td><td>13.50 €</td><td>130 €</td></tr>
+<tr><td>6</td><td>Canton of Clervaux</td><td>165 to 169 €</td><td>15.50 €</td><td>170 €</td></tr>
+</tbody></table></div>
+<h3>Further delivery instructions</h3>
+<ul><li>The customer must indicate the exact delivery location, date and time slot.</li><li>Delivery is guaranteed up to the 2nd floor for buildings without elevators.</li><li>Marché Tropical is not responsible for delays or partial non delivery.</li><li>If the customer cannot receive the order, they must notify Marché Tropical by email or phone at least 3 hours before the delivery time.</li><li>In case of absence, products may be left at the door or with a neighbor, with a note left in the mailbox.</li><li>Force majeure releases both parties from obligations.</li><li>Incorrect address details are the customer’s responsibility.</li></ul>
+<h2 id="t8">8. Complaints</h2>
+<p>For fresh and frozen products, only complaints made on the same day or the next day (before midnight) will be considered. A request must be sent by email with photos before any exchange and/or reimbursement.</p>
+<p>Marché Tropical is not responsible for misuse of products or deterioration after delivery.</p>
+<p>All electronic exchanges are kept indefinitely and may serve as proof.</p>
+<p>After 24 hours, no complaint will be accepted.</p>
+<p>In case of dispute, mediation may be used, otherwise Luxembourg courts apply.</p>
+<h2 id="t9">9. Right of withdrawal</h2>
+<p>For non perishable products only, the customer has a 14 day withdrawal right.</p>
+<p>Return costs are borne by the buyer.</p>
+<p>Products must be intact and in original packaging.</p>
+<p>A withdrawal request must be sent by email with photos before returning.</p>
+<h2 id="t10">10. Warranty clause</h2>
+<p>Products are delivered with a shelf life corresponding to that displayed.</p>
+<h2 id="t11">11. Alcoholic beverages</h2>
+<p>Orders with alcohol require the buyer to confirm they are over 18.</p>
+<p>Delivery must also be received by a person over 18.</p>
+<p>Otherwise, alcohol will not be delivered and refunded or exchanged.</p>
+<h2 id="t12">12. Data protection</h2>
+<p>Personal data processing is under the responsibility of Odoo SA.</p>
+<p>The customer has rights of access, modification, correction and deletion.</p>
+<ul><li>Collected data: name, address, phone, email, order history</li><li>Cookies are used for site functionality</li><li>Tracking tools: Google Analytics, Facebook Pixel, Microsoft Clarity</li><li>Data remains anonymous unless logged into those services</li><li>SMS/WhatsApp notifications are sent via BulkSMS using only phone number and message text.</li></ul>
+<h2 id="t13">13. Intellectual property</h2>
+<p>Any reproduction of this site is strictly prohibited and subject to legal action.</p>
+<h2 id="t14">14. Information and useful links</h2>
+<p>Return address: 39 Rue Enz, L-5532 Remich, Luxembourg</p>
+<ul><li>European dispute resolution platform</li><li>Withdrawal form</li><li>CNPD Luxembourg</li></ul>
+<h2 id="t15">15. Mandatory information</h2>
+<p>Marché Tropical<br/>39 Rue Enz, L-5532 Remich, Luxembourg<br/>Phone: +352 26 77 42 51<br/>Email: info@marchetropical.lu<br/>Website: www.marchetropical.lu</p>
+<p>Branch of: Jubo Services, Médiation et Consultance Group (JSMCG), Schengen, Luxembourg<br/>VAT: LU33134082<br/>Authorizations and approvals: see <a href="/legal-information">Legal information</a></p>
+</div></section>
+
+</template>
+<template id="body_legal" name="Marché Tropical: legal content">
+<section class="wrap"><div class="card page doc mt-legal">
+<p class="eyebrow">Marché Tropical</p>
+<h1>Legal information</h1>
+<div class="two">
+<div><h2>Marché Tropical</h2><p>39, Rue Enz, L-5532 Remich, Luxembourg<br/>Phone: +352 26 77 42 51<br/>Mobile: +352 621 75 14 00<br/>Email: info@marchetropical.lu<br/>Website: www.marchetropical.lu</p></div>
+<div><h2>Branch of</h2><p>Jubo Services, Médiation et Consultance Group (JSMCG)<br/>5 Baachergaass, L-5444 Schengen, Luxembourg<br/>Phone: +352 26 95 75 62<br/>Mobile: +352 621 46 33 45<br/>Email: biagui@jubomediation.lu<br/>Website: www.jubomediation.lu</p></div>
+</div>
+<h2>Registration</h2>
+<div class="tbl"><table class="zt"><tbody>
+<tr><th>LBR number</th><td>B255694</td></tr>
+<tr><th>VAT number</th><td>LU33134082</td></tr>
+<tr><th>Authorizations</th><td>10129614/0, 10129614/1</td></tr>
+<tr><th>Licences</th><td>MAMP (arrêté ministériel du 21.09.2020)<br/>MAMCC (arrêté ministériel du 23.05.2016)</td></tr>
+</tbody></table></div>
+<p class="muted small">See also our <a href="/terms-conditions">general terms and conditions of sale</a>.</p>
+</div></section>
+
+</template>
+<template id="body_products" name="Marché Tropical: products content">
+<section class="wrap mt-products"><p class="eyebrow">Our shelves</p><h1>All products</h1><p class="lead muted">Over 850 African, Caribbean and Asian groceries, from rice sacks and gari to spices, sauces, drinks and hair care. Here are some favourites.</p><div class="prow mt-grid"><t t-call="marche_tropical_site.cards"><t t-set="tids" t-value="[244,120,105,106,107,127,143,242,240,113,255,94,121,196,256,253,209,115,122,123,102,223,237,236,248,208,217,225,235,233,215]"/><t t-set="style" t-valuef="pt"/><t t-set="meta" t-value="{&quot;244&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Daawat \u00b7 2kg&quot;, 2], &quot;120&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;AFP \u00b7 900g&quot;, 0], &quot;105&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Praise \u00b7 1kg&quot;, 1], &quot;106&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;African Beauty&quot;, 0], &quot;107&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Marguerite&quot;, 0], &quot;127&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Laila \u00b7 2kg&quot;, 2], &quot;143&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Nouveau \u00b7 1kg&quot;, 1], &quot;242&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Daawat \u00b7 2kg&quot;, 2], &quot;240&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Daawat \u00b7 1kg&quot;, 1], &quot;113&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;TRS \u00b7 2kg&quot;, 2], &quot;255&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Tropical Sun&quot;, 0], &quot;94&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Jumbo \u00b7 1kg&quot;, 1], &quot;121&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Africa Village&quot;, 0], &quot;196&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Knorr&quot;, 0], &quot;256&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Tropical Sun&quot;, 0], &quot;253&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Lion&quot;, 0], &quot;209&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Adja \u00b7 1kg&quot;, 1], &quot;115&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Desi \u00b7 400g&quot;, 0], &quot;122&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Desi \u00b7 400g&quot;, 0], &quot;123&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Desi&quot;, 0], &quot;102&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Desi \u00b7 400g&quot;, 0], &quot;223&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Power Malt&quot;, 0], &quot;237&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Vimto \u00b7 330ml&quot;, 0], &quot;236&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Old Jamaica \u00b7 50cl&quot;, 0], &quot;248&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Rubicon&quot;, 0], &quot;208&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Maaza \u00b7 1L&quot;, 0], &quot;217&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Starling&quot;, 0], &quot;225&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;OKF&quot;, 0], &quot;235&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Old Jamaica&quot;, 0], &quot;233&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Vimto \u00b7 500ml&quot;, 0], &quot;215&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Starling&quot;, 0]}"/></t></div><p class="mt-cta"><a class="btn y lg" href="/shop">Browse the full shop</a></p></section>
+</template>
+</odoo>

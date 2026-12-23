@@ -64,8 +64,18 @@ def save_data_uri(uri, name=None):
 IMG_KEY_BY_URI = {v: k for k, v in IMG.items()}
 
 
+IDX_BY_IMGKEY = {}
+for _i, _p in enumerate(PRODS):
+    if _p['img']:
+        IDX_BY_IMGKEY.setdefault(_p['img'], _i)
+
+
 def img_src(uri):
-    return save_data_uri(uri, IMG_KEY_BY_URI.get(uri))
+    # A product cut out from the design is swapped for that product's own photo in Odoo.
+    key = IMG_KEY_BY_URI.get(uri)
+    if key in IDX_BY_IMGKEY:
+        return f"/web/image/product.template/{PRODS[IDX_BY_IMGKEY[key]]['tid']}/image_512"
+    return save_data_uri(uri, key)
 
 
 def prod_img(i):
@@ -301,6 +311,11 @@ def build_footer():
     help_col = cols[-1]
     extra = s.new_tag('a', href='/legal-information'); extra.string = 'Legal information'
     s.select('.ft3-top > div')[-1].append(extra)
+    store = s.new_tag('a', href='/our-store'); store.string = 'Our store'
+    s.select('.ft3-top > div')[-1].insert(0, store)
+    for a in s.select('a'):
+        if a.get_text().strip() == 'Complaints and returns':
+            a['href'] = '/terms-conditions#t8'
     return s
 
 
@@ -364,6 +379,33 @@ def main():
         v, p = page_xml(f'page_{key}', title, url, body, f'mt-{key}', desc)
         views.append(v); pages.append(p)
 
+    # Bodies shared by the redesigned versions of the shop's existing pages
+    CONTENT = os.path.join(HERE, 'src_mod', 'content')
+    bodies = {
+        'about': unmark(to_xml(build_simple('about'))),
+        'delivery': unmark(to_xml(build_simple('delivery'))),
+        'contact': to_xml(BeautifulSoup(open(os.path.join(CONTENT, 'contact.html')).read(), 'html.parser')),
+        'terms': to_xml(BeautifulSoup(open(os.path.join(CONTENT, 'terms.html')).read(), 'html.parser')),
+        'legal': to_xml(BeautifulSoup(open(os.path.join(CONTENT, 'legal.html')).read(), 'html.parser')),
+    }
+    pk = DATA['picks']
+    allidx = list(dict.fromkeys(pk['staples'] + pk['spice'] + pk['drinks']))
+    bodies['products'] = ('<section class="wrap mt-products"><p class="eyebrow">Our shelves</p><h1>All products</h1>'
+        '<p class="lead muted">Over 850 African, Caribbean and Asian groceries, from rice sacks and gari to spices, sauces, drinks and hair care. Here are some favourites.</p>'
+        '<div class="prow mt-grid">' + qweb_cards('p', tids_of(allidx), 'pt', f'<t t-set="meta" t-value="{json.dumps(meta_json(allidx)).replace(chr(34), "&quot;")}"/>') + '</div>'
+        '<p class="mt-cta"><a class="btn y lg" href="/shop">Browse the full shop</a></p></section>')
+    btpl = ''.join(f'<template id="body_{k}" name="Marché Tropical: {k} content">\n{v}\n</template>\n' for k, v in bodies.items())
+    open(f'{OUT}/views/bodies.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<odoo>\n' + btpl + '</odoo>\n')
+    # The shop's existing pages keep their address and record; the module swaps their content for the redesign.
+    ovr = [('/our-store', 'about'), ('/about-us', 'about'), ('/contact-us', 'contact'), ('/contactus', 'contact'),
+           ('/delivery-conditions', 'delivery'), ('/terms-conditions', 'terms'), ('/legal-information', 'legal'), ('/products', 'products')]
+    orec = ''
+    for url, body in ovr:
+        rid = 'ovr_' + re.sub(r'[^a-z]+', '_', url.strip('/'))
+        orec += (f'<record id="{rid}" model="ir.ui.view">\n  <field name="name">Marché Tropical: {url} redesigned</field>\n  <field name="type">qweb</field>\n'
+                 f'  <field name="priority">99</field>\n  <field name="inherit_id" search="[(\'page_ids.url\', \'=\', \'{url}\')]"/>\n'
+                 f'  <field name="arch" type="xml"><data><xpath expr="//*[@id=\'wrap\']" position="replace"><div id="wrap" class="mt mt-{body}"><t t-call="{MOD}.body_{body}"/></div></xpath></data></field>\n</record>\n')
+    open(f'{OUT}/views/overrides.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<odoo>\n' + orec + '</odoo>\n')
     open(f'{OUT}/views/pages.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<odoo>\n' + '\n'.join(views) + '\n' + '\n'.join(pages) + '\n</odoo>\n')
 
     layout = f'''<?xml version="1.0" encoding="utf-8"?>
@@ -441,13 +483,13 @@ def main():
     open(f'{OUT}/data/website_data.xml', 'w').write(data)
     manifest = {
         'name': 'Marché Tropical Website',
-        'version': '19.0.1.0.2',
+        'version': '19.0.1.1.0',
         'category': 'Website',
         'summary': 'The Marché Tropical redesign: homepage, recipes, delivery page and brand styling for the shop',
         'author': 'DubemtheDsgnr',
         'license': 'LGPL-3',
         'depends': ['website_sale'],
-        'data': ['views/components.xml', 'views/layout.xml', 'views/pages.xml', 'data/website_data.xml'],
+        'data': ['views/components.xml', 'views/layout.xml', 'views/pages.xml', 'views/bodies.xml', 'views/overrides.xml', 'data/website_data.xml'],
         'installable': True,
         'application': False,
     }

@@ -127,3 +127,41 @@ header#top {
 
 // footer logo: same crop of the square logo file
 .mt-footer .ftlogo img { height: 54px !important; width: auto !important; max-width: none !important; aspect-ratio: 3 / 1; object-fit: cover; object-position: 50% 50%; background: transparent; }
+
+// ---------- redesigned content pages (terms, legal, contact, products) ----------
+.mt .mt-legal { max-width: 860px; margin: 32px auto 56px; }
+.mt .mt-legal h2 { margin-top: 2em; scroll-margin-top: 140px; }
+.mt .mt-legal h3 { margin-top: 1.4em; font-size: 1.05rem; }
+.mt .mt-legal p, .mt .mt-legal li { line-height: 1.65; }
+.mt .mt-legal ul { padding-left: 1.2em; }
+.mt .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 8px; }
+.mt .toc a { padding: 6px 12px; border: 1px solid $mt-line; border-radius: 999px; font-size: 13px; font-weight: 600; color: $mt-ink; text-decoration: none; background: #fff; }
+.mt .toc a:hover { border-color: $mt-or; color: $mt-or-d; }
+.mt .tbl { overflow-x: auto; margin: 12px 0; }
+.mt table.zt { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mt table.zt th, .mt table.zt td { padding: 10px 12px; border-bottom: 1px solid $mt-line; text-align: left; vertical-align: top; }
+.mt table.zt thead th { background: $mt-cream; font-weight: 700; }
+.mt .mt-contact { margin: 32px auto 56px; }
+.mt .mt-contact .two { align-items: start; }
+.mt .mt-form { padding: 0; background: transparent; }
+.mt .mt-form .s_website_form_rows { --bs-gutter-x: 16px; }
+.mt .mt-form .s_website_form_field > .row { flex-direction: column; }
+.mt .mt-form .s_website_form_label { width: auto !important; padding: 0 0 6px; font-weight: 600; font-size: 14px; }
+.mt .mt-form .s_website_form_mark { color: $mt-or; }
+.mt .mt-form .form-control { border-radius: 12px; border: 1px solid $mt-line; padding: 12px 14px; min-height: 46px; font: inherit; }
+.mt .mt-form .form-control:focus { border-color: $mt-gr; box-shadow: 0 0 0 3px rgba(15, 109, 30, .12); }
+.mt .mt-form .s_website_form_send { min-height: 48px; padding: 12px 26px; }
+.mt .mt-reach { background: $mt-cream; border-radius: 18px; padding: 22px 24px; }
+.mt .mt-reach table.hours { width: 100%; }
+.mt .mt-reach table.hours td { padding: 6px 0; border-bottom: 1px dashed $mt-line; }
+.mt .mt-reach table.hours td + td { text-align: right; }
+.mt .mt-reach table.hours tr.today td { font-weight: 800; color: $mt-gr; }
+.mt .mt-products { padding-block: 40px 56px; }
+.mt .mt-products .mt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; overflow: visible; }
+.mt .mt-cta { margin-top: 26px; text-align: center; }
+
+// ---------- product page: keep the photo a sensible size ----------
+#product_detail_main .o_wsale_product_images img, #product_detail .product_detail_img, .o_wsale_product_page .carousel-item img {
+  max-height: 520px; object-fit: contain; width: 100%; background: #fff;
+}
+@media (max-width: 767.98px) { #product_detail_main .o_wsale_product_images img, #product_detail .product_detail_img, .o_wsale_product_page .carousel-item img { max-height: 340px; } }

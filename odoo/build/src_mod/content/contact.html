@@ -1,0 +1,32 @@
+<section class="wrap"><div class="card page mt-contact">
+<p class="eyebrow">We are here to help</p>
+<h1>Customer service</h1>
+<p class="lead muted">Questions about a product, an order or a delivery? Send us a message and we reply during opening hours, or call us.</p>
+<div class="two">
+<span class="hidden" data-for="mt_contact_form" t-att-data-values="{'email_to': res_company.email or 'info@marchetropical.lu'}"></span>
+<section class="s_website_form mt-form" data-vcss="001" data-snippet="s_website_form">
+<form id="mt_contact_form" action="/website/form/" method="post" enctype="multipart/form-data" class="o_mark_required" data-mark="*" data-pre-fill="true" data-model_name="mail.mail" data-success-mode="redirect" data-success-page="/contactus-thank-you">
+<div class="s_website_form_rows row s_col_no_bgcolor">
+<div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_dnone"><div class="row s_col_no_resize s_col_no_bgcolor"><label class="col-form-label col-sm-auto s_website_form_label"><span class="s_website_form_label_content"></span></label><div class="col-sm"><input type="hidden" class="form-control s_website_form_input" name="email_to" value="info@marchetropical.lu"/></div></div></div>
+<div data-name="Field" class="s_website_form_field mb-3 col-12 col-lg-6 s_website_form_custom s_website_form_required" data-type="char"><div class="row s_col_no_resize s_col_no_bgcolor"><label class="col-form-label col-sm-auto s_website_form_label" for="mtc_name"><span class="s_website_form_label_content">Your name</span><span class="s_website_form_mark"> *</span></label><div class="col-sm"><input class="form-control s_website_form_input" type="text" name="name" required="1" data-fill-with="name" id="mtc_name"/></div></div></div>
+<div data-name="Field" class="s_website_form_field mb-3 col-12 col-lg-6 s_website_form_custom" data-type="tel"><div class="row s_col_no_resize s_col_no_bgcolor"><label class="col-form-label col-sm-auto s_website_form_label" for="mtc_phone"><span class="s_website_form_label_content">Phone</span></label><div class="col-sm"><input class="form-control s_website_form_input" type="tel" name="phone" data-fill-with="phone" id="mtc_phone"/></div></div></div>
+<div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_model_required" data-type="email"><div class="row s_col_no_resize s_col_no_bgcolor"><label class="col-form-label col-sm-auto s_website_form_label" for="mtc_email"><span class="s_website_form_label_content">Your email</span><span class="s_website_form_mark"> *</span></label><div class="col-sm"><input class="form-control s_website_form_input" type="email" name="email_from" required="" data-fill-with="email" id="mtc_email"/></div></div></div>
+<div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_model_required" data-type="char"><div class="row s_col_no_resize s_col_no_bgcolor"><label class="col-form-label col-sm-auto s_website_form_label" for="mtc_subject"><span class="s_website_form_label_content">Subject</span><span class="s_website_form_mark"> *</span></label><div class="col-sm"><input class="form-control s_website_form_input" type="text" name="subject" required="" id="mtc_subject" placeholder="A product, my order, delivery…"/></div></div></div>
+<div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="text"><div class="row s_col_no_resize s_col_no_bgcolor"><label class="col-form-label col-sm-auto s_website_form_label" for="mtc_msg"><span class="s_website_form_label_content">Your message</span><span class="s_website_form_mark"> *</span></label><div class="col-sm"><textarea class="form-control s_website_form_input" name="description" required="1" id="mtc_msg" rows="5"></textarea></div></div></div>
+<div class="mb-0 py-2 col-12 s_website_form_submit s_website_form_no_submit_label" data-name="Submit Button"><div class="s_website_form_label"></div><span id="s_website_form_result"></span><a href="#" role="button" class="btn btn-primary s_website_form_send">Send message</a></div>
+</div>
+</form>
+</section>
+<div class="mt-reach">
+<h2>Reach us</h2>
+<p><b>Phone</b><br/>+352 621 751 400</p>
+<p><b>Email</b><br/>info@marchetropical.lu</p>
+<p><b>Shop</b><br/>39 Rue Enz, 5532 Remich, Luxembourg</p>
+<h3>Opening hours</h3>
+<table class="hours"><tbody>
+<tr><td>Monday</td><td>14:00 to 19:00</td></tr><tr><td>Tuesday</td><td>14:00 to 19:00</td></tr><tr><td>Wednesday</td><td>10:00 to 19:00</td></tr><tr><td>Thursday</td><td>10:00 to 19:00</td></tr><tr><td>Friday</td><td>10:00 to 19:00</td></tr><tr><td>Saturday</td><td>10:00 to 19:00</td></tr><tr><td>Sunday</td><td>Closed</td></tr>
+</tbody></table>
+<p class="muted small">Delivery Monday to Friday 20:00 to 22:00, Saturday 11:00 to 20:00. <a href="/delivery">Delivery zones and fees</a></p>
+</div>
+</div>
+</div></section>
