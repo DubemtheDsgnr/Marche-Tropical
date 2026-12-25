@@ -1,5 +1,5 @@
 {'name': 'Marché Tropical Website',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.1.1',
     'category': 'Website',
     'summary': 'The Marché Tropical redesign: homepage, recipes, delivery page and brand styling for the shop',
     'author': 'DubemtheDsgnr',

@@ -144,8 +144,15 @@ header#top {
 .mt .mt-contact { margin: 32px auto 56px; }
 .mt .mt-contact .two { align-items: start; }
 .mt .mt-form { padding: 0; background: transparent; }
-.mt .mt-form .s_website_form_rows { --bs-gutter-x: 16px; }
-.mt .mt-form .s_website_form_field > .row { flex-direction: column; }
+.mt .mt-form .row { display: flex; flex-wrap: wrap; grid-auto-flow: initial; grid-auto-columns: initial; overflow: visible; padding-bottom: 0; gap: 0; scroll-snap-type: none; }
+.mt .mt-form .s_website_form_rows { display: grid; grid-template-columns: 1fr; gap: 0 16px; margin: 0; }
+.mt .mt-form .s_website_form_rows > * { width: auto; max-width: none; padding: 0; margin: 0 0 14px; grid-column: 1 / -1; }
+@media (min-width: 600px) { .mt .mt-form .s_website_form_rows { grid-template-columns: 1fr 1fr; } .mt .mt-form .s_website_form_rows > .col-lg-6 { grid-column: auto; } }
+.mt .mt-form .s_website_form_dnone { display: none !important; }
+.mt .mt-form .s_website_form_field > .row { flex-direction: column; flex-wrap: nowrap; margin: 0; }
+.mt .mt-form .s_website_form_field > .row > * { width: 100%; max-width: 100%; flex: none; padding: 0; }
+.mt .mt-form .form-control { display: block; width: 100%; background: #fff; color: $mt-ink; }
+.mt .mt-form textarea.form-control { min-height: 130px; resize: vertical; }
 .mt .mt-form .s_website_form_label { width: auto !important; padding: 0 0 6px; font-weight: 600; font-size: 14px; }
 .mt .mt-form .s_website_form_mark { color: $mt-or; }
 .mt .mt-form .form-control { border-radius: 12px; border: 1px solid $mt-line; padding: 12px 14px; min-height: 46px; font: inherit; }
