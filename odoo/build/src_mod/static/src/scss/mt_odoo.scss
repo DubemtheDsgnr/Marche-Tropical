@@ -172,3 +172,6 @@ header#top {
   max-height: 520px; object-fit: contain; width: 100%; background: #fff;
 }
 @media (max-width: 767.98px) { #product_detail_main .o_wsale_product_images img, #product_detail .product_detail_img, .o_wsale_product_page .carousel-item img { max-height: 340px; } }
+
+// content stays visible if the behaviour script does not run (editor, blocked script)
+html:not(.mt-js) .mt .rv, html:not(.mt-js) .mt .rv-zoom { opacity: 1 !important; transform: none !important; }

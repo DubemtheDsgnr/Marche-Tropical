@@ -5,8 +5,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap"/>
-    <link rel="stylesheet" href="/marche_tropical_site/static/src/css/mt.css?v=d72543d0d8"/>
-    <script src="/marche_tropical_site/static/src/js/mt.js?v=d72543d0d8" defer="defer"></script>
+    <link rel="stylesheet" href="/marche_tropical_site/static/src/css/mt.css?v=058cbffa00"/>
+    <script src="/marche_tropical_site/static/src/js/mt.js?v=058cbffa00" defer="defer"></script>
   </xpath>
 </template>
 <template id="mt_util" inherit_id="website.layout" name="Marché Tropical: delivery bar and departments" priority="90">

@@ -1,3 +1,4 @@
+document.documentElement.classList.add('mt-js');
 /* Marché Tropical site behaviour on Odoo: slider, reveals, recipe and product tabs, videos,
    delivery zone checker, next delivery and opening hours, and add to cart through Odoo's /shop/cart/add. */
 (function () {
@@ -104,7 +105,7 @@
   function motion() {
     const els = $$('.mt .rv, .mt .rv-zoom, .mt .bigcart');
     const count = box => { if (reduced()) return; box.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); };
-    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    if (!('IntersectionObserver' in window) || document.hidden) { els.forEach(e => e.classList.add('in')); return; }
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
     els.forEach(e => io.observe(e));
     const facts = $('.mt .h3facts'); if (facts) { const fo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { count(e.target); fo.disconnect(); } })); fo.observe(facts); }
