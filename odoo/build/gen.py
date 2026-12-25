@@ -323,7 +323,8 @@ def build_util():
     return ('<div class="mt mt-util"><div class="util"><div class="wrap util-in">'
             '<span class="util-l"><span class="dot"></span><b>Delivery Monday to Saturday</b><span class="sep">·</span>Pay on delivery'
             '<span class="sep hide-s">·</span><span class="hide-s">Free delivery in Remich from 25 €</span></span>'
-            '<span class="util-r"><span id="openToday"></span><span class="sep">·</span><a href="/delivery">Delivery</a><span class="sep">·</span><a href="/contact-us">Help</a></span>'
+            '<span class="util-r"><span id="openToday"></span><span class="sep">·</span><a href="/delivery">Delivery</a><span class="sep">·</span><a href="/contact-us">Help</a>'
+            '<t t-if="len(frontend_languages) &gt; 1"><span class="sep">·</span><span class="langsw" role="group" aria-label="Language"><t t-foreach="frontend_languages.values()" t-as="lg"><a class="js_change_lang" t-att-href="url_localized(lang_code=lg.code, prefetch_langs=True, force_default_lang=True)" t-att-data-url_code="lg.url_code" t-att-aria-pressed="\'true\' if lg.code == lang else \'false\'" t-out="lg.url_code.split(\'_\')[0].upper()"></a></t></span></t></span>'
             '</div></div></div>')
 
 
@@ -421,7 +422,7 @@ def main():
 </template>
 <template id="mt_util" inherit_id="website.layout" name="Marché Tropical: delivery bar and departments" priority="90">
   <xpath expr="//header" position="before">{to_xml(build_util())}</xpath>
-  <xpath expr="//header" position="inside">{to_xml(build_catnav())}</xpath>
+  <xpath expr="//header" position="inside">{open(os.path.join(HERE, 'src_mod', 'content', 'header.xml')).read()}{to_xml(build_catnav())}</xpath>
 </template>
 <template id="mt_footer" inherit_id="website.layout" name="Marché Tropical: footer" priority="99">
   <xpath expr="//div[@id='footer']" position="replace">
@@ -434,6 +435,8 @@ def main():
     # components, assets, data, manifest
     SRC = os.path.join(HERE, 'src_mod')
     shutil.copy(f'{SRC}/views/components.xml', f'{OUT}/views/components.xml')
+    shop = open(f'{SRC}/views/shop.xml').read().replace('t-value="MT_META"', 't-value="' + __import__('html').escape(json.dumps(meta_json(range(len(PRODS)))), quote=True) + '"')
+    open(f'{OUT}/views/shop.xml', 'w').write(shop)
     os.makedirs(f'{OUT}/static/src/js', exist_ok=True); os.makedirs(f'{OUT}/static/src/scss', exist_ok=True)
     js = open(f'{SRC}/static/src/js/mt.js').read().replace('__ZONES__', json.dumps(DATA['zones']))
     open(f'{OUT}/static/src/js/mt.js', 'w').write(js)
@@ -483,13 +486,13 @@ def main():
     open(f'{OUT}/data/website_data.xml', 'w').write(data)
     manifest = {
         'name': 'Marché Tropical Website',
-        'version': '19.0.1.1.2',
+        'version': '19.0.1.2.0',
         'category': 'Website',
         'summary': 'The Marché Tropical redesign: homepage, recipes, delivery page and brand styling for the shop',
         'author': 'DubemtheDsgnr',
         'license': 'LGPL-3',
         'depends': ['website_sale'],
-        'data': ['views/components.xml', 'views/layout.xml', 'views/pages.xml', 'views/bodies.xml', 'views/overrides.xml', 'data/website_data.xml'],
+        'data': ['views/components.xml', 'views/shop.xml', 'views/layout.xml', 'views/pages.xml', 'views/bodies.xml', 'views/overrides.xml', 'data/website_data.xml'],
         'installable': True,
         'application': False,
     }

@@ -175,3 +175,57 @@ header#top {
 
 // content stays visible if the behaviour script does not run (editor, blocked script)
 html:not(.mt-js) .mt .rv, html:not(.mt-js) .mt .rv-zoom { opacity: 1 !important; transform: none !important; }
+
+// ---------- header in the redesign's layout (replaces Odoo's navbar) ----------
+header#top > nav.navbar { display: none !important; }
+header#top { background: #fff; box-shadow: none !important; }
+.mt .langsw a { display: inline-block; color: #DCEBDD; font: 600 12px/1 $mt-font; padding: 5px 8px; border-radius: 6px; text-decoration: none; }
+.mt .langsw a[aria-pressed="true"] { background: #fff; color: $mt-gr-d; }
+.mt-hdrow .hd { position: relative; top: auto; }
+.mt-hdrow .hd .logo { flex: none; }
+.mt-hdrow .hd .logo-img { height: 60px; width: auto; aspect-ratio: 3 / 1; object-fit: cover; object-position: 50% 50%; }
+.mt-hdrow .hd .badge:empty, .mt-hdrow .hd .badge.d-none { display: none; }
+.mt-hdrow .deliver { text-decoration: none !important; color: $mt-ink !important; }
+.mt-hdrow .side-body a { text-decoration: none; }
+.mt-hdrow .side-body h3:first-child { margin-top: 10px; }
+html.mt-noscroll, html.mt-noscroll body { overflow: hidden; }
+
+// ---------- shop ----------
+.mt-shop .resbar { background: $mt-cream; }
+.mt-shop .resbar-in { min-height: 52px; }
+.mt-shop .resbar b { color: $mt-or; }
+.mt-shop .sortlbl select { min-height: 38px; border-radius: 8px; padding: 6px 30px 6px 10px; }
+.mt-shop .results { padding-top: 22px; padding-bottom: 48px; }
+.mt-shop .fgrp h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: $mt-ink; margin-bottom: 8px; }
+.mt-shop .fgrp a { color: $mt-ink; text-decoration: none; }
+.mt-shop .fgrp a:hover { color: $mt-or; }
+.mt-shop .fgrp a.on { color: $mt-or; font-weight: 700; }
+.mt-shop .chips .chip { text-decoration: none; color: $mt-ink; }
+.mt-shop .resh { font-size: 24px; margin: 0 0 14px; }
+.mt-shop .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 22px 18px; }
+.mt-shop .pager a { min-width: 40px; height: 40px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #C9CFCB; border-radius: 8px; background: #fff; color: $mt-ink; text-decoration: none; font-weight: 600; }
+.mt-shop .pager a:hover { border-color: $mt-ink; }
+.mt-shop .pager a[aria-current="page"] { border-color: $mt-or; background: $mt-or; color: #fff; }
+.mt .pt .heart { position: absolute; top: 8px; right: 8px; z-index: 2; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); color: $mt-ink; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.mt .pt .heart:hover, .mt .pt .heart[aria-pressed="true"] { color: $mt-or; }
+.mt .pt .heart[aria-pressed="true"] path { fill: currentColor; }
+.mt .stp.busy, .mt .add.busy { opacity: .6; pointer-events: none; }
+
+// ---------- phones ----------
+@media (max-width: 760px) {
+  .mt-hdrow .hd-in { gap: 8px 6px; }
+  .mt-hdrow .hd .logo-img { height: 42px; }
+  .mt-hdrow .ibtn { padding: 6px 7px; }
+  .mt-hdrow .hd-actions .acct { display: none; }
+  .mt-shop .resbar-in { font-size: 13px; gap: 6px 12px; }
+  .mt-shop .sortlbl { font-size: 13px; }
+  .mt-shop .results { padding-top: 14px; gap: 14px; }
+  .mt-shop .filters { position: sticky; top: 0; z-index: 5; background: #fff; padding: 8px 0; }
+  .mt-shop .resh { font-size: 20px; }
+  .mt-shop .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .mt .pt .ctl .add, .mt .pt .ctl .stp { height: 36px; }
+  .mt .pt .ctl .stp button { width: 30px; height: 36px; }
+  .mt .pt .heart { width: 30px; height: 30px; top: 6px; right: 6px; }
+  .mt-shop .pager a { min-width: 36px; height: 36px; padding: 0 9px; }
+  .mt .util-in { font-size: 12px; }
+}

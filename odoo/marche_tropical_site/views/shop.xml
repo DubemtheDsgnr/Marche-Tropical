@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- The Odoo shop (/shop, categories, search) in the redesign's results layout: results bar, department and price filters, live product cards, pager. -->
+<template id="mt_shop" inherit_id="website_sale.products" name="Marché Tropical: shop" priority="99">
+  <xpath expr="//div[@id='wrap']" position="replace">
+  <div id="wrap" class="mt mt-shop js_sale o_wsale_products_page">
+    <t t-set="PT" t-value="request.env['product.template']"/>
+    <t t-set="mt_label" t-value="search and ('“%s”' % search) or (category and category.name) or 'All products'"/>
+    <t t-set="mt_off" t-value="pager and pager.get('offset') or 0"/>
+    <t t-set="mt_min" t-value="float(request.params.get('min_price') or 0)"/>
+    <t t-set="mt_max" t-value="float(request.params.get('max_price') or 0)"/>
+    <t t-set="mt_bands" t-value="[(0, 2, 'Under 2 €'), (2, 5, '2 to 5 €'), (5, 10, '5 to 10 €'), (10, 20, '10 to 20 €'), (20, 0, '20 € and above')]"/>
+    <div class="resbar"><div class="wrap resbar-in">
+      <span t-if="search_count">
+        <t t-out="mt_off + 1"/>-<t t-out="mt_off + len(products)"/> of <t t-out="search_count"/> results for <b t-out="mt_label"/>
+      </span>
+      <span t-else="">No results for <b t-out="mt_label"/></span>
+      <label class="sortlbl">Sort by:
+        <select class="mt-sort" aria-label="Sort products">
+          <t t-foreach="website_sale_sortable" t-as="so">
+            <option t-att-value="keep(order=so[0])" t-att-selected="'selected' if so[0] == (request.params.get('order') or website.shop_default_sort) else None" t-out="so[1]"/>
+          </t>
+        </select>
+      </label>
+    </div></div>
+    <div class="wrap results">
+      <aside class="filters" aria-label="Filters">
+        <button type="button" class="fbtn" aria-expanded="false" aria-controls="fBody">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters
+        </button>
+        <div id="fBody">
+          <div class="fgrp"><h3>Department</h3>
+            <a t-att-href="keep('/shop')" t-att-class="'on' if not category else None">Any department</a>
+            <t t-foreach="categories" t-as="c">
+              <t t-set="n" t-value="PT.search_count([('public_categ_ids', 'child_of', c.id), ('is_published', '=', True), ('sale_ok', '=', True)])"/>
+              <a t-if="n" t-att-href="keep('/shop/category/%s' % request.env['ir.http']._slug(c))" t-att-class="'on' if category and (category.id == c.id or category.parent_id.id == c.id) else None"><t t-out="c.name"/> <span class="ct">(<t t-out="n"/>)</span></a>
+            </t>
+          </div>
+          <div class="fgrp"><h3>Price</h3>
+            <a t-att-href="keep(min_price=0, max_price=0)" t-att-class="'on' if not (mt_min or mt_max) else None">Any price</a>
+            <t t-foreach="mt_bands" t-as="bd">
+              <a t-att-href="keep(min_price=bd[0] or 0.01, max_price=bd[1] and bd[1] - 0.01 or 0)" t-att-class="'on' if mt_min and abs(mt_min - (bd[0] or 0.01)) &lt; 0.02 else None" t-out="bd[2]"/>
+            </t>
+          </div>
+          <div class="fgrp"><h3>Delivery</h3><p class="small muted">Delivered Monday to Saturday and paid on delivery. Free in Remich from 25 €.</p></div>
+        </div>
+      </aside>
+      <section aria-label="Results">
+        <div class="chips" t-if="search or category or mt_min or mt_max">
+          <a t-if="search" class="chip" t-att-href="keep(search='')">“<t t-out="search"/>” <span aria-hidden="true">✕</span><span class="sr">Remove filter</span></a>
+          <a t-if="category" class="chip" t-att-href="keep('/shop')"><t t-out="category.name"/> <span aria-hidden="true">✕</span><span class="sr">Remove filter</span></a>
+          <a t-if="mt_min or mt_max" class="chip" t-att-href="keep(min_price=0, max_price=0)">Price <span aria-hidden="true">✕</span><span class="sr">Remove filter</span></a>
+        </div>
+        <h1 class="resh" t-out="category and category.name or (search and 'Results' or 'Results')"/>
+        <div t-if="products" class="grid">
+          <t t-call="marche_tropical_site.cards">
+            <t t-set="tids" t-value="products.ids"/>
+            <t t-set="style" t-valuef="pt"/>
+            <t t-set="meta" t-value="{&quot;262&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;TRS \u00b7 30g&quot;, 0], &quot;256&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Tropical Sun&quot;, 0], &quot;255&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Tropical Sun&quot;, 0], &quot;254&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Lion&quot;, 0], &quot;253&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Lion&quot;, 0], &quot;252&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Encona \u00b7 142ml&quot;, 0], &quot;251&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Encona&quot;, 0], &quot;250&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Zena \u00b7 125g&quot;, 0], &quot;248&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Rubicon&quot;, 0], &quot;244&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Daawat \u00b7 2kg&quot;, 2], &quot;242&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Daawat \u00b7 2kg&quot;, 2], &quot;240&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Daawat \u00b7 1kg&quot;, 1], &quot;239&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Goya&quot;, 0], &quot;238&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Goya&quot;, 0], &quot;237&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Vimto \u00b7 330ml&quot;, 0], &quot;236&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Old Jamaica \u00b7 50cl&quot;, 0], &quot;235&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Old Jamaica&quot;, 0], &quot;234&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;PG Tips&quot;, 0], &quot;233&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Vimto \u00b7 500ml&quot;, 0], &quot;225&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;OKF&quot;, 0], &quot;223&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Power Malt&quot;, 0], &quot;222&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Nestl\u00e9 \u00b7 170g&quot;, 0], &quot;217&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Starling&quot;, 0], &quot;215&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Starling&quot;, 0], &quot;213&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Chaokoh&quot;, 0], &quot;212&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Tropical Gourmet&quot;, 0], &quot;211&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Tropical Gourmet&quot;, 0], &quot;209&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Adja \u00b7 1kg&quot;, 1], &quot;208&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Maaza \u00b7 1L&quot;, 0], &quot;196&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Knorr&quot;, 0], &quot;189&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;De Rica \u00b7 70g&quot;, 0], &quot;188&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Checkers \u00b7 2kg&quot;, 2], &quot;184&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Vaseline \u00b7 50ml&quot;, 0], &quot;181&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Back to Nature \u00b7 500ml&quot;, 0], &quot;179&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Creme of Nature \u00b7 12oz&quot;, 0], &quot;178&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Creme of Nature \u00b7 12oz&quot;, 0], &quot;177&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;X Pression&quot;, 0], &quot;176&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;X Pression&quot;, 0], &quot;175&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;X Pression&quot;, 0], &quot;174&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;X Pression&quot;, 0], &quot;173&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Sunny Isle \u00b7 4oz&quot;, 0], &quot;171&quot;: [&quot;&quot;, &quot;Caribbean&quot;, &quot;ca&quot;, &quot;Jamaican Mango &amp; Lime&quot;, 0], &quot;168&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Curly Kids \u00b7 6oz&quot;, 0], &quot;164&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Cantu \u00b7 13.5oz&quot;, 0], &quot;163&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Cantu \u00b7 13.5oz&quot;, 0], &quot;162&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Cantu \u00b7 16oz&quot;, 0], &quot;161&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Cantu \u00b7 12oz&quot;, 0], &quot;160&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Cantu \u00b7 13.5oz&quot;, 0], &quot;159&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Cantu \u00b7 13.5oz&quot;, 0], &quot;157&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Aunt Jackie&#x27;s \u00b7 12oz&quot;, 0], &quot;156&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Aunt Jackie&#x27;s \u00b7 12oz&quot;, 0], &quot;154&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Aunt Jackie&#x27;s \u00b7 426g&quot;, 0], &quot;153&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Aunt Jackie&#x27;s \u00b7 12oz&quot;, 0], &quot;148&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;African Pride \u00b7 12oz&quot;, 0], &quot;143&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Nouveau \u00b7 1kg&quot;, 1], &quot;130&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;President \u00b7 20kg&quot;, 20], &quot;129&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Tilda \u00b7 10kg&quot;, 10], &quot;128&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;President \u00b7 5kg&quot;, 5], &quot;127&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Laila \u00b7 2kg&quot;, 2], &quot;124&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Dudu Osun&quot;, 0], &quot;123&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Desi&quot;, 0], &quot;122&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Desi \u00b7 400g&quot;, 0], &quot;121&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Africa Village&quot;, 0], &quot;120&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;AFP \u00b7 900g&quot;, 0], &quot;117&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Desi \u00b7 10kg&quot;, 10], &quot;116&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Shan&quot;, 0], &quot;115&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Desi \u00b7 400g&quot;, 0], &quot;113&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;TRS \u00b7 2kg&quot;, 2], &quot;112&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Desi \u00b7 2kg&quot;, 2], &quot;110&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Desi \u00b7 400g&quot;, 0], &quot;109&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Desi&quot;, 0], &quot;107&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Marguerite&quot;, 0], &quot;106&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;African Beauty&quot;, 0], &quot;105&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Praise \u00b7 1kg&quot;, 1], &quot;104&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Africa Village \u00b7 400g&quot;, 0], &quot;102&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Desi \u00b7 400g&quot;, 0], &quot;100&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;Desi \u00b7 1kg&quot;, 1], &quot;95&quot;: [&quot;&quot;, &quot;Asian&quot;, &quot;as&quot;, &quot;TRS&quot;, 0], &quot;94&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Jumbo \u00b7 1kg&quot;, 1], &quot;93&quot;: [&quot;&quot;, &quot;African&quot;, &quot;af&quot;, &quot;Calnort \u00b7 1kg&quot;, 1]}"/>
+          </t>
+        </div>
+        <div t-else="" class="empty card">
+          <h2>No results</h2>
+          <p>Try different words or <a t-att-href="'/shop'">see all products</a>.</p>
+        </div>
+        <nav t-if="pager and pager.get('page_count', 0) &gt; 1" class="pager" aria-label="Pages">
+          <a t-if="pager['page']['num'] &gt; 1" t-att-href="pager['page_previous']['url']" class="pg">‹ Previous</a>
+          <t t-foreach="pager['pages']" t-as="pg">
+            <a t-att-href="pg['url']" class="pg" t-att-aria-current="'page' if pg['num'] == pager['page']['num'] else None" t-out="pg['num']"/>
+          </t>
+          <a t-if="pager['page']['num'] &lt; pager['page_count']" t-att-href="pager['page_next']['url']" class="pg">Next ›</a>
+        </nav>
+      </section>
+    </div>
+  </div>
+  </xpath>
+</template>
+</odoo>

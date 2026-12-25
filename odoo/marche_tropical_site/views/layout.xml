@@ -5,13 +5,51 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap"/>
-    <link rel="stylesheet" href="/marche_tropical_site/static/src/css/mt.css?v=058cbffa00"/>
-    <script src="/marche_tropical_site/static/src/js/mt.js?v=058cbffa00" defer="defer"></script>
+    <link rel="stylesheet" href="/marche_tropical_site/static/src/css/mt.css?v=22a20d221d"/>
+    <script src="/marche_tropical_site/static/src/js/mt.js?v=22a20d221d" defer="defer"></script>
   </xpath>
 </template>
 <template id="mt_util" inherit_id="website.layout" name="Marché Tropical: delivery bar and departments" priority="90">
-  <xpath expr="//header" position="before"><div class="mt mt-util"><div class="util"><div class="wrap util-in"><span class="util-l"><span class="dot"/><b>Delivery Monday to Saturday</b><span class="sep">·</span>Pay on delivery<span class="sep hide-s">·</span><span class="hide-s">Free delivery in Remich from 25 €</span></span><span class="util-r"><span id="openToday"/><span class="sep">·</span><a href="/delivery">Delivery</a><span class="sep">·</span><a href="/contact-us">Help</a></span></div></div></div></xpath>
-  <xpath expr="//header" position="inside"><div class="mt mt-catnav"><nav aria-label="Departments" class="catnav"><div class="wrap catnav-in">
+  <xpath expr="//header" position="before"><div class="mt mt-util"><div class="util"><div class="wrap util-in"><span class="util-l"><span class="dot"/><b>Delivery Monday to Saturday</b><span class="sep">·</span>Pay on delivery<span class="sep hide-s">·</span><span class="hide-s">Free delivery in Remich from 25 €</span></span><span class="util-r"><span id="openToday"/><span class="sep">·</span><a href="/delivery">Delivery</a><span class="sep">·</span><a href="/contact-us">Help</a><t t-if="len(frontend_languages) &gt; 1"><span class="sep">·</span><span class="langsw" role="group" aria-label="Language"><t t-foreach="frontend_languages.values()" t-as="lg"><a class="js_change_lang" t-att-href="url_localized(lang_code=lg.code, prefetch_langs=True, force_default_lang=True)" t-att-data-url_code="lg.url_code" t-att-aria-pressed="'true' if lg.code == lang else 'false'" t-out="lg.url_code.split('_')[0].upper()"/></t></span></t></span></div></div></div></xpath>
+  <xpath expr="//header" position="inside"><div class="mt mt-hdrow">
+<t t-set="mt_cats" t-value="request.env['product.public.category'].search([('parent_id', '=', False), ('website_id', 'in', [False, website.id])])"/>
+<t t-set="mt_cartq" t-value="website._get_and_cache_current_cart().cart_quantity"/>
+<t t-set="mt_wishq" t-value="len(request.env['product.wishlist'].current())"/>
+<div class="hd"><div class="wrap hd-in">
+<button type="button" class="ibtn hamb" data-mt-side="open" aria-label="Open all departments" aria-controls="mtSide" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="logo" href="/" aria-label="Marché Tropical home"><img class="logo-img" t-att-src="'/web/image/website/%s/logo' % website.id" alt="Marché Tropical" width="180" height="60"/></a>
+<form class="search mt-hsearch" action="/shop" method="get" role="search">
+<svg class="s-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<label class="sr" for="mtq">Search products</label><input id="mtq" type="search" name="search" t-att-value="search if search else None" placeholder="Search gari, basmati, jerk seasoning, Cantu…" autocomplete="off"/>
+<label class="sr" for="mtscat">Department</label><select id="mtscat" class="scat"><option value="/shop">All</option><t t-foreach="mt_cats" t-as="c"><option t-att-value="'/shop/category/%s' % request.env['ir.http']._slug(c)" t-att-selected="'selected' if category and category.id == c.id else None" t-out="c.name"/></t></select>
+<button class="sbtn" type="submit">Search</button>
+</form>
+<div class="hd-actions">
+<a class="deliver" href="/#zoneCheck"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Deliver to</small><b class="mt-deliverto">Choose area</b></span></a>
+<a class="ibtn acct" href="/my" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lbl">Account</span></a>
+<a class="ibtn" href="/shop/wishlist" aria-label="Saved products"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="lbl">Saved</span><span class="badge alt my_wish_quantity mt-wishq" t-out="mt_wishq or ''"/></a>
+<a class="ibtn cartlink" href="/shop/cart" aria-label="Cart"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl">Cart</span><span class="badge my_cart_quantity" t-out="int(mt_cartq) or ''"/></a>
+</div>
+</div></div>
+<div class="side-bg" id="mtSideBg" hidden="hidden" data-mt-side="close"></div>
+<aside class="side-nav" id="mtSide" hidden="hidden" aria-label="All departments">
+<div class="side-hd"><span class="avatar" aria-hidden="true"></span><b t-if="request.env.user._is_public()">Hello, sign in</b><b t-else="" t-out="'Hello, %s' % (request.env.user.name or '').split(' ')[0]"/><button type="button" class="xbtn" data-mt-side="close" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="side-body">
+<h3>Shop by department</h3>
+<a href="/shop">All products</a>
+<t t-foreach="mt_cats" t-as="c"><a t-att-href="'/shop/category/%s' % request.env['ir.http']._slug(c)" t-out="c.name"/></t>
+<h3>Cook</h3>
+<a href="/recipes">Recipes</a>
+<h3>Help</h3>
+<a href="/delivery-conditions">Delivery zones and fees</a>
+<a href="/our-store">Our store in Remich</a>
+<a href="/contact-us">Customer service</a>
+<a href="/my">Your account</a>
+<t t-if="len(frontend_languages) &gt; 1"><h3>Language</h3><t t-foreach="frontend_languages.values()" t-as="lg"><a t-att-href="url_localized(lang_code=lg.code, prefetch_langs=True, force_default_lang=True)" class="js_change_lang" t-att-data-url_code="lg.url_code" t-out="lg.name.split('/').pop()"/></t></t>
+</div>
+</aside>
+</div>
+<div class="mt mt-catnav"><nav aria-label="Departments" class="catnav"><div class="wrap catnav-in">
 <a class="allbtn" href="/shop"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewbox="0 0 24 24" width="16"><path d="M4 7h16M4 12h16M4 17h16"/></svg>All departments</a>
 <span aria-hidden="true" class="vr"/>
 <a href="/shop/category/spices-seasoning-3">Spices</a><a href="/shop/category/rice-pasta-noodles-10">Rice</a><a href="/shop/category/gari-14">Gari &amp; fufu</a><a href="/shop/category/sauce-31">Sauces</a><a href="/shop/category/drinks-5">Drinks</a><a href="/shop/category/beans-19">Beans</a><a href="/shop/category/hair-beauty-health-7">Hair &amp; beauty</a><a href="/shop/category/rice-pasta-noodles-10">Bulk</a><a class="hot" href="/shop/category/rice-pasta-noodles-10">Under 2 €</a><a class="rlink" href="/recipes">Recipes</a>

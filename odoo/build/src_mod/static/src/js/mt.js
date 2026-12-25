@@ -24,6 +24,9 @@ document.documentElement.classList.add('mt-js');
     all: ['We deliver to all of Luxembourg, plus Perl (Germany) and Sierck les Bains (France).', "Nous livrons dans tout le Luxembourg, ainsi qu'à Perl (Allemagne) et Sierck les Bains (France).", 'Wir liefern in ganz Luxemburg sowie nach Perl (Deutschland) und Sierck les Bains (Frankreich).'],
     nomatch: ['We could not match that postcode automatically. Please choose your area.', "Nous n'avons pas reconnu ce code postal. Choisissez votre zone.", 'Diese Postleitzahl konnten wir nicht zuordnen. Bitte wählen Sie Ihr Gebiet.'],
     added: ['Added to cart', 'Ajouté au panier', 'In den Warenkorb gelegt'],
+    add: ['Add', 'Ajouter', 'Hinzufügen'],
+    saved: ['Saved for later', 'Enregistré pour plus tard', 'Für später gespeichert'],
+    seeSaved: ['See saved', 'Voir', 'Ansehen'],
     addedN: ['{n} products added to cart', '{n} produits ajoutés au panier', '{n} Produkte in den Warenkorb gelegt'],
     goCart: ['View cart', 'Voir le panier', 'Zum Warenkorb'],
     soldOut: ['Sorry, this product just sold out.', "Désolés, ce produit vient d'être épuisé.", 'Leider ist dieses Produkt gerade ausverkauft.'],
@@ -169,11 +172,77 @@ document.documentElement.classList.add('mt-js');
         const img = b && b.dataset.img ? `<img src="${esc(b.dataset.img)}" alt="">` : '';
         if (!n) { toast(`${img}<span>${esc(warn)}</span>`); if (b) { const o = document.createElement('span'); o.className = 'oos'; o.textContent = T('outOfStock'); b.replaceWith(o); } }
         else toast(`${img}<span>${n > 1 ? T('addedN', { n }) : T('added')}${warn ? ' · ' + esc(T('someSold')) : ''}</span><a href="/shop/cart">${T('goCart')}</a>`);
+        if (n && b && res && res.quantity) b.replaceWith(stepper(b.dataset, res.quantity));
       } catch (err) { toast(`<span>${T('fail')}</span>`); }
       btn.disabled = false; btn.classList.remove('busy');
     });
   }
 
-  function init() { if (!$('.mt')) return; fillDelivery(); zoneChecker(); slider(); motion(); tabs(); cart(); }
+  /* ---------- quantity stepper on product cards (− n +) ---------- */
+  const esc2 = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function stepper(d, q) {
+    const w = document.createElement('span'); w.className = 'stp'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', 'Quantity in cart');
+    w.dataset.tid = d.tid; w.dataset.vid = d.vid; if (d.name) w.dataset.name = d.name; if (d.img) w.dataset.img = d.img;
+    w.innerHTML = `<button type="button" class="dec" aria-label="Remove one">−</button><span class="n">${q}</span><button type="button" class="inc" aria-label="Add one">+</button>`;
+    return w;
+  }
+  function addBtn(d) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'add';
+    b.dataset.tid = d.tid; b.dataset.vid = d.vid; if (d.name) b.dataset.name = d.name; if (d.img) b.dataset.img = d.img;
+    b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' + T('add');
+    return b;
+  }
+  function steppers() {
+    document.addEventListener('click', async e => {
+      const btn = e.target.closest('.mt .stp button'); if (!btn) return;
+      e.preventDefault();
+      const w = btn.closest('.stp'); if (w.classList.contains('busy')) return; w.classList.add('busy');
+      const nEl = w.querySelector('.n'); const cur = +nEl.textContent || 0;
+      try {
+        if (btn.classList.contains('inc')) {
+          const r = await add(w.dataset.tid, w.dataset.vid);
+          if (r && r.quantity) { nEl.textContent = r.quantity; if (r.cart_quantity != null) setQty(r.cart_quantity); }
+          else toast(`<span>${esc2((r && r.notification_info && r.notification_info.warning) || T('soldOut'))}</span>`);
+        } else {
+          const q = Math.max(0, cur - 1);
+          const r = await rpc('/shop/cart/update', { line_id: 0, product_id: +w.dataset.vid, quantity: q });
+          if (r && r.cart_quantity != null) setQty(r.cart_quantity);
+          if (q === 0) { w.replaceWith(addBtn(w.dataset)); return; }
+          nEl.textContent = q;
+        }
+      } catch (err) { toast(`<span>${T('fail')}</span>`); }
+      w.classList.remove('busy');
+    });
+  }
+
+  /* ---------- save for later (Odoo wishlist) ---------- */
+  function hearts() {
+    document.addEventListener('click', async e => {
+      const h = e.target.closest('.mt .pt .heart[data-vid]'); if (!h) return;
+      e.preventDefault();
+      if (h.getAttribute('aria-pressed') === 'true') { location.href = '/shop/wishlist'; return; }
+      try {
+        await rpc('/shop/wishlist/add', { product_id: +h.dataset.vid });
+        h.setAttribute('aria-pressed', 'true');
+        $$('.my_wish_quantity').forEach(el => { el.textContent = (+el.textContent || 0) + 1; el.classList.remove('d-none'); });
+        toast(`<span>${T('saved')}</span><a href="/shop/wishlist">${T('seeSaved')}</a>`);
+      } catch (err) { toast(`<span>${T('fail')}</span>`); }
+    });
+  }
+
+  /* ---------- header, side menu, shop filters ---------- */
+  function chrome() {
+    const side = $('#mtSide'), bg = $('#mtSideBg'), burger = $('[data-mt-side="open"]');
+    const setSide = open => { if (!side) return; side.hidden = bg.hidden = !open; if (burger) burger.setAttribute('aria-expanded', String(open)); document.documentElement.classList.toggle('mt-noscroll', open); if (open) { const x = side.querySelector('.xbtn'); if (x) x.focus(); } };
+    document.addEventListener('click', e => { const t = e.target.closest('[data-mt-side]'); if (t) { e.preventDefault(); setSide(t.dataset.mtSide === 'open'); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && side && !side.hidden) setSide(false); });
+    const hs = $('.mt-hsearch');
+    if (hs) hs.addEventListener('submit', () => { const c = $('#mtscat'); if (c && c.value) hs.action = c.value; });
+    try { const a = JSON.parse(localStorage.getItem('mt-area') || 'null'); if (a) $$('.mt-deliverto').forEach(el => el.textContent = a[0]); } catch (e) {}
+    $$('.mt .mt-sort').forEach(s => s.addEventListener('change', () => { location.href = s.value; }));
+    $$('.mt .filters .fbtn').forEach(b => b.addEventListener('click', () => { const f = b.closest('.filters'); const o = !f.classList.contains('open'); f.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); }));
+  }
+
+  function init() { if (!$('.mt')) return; fillDelivery(); zoneChecker(); slider(); motion(); tabs(); cart(); steppers(); hearts(); chrome(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

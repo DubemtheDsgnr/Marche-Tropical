@@ -14,6 +14,8 @@
     <t t-set="prods" t-value="[byid[i] for i in (tids or []) if i in byid]"/>
   </t>
   <t t-set="meta" t-value="meta or {}"/>
+  <t t-set="mt_q" t-value="dict((l.product_id.product_tmpl_id.id, int(l.product_uom_qty)) for l in website._get_and_cache_current_cart().order_line)"/>
+  <t t-set="mt_w" t-value="request.env['product.wishlist'].current().mapped('product_id.product_tmpl_id').ids"/>
   <t t-foreach="prods" t-as="p">
     <t t-set="ci" t-value="p._get_combination_info()"/>
     <t t-set="m" t-value="meta.get(str(p.id)) or ['', '', '', '', 0]"/>
@@ -22,6 +24,7 @@
     <t t-set="url" t-value="p.website_url"/>
     <article t-if="style == 'pt'" class="pt">
       <div style="position:relative">
+        <button type="button" class="heart" t-att-data-vid="ci['product_id']" t-att-aria-pressed="'true' if p.id in mt_w else 'false'" t-att-aria-label="'Save %s' % p.name"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
         <a class="im" t-att-href="url" t-att-aria-label="p.name">
           <img t-att-src="img" alt="" loading="lazy" decoding="async"/>
           <span t-if="m[1]" t-attf-class="kit #{m[2]}" t-out="m[1]"/>
@@ -38,6 +41,7 @@
           </div>
           <div class="ctl">
             <span t-if="oos" class="oos">Out of stock</span>
+            <span t-elif="mt_q.get(p.id)" class="stp" role="group" aria-label="Quantity in cart" t-att-data-tid="p.id" t-att-data-vid="ci['product_id']" t-att-data-name="p.name" t-att-data-img="img"><button type="button" class="dec" aria-label="Remove one">−</button><span class="n" t-out="mt_q.get(p.id)"/><button type="button" class="inc" aria-label="Add one">+</button></span>
             <button t-else="" type="button" class="add" t-att-data-tid="p.id" t-att-data-vid="ci['product_id']" t-att-data-name="p.name" t-att-data-img="img"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add</button>
           </div>
         </div>
