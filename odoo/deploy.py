@@ -52,6 +52,12 @@ wizard = call('base.import.module', 'create', [{'module_file': data, 'force': Fa
 call('base.import.module', 'import_module', [[wizard]])
 msg = call('base.import.module', 'read', [[wizard]], {'fields': ['import_message']})
 print((msg and msg[0].get('import_message')) or 'Imported.')
+# A website-specific copy of the header template (made when the header is edited in the Odoo editor) hides the new one: keep it in step.
+gen = call('ir.ui.view', 'search_read', [[('key', '=', MOD + '.mt_util'), ('website_id', '=', False)]], {'fields': ['arch_db']})
+cows = call('ir.ui.view', 'search_read', [[('key', '=', MOD + '.mt_util'), ('website_id', '!=', False)]], {'fields': ['id'], 'context': {'active_test': False}})
+if gen and cows:
+    call('ir.ui.view', 'write', [[c['id'] for c in cows], {'arch_db': gen[0]['arch_db'], 'active': True}])
+    print('Header copy for the website brought in step:', [c['id'] for c in cows])
 mod = call('ir.module.module', 'search_read', [[('name', '=', MOD)]], {'fields': ['state', 'latest_version']})
 print('Module on Odoo:', mod)
 if not mod or mod[0]['state'] != 'installed':

@@ -18,7 +18,7 @@
       <label class="sortlbl">Sort by:
         <select class="mt-sort" aria-label="Sort products">
           <t t-foreach="website_sale_sortable" t-as="so">
-            <option t-att-value="keep(order=so[0])" t-att-selected="'selected' if so[0] == (request.params.get('order') or website.shop_default_sort) else None" t-out="so[1]"/>
+            <option t-att-value="keep(order=so[0])" t-att-selected="'selected' if so[0] == (request.params.get('order') or website.shop_default_sort) else None" t-out="{'Price - Low to High': 'Price: low to high', 'Price - High to Low': 'Price: high to low', 'Name (A-Z)': 'Name: A to Z'}.get(str(so[1]), so[1])"/>
           </t>
         </select>
       </label>
@@ -73,6 +73,15 @@
       </section>
     </div>
   </div>
+  </xpath>
+</template>
+<!-- Product page: the shop's real terms instead of Odoo's sample text -->
+<template id="mt_product_terms" inherit_id="website_sale.product_terms_and_conditions" name="Marché Tropical: product page terms" priority="99">
+  <xpath expr="//small" position="replace">
+    <small class="text-muted mb-0 mt-pterms">
+      Delivered Monday to Friday 20:00 to 22:00 and Saturday 11:00 to 20:00. Pay on delivery.<br/>
+      Free delivery in Remich from 25 €. <a href="/delivery-conditions" class="text-muted"><u>Delivery zones and fees</u></a> · <a href="/terms-conditions" class="text-muted"><u>Terms of sale</u></a>
+    </small>
   </xpath>
 </template>
 </odoo>
