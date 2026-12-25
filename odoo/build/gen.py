@@ -340,6 +340,17 @@ def build_catnav():
         map_link(a)
     for e in s.select('[id]'):
         del e['id']
+    # department links as the shop owner set them in the Odoo editor (24 Dec 2026)
+    links = [('/shop/category/spices-seasoning-3', 'Spices', ''), ('/shop/category/rice-pasta-noodles-10', 'Rice', ''), ('/shop/category/gari-14', 'Gari & fufu', ''),
+             ('/shop/category/sauce-31', 'Sauces', ''), ('/shop/category/drinks-5', 'Drinks', ''), ('/shop/category/beans-19', 'Beans', ''),
+             ('/shop/category/hair-beauty-health-7', 'Hair & beauty', ''), ('/shop/category/flour-grains-6', 'Flour & Grains', ''), ('/shop/category/fresh-1', 'Fresh', 'hot'), ('/recipes', 'Recipes', 'rlink')]
+    vr = s.select_one('.vr'); kit = s.select_one('.kitnav')
+    for a in [a for a in s.select('a') if a.parent is not None and 'allbtn' not in (a.get('class') or []) and not a.find_parent(class_='kitnav')]:
+        a.decompose()
+    for href, label, cls in reversed(links):
+        a = s.new_tag('a', href=href); a.string = label
+        if cls: a['class'] = [cls]
+        vr.insert_after(a)
     return '<div class="mt mt-catnav">' + str(clean(BeautifulSoup(str(s), 'html.parser'))) + '</div>'
 
 
@@ -486,7 +497,7 @@ def main():
     open(f'{OUT}/data/website_data.xml', 'w').write(data)
     manifest = {
         'name': 'Marché Tropical Website',
-        'version': '19.0.1.2.0',
+        'version': '19.0.1.2.1',
         'category': 'Website',
         'summary': 'The Marché Tropical redesign: homepage, recipes, delivery page and brand styling for the shop',
         'author': 'DubemtheDsgnr',
