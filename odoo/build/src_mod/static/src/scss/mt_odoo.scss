@@ -259,3 +259,15 @@ html.mt-noscroll, html.mt-noscroll body { overflow: hidden; }
 .mt-hdrow .sg-all { display: block; text-align: center; padding: 10px; margin-top: 4px; border-top: 1px solid #EEF1EF; color: $mt-or !important; font-weight: 700; font-size: 14px; }
 .mt-hdrow .mt-suggest [aria-selected="true"], .mt-hdrow .sg-it:hover, .mt-hdrow .sg-cat:hover { background: #FFF1E6; }
 @media (max-width: 760px) { .mt-hdrow .mt-suggest { max-height: 60vh; } .mt-hdrow .sg-it { gap: 10px; padding: 7px 6px; } }
+
+// ---------- notice banner at the top of the homepage hero (holiday hours and similar) ----------
+.mt .mt-notice-wrap { padding-top: 16px; }
+.mt .mt-notice { display: flex; gap: 14px; align-items: flex-start; background: $mt-gr-d; color: #fff; border-radius: 14px; padding: 14px 18px; box-shadow: 0 8px 24px rgba(16, 48, 28, .18); position: relative; overflow: hidden; }
+.mt .mt-notice::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: repeating-linear-gradient(90deg, #E2382B 0 18px, #fff 18px 26px, $mt-or 26px 44px, #fff 44px 52px); opacity: .9; }
+.mt .mt-notice-ico { flex: none; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .14); display: inline-flex; align-items: center; justify-content: center; color: #FFD166; margin-top: 2px; }
+.mt .mt-notice-txt { min-width: 0; }
+.mt .mt-notice-t { display: block; font-size: 16px; margin-bottom: 2px; color: #fff; }
+.mt .mt-notice p { margin: 0; font-size: 14px; line-height: 1.5; color: #EAF3EC; }
+.mt .mt-notice p b { color: #FFD166; }
+.mt .mt-notice .mt-notice-s { margin-top: 6px; font-size: 13px; color: #CFE3D4; }
+@media (max-width: 760px) { .mt .mt-notice { padding: 12px 14px; gap: 10px; } .mt .mt-notice-ico { width: 32px; height: 32px; } .mt .mt-notice p { font-size: 13px; } .mt .mt-notice .mt-notice-s { font-size: 12px; } }
