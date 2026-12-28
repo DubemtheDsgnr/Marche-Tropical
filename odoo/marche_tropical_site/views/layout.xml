@@ -16,7 +16,6 @@
 <t t-set="mt_cartq" t-value="website._get_and_cache_current_cart().cart_quantity"/>
 <t t-set="mt_wishq" t-value="len(request.env['product.wishlist'].current())"/>
 <div class="hd"><div class="wrap hd-in">
-<button type="button" class="ibtn hamb" data-mt-side="open" aria-label="Open all departments" aria-controls="mtSide" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <a class="logo" href="/" aria-label="Marché Tropical home"><img class="logo-img" t-att-src="'/web/image/website/%s/logo' % website.id" alt="Marché Tropical" width="180" height="60"/></a>
 <form class="search mt-hsearch" action="/shop" method="get" role="search">
 <svg class="s-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
