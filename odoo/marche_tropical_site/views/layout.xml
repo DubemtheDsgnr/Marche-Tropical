@@ -59,7 +59,7 @@
     <div id="footer" class="mt mt-footer" t-if="not no_footer"><footer class="ft3">
 <div class="wrap ft3-top">
 <div class="ft3-brand"><a aria-label="Marché Tropical home" class="ftlogo" href="/"><img alt="Marché Tropical" class="logo-img" src="/web/image/website/1/logo"/></a><p>African, Caribbean and Asian groceries from our shop in Remich, delivered across Luxembourg and to Perl and Sierck les Bains.</p><p class="small">39 Rue Enz, 5532 Remich<br/>+352 621 751 400 · info@marchetropical.lu</p></div>
-<div><h4>Shop</h4><a href="/shop">All products</a><a href="/shop">African kitchen</a><a href="/shop">Caribbean kitchen</a><a href="/shop/category/asian-51">Asian kitchen</a><a href="/shop/category/rice-pasta-noodles-10">Bulk buys</a><a href="/recipes">Recipes</a></div>
+<div><h4>Shop</h4><a href="/shop">All products</a><a href="/shop/category/rice-pasta-noodles-10">Bulk buys</a><a href="/recipes">Recipes</a></div>
 <div><h4>Delivery</h4><a href="/delivery">Zones and fees</a><a href="/delivery">Monday to Saturday</a><a href="/terms-conditions#t8">Complaints and returns</a></div>
 <div><a href="/our-store">Our store</a><h4>Help</h4><a href="/my">Your account</a><a href="/shop/cart">Your cart</a><a href="/contact-us">Contact us</a><a href="/terms-conditions">Terms of sale</a><a href="/legal-information">Legal information</a></div>
 </div>

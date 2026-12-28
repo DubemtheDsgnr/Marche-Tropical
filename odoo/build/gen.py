@@ -297,6 +297,9 @@ def build_footer():
     logo = s.select_one('.ftlogo img')
     logo['src'] = '/web/image/website/1/logo'
     del logo['width'], logo['height']
+    # kitchen links removed at the owner's request (28 Dec 2026)
+    for a in s.select('a[data-kitchen]'):
+        a.decompose()
     # links that exist on the live Odoo site
     cols = s.select('.ft3-top > div')
     for a in s.select('a'):
@@ -498,7 +501,7 @@ def main():
     open(f'{OUT}/data/website_data.xml', 'w').write(data)
     manifest = {
         'name': 'Marché Tropical Website',
-        'version': '19.0.1.3.3',
+        'version': '19.0.1.3.4',
         'category': 'Website',
         'summary': 'The Marché Tropical redesign: homepage, recipes, delivery page and brand styling for the shop',
         'author': 'DubemtheDsgnr',
