@@ -230,3 +230,14 @@ html.mt-noscroll, html.mt-noscroll body { overflow: hidden; }
   .mt-shop .pager a { min-width: 36px; height: 36px; padding: 0 9px; }
   .mt .util-in { font-size: 12px; }
 }
+
+// ---------- phone polish (28 Dec 2026 check) ----------
+// checkout: delivery prices were squeezed to "F…"; keep the price whole beside the method name
+.o_wsale_delivery_price_badge { flex: none !important; min-width: max-content; overflow: visible !important; text-overflow: clip !important; padding-left: 10px; }
+@media (max-width: 760px) {
+  // smaller sticky header once the visitor scrolls: the department bar returns at the top of the page
+  header#top.o_header_is_scrolled .mt-catnav { display: none; }
+  // homepage recipes: swipe sideways instead of a long column of large cards
+  .mt .rcp3 .rgrid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .mt .rcp3 .rgrid > .rcard { scroll-snap-align: start; }
+}
