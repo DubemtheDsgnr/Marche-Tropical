@@ -1201,7 +1201,6 @@ g:nth-of-type(2) > .dpin { animation-delay: .8s; } g:nth-of-type(3) > .dpin { an
 <button class="allbtn" id="allBtn"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>All departments</button>
 <span class="vr" aria-hidden="true"></span>
 <a href="#shop" data-cat="Spices & Seasoning">Spices</a><a href="#shop" data-cat="Rice, Pasta & Noodles">Rice</a><a href="#shop" data-cat="Gari & Fufu">Gari &amp; fufu</a><a href="#shop" data-cat="Sauces & Marinades">Sauces</a><a href="#shop" data-cat="Drinks">Drinks</a><a href="#shop" data-cat="Beans">Beans</a><a href="#shop" data-cat="Hair, Beauty & Health">Hair &amp; beauty</a><a href="#shop" data-deal="bulk">Bulk</a><a href="#shop" data-deal="under2" class="hot">Under 2 €</a><a href="#recipes" class="rlink">Recipes</a>
-<span class="kitnav"><span class="muted">Shop by kitchen</span><a href="#shop" data-kitchen="African" class="k k-af">African</a><a href="#shop" data-kitchen="Caribbean" class="k k-ca">Caribbean</a><a href="#shop" data-kitchen="Asian" class="k k-as">Asian</a></span>
 </div></nav>
 </header>
 
@@ -1259,7 +1258,6 @@ g:nth-of-type(2) > .dpin { animation-delay: .8s; } g:nth-of-type(3) > .dpin { an
 <button class="hs-btn" id="hsPause" aria-label="Pause slideshow" aria-pressed="false"><svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></button></div>
 </div>
 </div>
-<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
 </section>
 
 <section class="wrap rcp3" aria-label="Recipes">
@@ -2544,7 +2542,7 @@ const quad4 = (title, list, more, attr) => `<div class="quad"><h2>${title}</h2><
 function drawHome() {
   $$('[data-floats]').forEach(el => { el.innerHTML = el.dataset.floats.split(',').map(id => { const q = P[+id]; return `<a class="pcardh" href="#product" data-pid="${q.id}" aria-label="${esc(q.name)}">${pic(q, true)}<span>${esc(q.brand)}<b>${eur(q.price)}</b></span></a>`; }).join(''); });
   const MQ = ['Daawat', 'Tropical Sun', 'Dudu Osun', 'Cantu', 'Old Jamaica', 'Chaokoh', 'Goya', 'Tilda', 'Encona', 'Power Malt', 'Aunt Jackie\'s', 'Shan', 'Knorr', 'Vimto', 'Africa Village', 'Creme of Nature'];
-  $('#mq').innerHTML = MQ.concat(MQ).map(b => `<span>${esc(b)}</span>`).join('');
+  if ($('#mq')) $('#mq').innerHTML = MQ.concat(MQ).map(b => `<span>${esc(b)}</span>`).join('');
   $$('.t-day').forEach(e => e.textContent = dayLabel(SL[0])); $$('.t-cut').forEach(e => e.textContent = cutoffText());
   drawRecipesHome();
   const AI = [['Spices & Seasoning', 4], ['Rice, Pasta & Noodles', 9], ['Gari & Fufu', 72], ['Drinks', 14], ['Sauces & Marinades', 5], ['Beans', 74], ['Canned', 30], ['Coconut Milk', 24], ['Flour & Grains', 67], ['Sweets & Snacks', 25], ['Dried Herbs', 0], ['Tea & Coffee', 17], ['Hair, Beauty & Health', 43]];

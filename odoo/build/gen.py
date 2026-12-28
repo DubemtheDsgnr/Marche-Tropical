@@ -204,7 +204,7 @@ def tids_of(idx_list):
 # ---------------------------------------------------------------- home
 def build_home():
     s = BeautifulSoup(D['home'], 'html.parser')
-    for sel in ('.recent3', '.news3'):
+    for sel in ('.recent3', '.news3', '.marquee'):
         for e in s.select(sel):
             e.decompose()
     # hero ticket text is filled by JS
@@ -345,6 +345,7 @@ def build_catnav():
              ('/shop/category/sauce-31', 'Sauces', ''), ('/shop/category/drinks-5', 'Drinks', ''), ('/shop/category/beans-19', 'Beans', ''),
              ('/shop/category/hair-beauty-health-7', 'Hair & beauty', ''), ('/shop/category/flour-grains-6', 'Flour & Grains', ''), ('/shop/category/fresh-1', 'Fresh', 'hot'), ('/recipes', 'Recipes', 'rlink')]
     vr = s.select_one('.vr'); kit = s.select_one('.kitnav')
+    if kit: kit.decompose()  # 'Shop by kitchen' links removed at the owner's request (28 Dec 2026)
     for a in [a for a in s.select('a') if a.parent is not None and 'allbtn' not in (a.get('class') or []) and not a.find_parent(class_='kitnav')]:
         a.decompose()
     for href, label, cls in reversed(links):
@@ -497,7 +498,7 @@ def main():
     open(f'{OUT}/data/website_data.xml', 'w').write(data)
     manifest = {
         'name': 'Marché Tropical Website',
-        'version': '19.0.1.3.1',
+        'version': '19.0.1.3.2',
         'category': 'Website',
         'summary': 'The Marché Tropical redesign: homepage, recipes, delivery page and brand styling for the shop',
         'author': 'DubemtheDsgnr',

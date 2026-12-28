@@ -60,7 +60,7 @@
 <button aria-label="Pause slideshow" aria-pressed="false" class="hs-btn" id="hsPause"><svg aria-hidden="true" class="i-pause" fill="currentColor" height="18" viewbox="0 0 24 24" width="18"><rect height="14" rx="1" width="4" x="6" y="5"/><rect height="14" rx="1" width="4" x="14" y="5"/></svg><svg aria-hidden="true" class="i-play" fill="currentColor" height="18" viewbox="0 0 24 24" width="18"><path d="M7 5l12 7-12 7z"/></svg></button></div>
 </div>
 </div>
-<div aria-hidden="true" class="marquee"><div class="mq-track" id="mq"><span>Daawat</span><span>Tropical Sun</span><span>Dudu Osun</span><span>Cantu</span><span>Old Jamaica</span><span>Chaokoh</span><span>Goya</span><span>Tilda</span><span>Encona</span><span>Power Malt</span><span>Aunt Jackie's</span><span>Shan</span><span>Knorr</span><span>Vimto</span><span>Africa Village</span><span>Creme of Nature</span><span>Daawat</span><span>Tropical Sun</span><span>Dudu Osun</span><span>Cantu</span><span>Old Jamaica</span><span>Chaokoh</span><span>Goya</span><span>Tilda</span><span>Encona</span><span>Power Malt</span><span>Aunt Jackie's</span><span>Shan</span><span>Knorr</span><span>Vimto</span><span>Africa Village</span><span>Creme of Nature</span></div></div>
+
 </section>
 <section aria-label="Recipes" class="wrap rcp3">
 <div class="sec-h rv"><div><span class="eyebrow">Recipes from our kitchens</span><h2>Cook the way you do at home</h2></div>
