@@ -123,5 +123,8 @@ const RECIPES = [
 ];
 const RX = id => RECIPES.find(r => r.id === id);
 const RT = r => r[LANG] || r.en;
-const RPH = (r, w = 900) => `https://images.unsplash.com/photo-${r.ph}?w=${w}&q=72&auto=format&fit=crop`;
+// The shop's own dish photos (originals uploaded to the Odoo website, 778x519); stock photos for the other recipes
+const ODOO_IMG = 'https://jubo-service-de-mediation-et-consultance-jsmc.odoo.com/web/image/';
+const OWN_PH = { jollof: '27110-fad11567/Jollof%20Rice.jpg', attieke: '27111-3ad0882b/Attiek.jpg', pouletdg: '27112-189dc970/Poulet%20DG.jpg' };
+const RPH = (r, w = 900) => OWN_PH[r.id] ? ODOO_IMG + OWN_PH[r.id] : `https://images.unsplash.com/photo-${r.ph}?w=${w}&q=72&auto=format&fit=crop`;
 const RILL = { African: 'pot', Caribbean: 'spread', Asian: 'pot' };
