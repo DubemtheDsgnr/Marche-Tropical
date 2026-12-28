@@ -241,3 +241,21 @@ html.mt-noscroll, html.mt-noscroll body { overflow: hidden; }
   .mt .rcp3 .rgrid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
   .mt .rcp3 .rgrid > .rcard { scroll-snap-align: start; }
 }
+
+// ---------- live search suggestions ----------
+.mt-hdrow .mt-hsearch { position: relative; }
+.mt-hdrow .mt-suggest { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 1060; background: #fff; border: 1px solid #DCE3DE; border-radius: 12px; box-shadow: 0 12px 32px rgba(16, 32, 24, .16); max-height: 70vh; overflow-y: auto; padding: 6px; text-align: left; }
+.mt-hdrow .mt-suggest[hidden] { display: none; }
+.mt-hdrow .mt-suggest a { text-decoration: none; color: $mt-ink; }
+.mt-hdrow .sg-msg { padding: 10px 12px; color: #5B6660; font-size: 14px; }
+.mt-hdrow .sg-cats { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 6px 8px; border-bottom: 1px solid #EEF1EF; margin-bottom: 4px; }
+.mt-hdrow .sg-cat { padding: 6px 12px; border-radius: 999px; background: $mt-cream; font-size: 13px; font-weight: 600; }
+.mt-hdrow .sg-it { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px; border-radius: 8px; }
+.mt-hdrow .sg-it img { width: 44px; height: 44px; object-fit: contain; border-radius: 6px; background: #F6F7F6; }
+.mt-hdrow .sg-n { font-size: 14px; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mt-hdrow .sg-n .text-primary-emphasis { color: $mt-or !important; font-weight: 700; }
+.mt-hdrow .sg-p { font-weight: 700; font-size: 14px; white-space: nowrap; }
+.mt-hdrow .sg-p s { color: #8A938E; font-weight: 400; }
+.mt-hdrow .sg-all { display: block; text-align: center; padding: 10px; margin-top: 4px; border-top: 1px solid #EEF1EF; color: $mt-or !important; font-weight: 700; font-size: 14px; }
+.mt-hdrow .mt-suggest [aria-selected="true"], .mt-hdrow .sg-it:hover, .mt-hdrow .sg-cat:hover { background: #FFF1E6; }
+@media (max-width: 760px) { .mt-hdrow .mt-suggest { max-height: 60vh; } .mt-hdrow .sg-it { gap: 10px; padding: 7px 6px; } }

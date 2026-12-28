@@ -27,6 +27,11 @@ document.documentElement.classList.add('mt-js');
     add: ['Add', 'Ajouter', 'Hinzufügen'],
     saved: ['Saved for later', 'Enregistré pour plus tard', 'Für später gespeichert'],
     seeSaved: ['See saved', 'Voir', 'Ansehen'],
+    searching: ['Searching…', 'Recherche…', 'Suche…'],
+    searchFail: ['Search is not available right now. Press Search to see results.', 'La recherche est indisponible. Appuyez sur Rechercher.', 'Die Suche ist gerade nicht verfügbar. Drücken Sie Suchen.'],
+    showingFor: ['Showing results for', 'Résultats pour', 'Ergebnisse für'],
+    noResults: ['No products found for', 'Aucun produit pour', 'Keine Produkte für'],
+    seeAll: ['See all {n} results', 'Voir les {n} résultats', 'Alle {n} Ergebnisse ansehen'],
     addedN: ['{n} products added to cart', '{n} produits ajoutés au panier', '{n} Produkte in den Warenkorb gelegt'],
     goCart: ['View cart', 'Voir le panier', 'Zum Warenkorb'],
     soldOut: ['Sorry, this product just sold out.', "Désolés, ce produit vient d'être épuisé.", 'Leider ist dieses Produkt gerade ausverkauft.'],
@@ -243,6 +248,53 @@ document.documentElement.classList.add('mt-js');
     $$('.mt .filters .fbtn').forEach(b => b.addEventListener('click', () => { const f = b.closest('.filters'); const o = !f.classList.contains('open'); f.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); }));
   }
 
-  function init() { if (!$('.mt')) return; fillDelivery(); zoneChecker(); slider(); motion(); tabs(); cart(); steppers(); hearts(); chrome(); }
+  /* ---------- live search suggestions under the header search ---------- */
+  function liveSearch() {
+    const form = $('.mt-hsearch'), q = $('#mtq'); if (!form || !q) return;
+    const box = document.createElement('div'); box.className = 'mt-suggest'; box.id = 'mtSuggest'; box.setAttribute('role', 'listbox'); box.hidden = true;
+    form.appendChild(box);
+    q.setAttribute('role', 'combobox'); q.setAttribute('aria-autocomplete', 'list'); q.setAttribute('aria-controls', 'mtSuggest'); q.setAttribute('aria-expanded', 'false');
+    const cats = $$('#mtscat option').filter(o => o.value !== '/shop').map(o => [o.textContent.trim(), o.value]);
+    let timer = 0, seq = 0, idx = -1;
+    const close = () => { box.hidden = true; q.setAttribute('aria-expanded', 'false'); idx = -1; };
+    const items = () => $$('.mt-suggest [role="option"]');
+    const mark = i => { const it = items(); it.forEach((el, k) => el.setAttribute('aria-selected', String(k === i))); idx = i; if (it[i]) it[i].scrollIntoView({ block: 'nearest' }); };
+    const all = term => `/shop?search=${encodeURIComponent(term)}`;
+    async function run(term) {
+      const my = ++seq;
+      box.hidden = false; q.setAttribute('aria-expanded', 'true');
+      box.innerHTML = `<div class="sg-msg">${T('searching')}</div>`;
+      let r;
+      try { r = await rpc('/website/snippet/autocomplete', { search_type: 'products_only', term, order: 'name asc', limit: 6, max_nb_chars: 120, options: { displayImage: true, displayDescription: false, displayExtraLink: false, displayDetail: true, allowFuzzy: true } }); }
+      catch (e) { if (my === seq) box.innerHTML = `<div class="sg-msg">${T('searchFail')}</div>`; return; }
+      if (my !== seq) return;
+      const low = term.toLowerCase();
+      const cm = cats.filter(c => c[0].toLowerCase().includes(low)).slice(0, 3);
+      const res = (r && r.results) || [];
+      let h = '';
+      if (r && r.fuzzy_search) h += `<div class="sg-msg">${T('showingFor')} <b>${esc2(r.fuzzy_search)}</b></div>`;
+      if (cm.length) h += `<div class="sg-cats">${cm.map(c => `<a role="option" class="sg-cat" href="${c[1]}">${esc2(c[0])}</a>`).join('')}</div>`;
+      h += res.map(x => `<a role="option" class="sg-it" href="${x.website_url}"><img src="${x.image_url}" alt="" width="44" height="44" loading="lazy"><span class="sg-n">${x.name}</span><span class="sg-p">${x.detail_strike ? `<s>${x.detail_strike}</s> ` : ''}${x.detail || ''}</span></a>`).join('');
+      if (!res.length && !cm.length) h += `<div class="sg-msg">${T('noResults')} <b>${esc2(term)}</b></div>`;
+      if (r && r.results_count) h += `<a role="option" class="sg-all" href="${all(term)}">${T('seeAll', { n: r.results_count })}</a>`;
+      box.innerHTML = h; idx = -1;
+    }
+    q.addEventListener('input', () => {
+      clearTimeout(timer); const term = q.value.trim();
+      if (term.length < 2) { seq++; close(); return; }
+      timer = setTimeout(() => run(term), 220);
+    });
+    q.addEventListener('focus', () => { if (q.value.trim().length >= 2 && box.innerHTML) { box.hidden = false; q.setAttribute('aria-expanded', 'true'); } });
+    q.addEventListener('keydown', e => {
+      if (box.hidden) return; const it = items();
+      if (e.key === 'ArrowDown') { e.preventDefault(); mark(Math.min(it.length - 1, idx + 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); mark(Math.max(-1, idx - 1)); }
+      else if (e.key === 'Enter' && idx >= 0 && it[idx]) { e.preventDefault(); location.href = it[idx].href; }
+      else if (e.key === 'Escape') { close(); }
+    });
+    document.addEventListener('click', e => { if (!form.contains(e.target)) close(); });
+  }
+
+  function init() { if (!$('.mt')) return; fillDelivery(); zoneChecker(); slider(); motion(); tabs(); cart(); steppers(); hearts(); chrome(); liveSearch(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
