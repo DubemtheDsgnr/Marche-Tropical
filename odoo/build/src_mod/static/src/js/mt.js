@@ -295,6 +295,15 @@ document.documentElement.classList.add('mt-js');
     document.addEventListener('click', e => { if (!form.contains(e.target)) close(); });
   }
 
-  function init() { if (!$('.mt')) return; fillDelivery(); zoneChecker(); slider(); motion(); tabs(); cart(); steppers(); hearts(); chrome(); liveSearch(); }
+  /* ---------- account menu (sign in, my account, log out) ---------- */
+  function accountMenu() {
+    const btn = $('[data-mt-acct="toggle"]'), menu = $('#mtAcct'); if (!btn || !menu) return;
+    const set = open => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); set(menu.hidden); if (!menu.hidden) { const f = menu.querySelector('a'); if (f) f.focus(); } });
+    document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.acct-wrap')) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+  }
+
+  function init() { if (!$('.mt')) return; fillDelivery(); zoneChecker(); slider(); motion(); tabs(); cart(); steppers(); hearts(); chrome(); liveSearch(); accountMenu(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

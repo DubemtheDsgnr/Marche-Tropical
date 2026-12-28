@@ -217,7 +217,7 @@ html.mt-noscroll, html.mt-noscroll body { overflow: hidden; }
   .mt-hdrow .hd-in { gap: 8px 6px; }
   .mt-hdrow .hd .logo-img { height: 42px; }
   .mt-hdrow .ibtn { padding: 6px 7px; }
-  .mt-hdrow .hd-actions .acct { display: none; }
+  .mt-hdrow .acct-wrap .lbl { display: none; }
   .mt-shop .resbar-in { font-size: 13px; gap: 6px 12px; }
   .mt-shop .sortlbl { font-size: 13px; }
   .mt-shop .results { padding-top: 14px; gap: 14px; }
@@ -295,3 +295,13 @@ html.mt-noscroll, html.mt-noscroll body { overflow: hidden; }
   .mt .mt-newgrid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 8px; }
   .mt .mt-newgrid > * { scroll-snap-align: start; }
 }
+
+// ---------- account menu ----------
+.mt-hdrow .acct-wrap { position: relative; display: inline-flex; }
+.mt-hdrow .acct-wrap .ibtn { background: none; border: 0; cursor: pointer; }
+.mt-hdrow .acct-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 1070; min-width: 210px; background: #fff; border: 1px solid #DCE3DE; border-radius: 12px; box-shadow: 0 12px 32px rgba(16, 32, 24, .16); padding: 6px; }
+.mt-hdrow .acct-menu[hidden] { display: none; }
+.mt-hdrow .acct-menu a { display: block; padding: 10px 12px; border-radius: 8px; color: $mt-ink; text-decoration: none; font-size: 14px; font-weight: 500; }
+.mt-hdrow .acct-menu a:hover, .mt-hdrow .acct-menu a:focus-visible { background: #FFF1E6; }
+.mt-hdrow .acct-who { padding: 8px 12px 10px; font-weight: 700; font-size: 14px; border-bottom: 1px solid #EEF1EF; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+.mt-hdrow .acct-menu .acct-out { color: #B42318; border-top: 1px solid #EEF1EF; margin-top: 4px; border-radius: 0 0 8px 8px; }
