@@ -497,7 +497,7 @@ def main():
     open(f'{OUT}/data/website_data.xml', 'w').write(data)
     manifest = {
         'name': 'Marché Tropical Website',
-        'version': '19.0.1.3.0',
+        'version': '19.0.1.3.1',
         'category': 'Website',
         'summary': 'The Marché Tropical redesign: homepage, recipes, delivery page and brand styling for the shop',
         'author': 'DubemtheDsgnr',
@@ -513,6 +513,8 @@ def main():
         if os.path.exists(os.path.join(HERE, f'{code}.po')):
             shutil.copy(os.path.join(HERE, f'{code}.po'), f'{OUT}/i18n/{code}.po')
     lp = f'{OUT}/views/layout.xml'; lx = open(lp).read(); open(lp, 'w').write(lx.replace('__ASSET_V__', ASSET_V))
+    # the shop's original photos, uploaded in the Odoo editor (778x519); the files in src_mod are fallbacks cut from a screenshot
+    OWN_PHOTO = {'jollof': '/web/image/27110-fad11567/Jollof%20Rice.jpg', 'attieke': '/web/image/27111-3ad0882b/Attiek.jpg', 'pouletdg': '/web/image/27112-189dc970/Poulet%20DG.jpg'}
     # the shop's own dish photos replace the stock photos for these recipes, everywhere they appear
     own = sorted(f[:-4] for f in os.listdir(f'{SRC}/static/img/recipes') if f.endswith('.jpg'))
     os.makedirs(f'{OUT}/static/img/recipes', exist_ok=True)
@@ -521,7 +523,7 @@ def main():
         shutil.copy(f'{SRC}/static/img/recipes/{rid}.jpg', f'{OUT}/static/img/recipes/{rid}.jpg')
     for fn in os.listdir(f'{OUT}/views'):
         fp = f'{OUT}/views/{fn}'; x = open(fp).read()
-        x = re.sub(r'https://images\.unsplash\.com/photo-([0-9a-f-]+)\?[^"\s]*', lambda m: f'{STATIC}/img/recipes/{phmap[m.group(1)]}.jpg?v={ASSET_V}' if m.group(1) in phmap else m.group(0), x)
+        x = re.sub(r'https://images\.unsplash\.com/photo-([0-9a-f-]+)\?[^"\s]*', lambda m: OWN_PHOTO.get(phmap[m.group(1)], f'{STATIC}/img/recipes/{phmap[m.group(1)]}.jpg?v={ASSET_V}') if m.group(1) in phmap else m.group(0), x)
         open(fp, 'w').write(x)
     print('pages', len(pages), 'imgs', len(written_imgs))
 
