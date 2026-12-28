@@ -344,3 +344,8 @@ html.mt-noscroll, html.mt-noscroll body { overflow: hidden; }
   .mt-footer .ftx-col > a { padding: 6px 0; }
   .mt-footer .ftx-bottom-in { flex-direction: column; align-items: flex-start; }
 }
+// Odoo's own copyright strip under the footer: black like the footer, keep only the cookie policy link
+.o_footer_copyright { background: #000 !important; color: #fff !important; border-top: 1px solid rgba(255, 255, 255, .15); padding-top: 4px !important; padding-bottom: 10px !important; }
+.o_footer_copyright .o_footer_copyright_name, .o_footer_copyright .js_language_selector, .o_footer_copyright .o_language_selector { display: none !important; }
+.o_footer_copyright a, .o_footer_copyright span, .o_footer_copyright div { color: #fff !important; }
+.o_footer_copyright a { font-size: 13px; }
