@@ -1,0 +1,25 @@
+<!-- Backup taken 28 Dec 2026 before reset. Website specific copy (website 1) of website_sale.address_list, created 13 May 2025 on Odoo 18.
+     It broke /shop/checkout on Odoo 19 ("cannot be located in parent view"). Its content was Odoo 18's standard template, no custom changes. -->
+<t t-name="website_sale.address_list">
+        <div t-att-class="('all_billing' if is_invoice else 'all_delivery')                           + ' row row-cols-md-2 row-cols-lg-3 g-3 flex-nowrap flex-md-wrap'">
+            <div t-foreach="addresses" t-as="addr" class="one_kanban col-md">
+                <t t-call="website_sale.address_card">
+                    <t t-set="contact" t-value="addr"/>
+                    <t t-set="selected" t-value="addr == selected_address"/>
+                </t>
+            </div>
+            <div t-if="is_invoice or not order.website_id.is_public_user()" class="one_kanban col-md">
+                <!-- We don't allow public users to have multiple delivery addresses. -->
+                <t t-if="is_invoice">
+                    <t t-set="new_address_href" t-valuef="/shop/address?address_type=billing"/>
+                </t>
+                <t t-else="">
+                    <t t-set="new_address_href" t-valuef="/shop/address?address_type=delivery&amp;use_delivery_as_billing={{use_delivery_as_billing}}"/>
+                </t>
+                <a role="button" t-att-href="new_address_href" t-att-data-address-type="is_invoice and 'billing' or 'delivery'" class="o_wsale_add_address d-flex align-items-center justify-content-center h-100 px-4 border rounded mx-auto no-decoration" href="/shop/address?address_type=billing">
+                    <i class="fa fa-plus me-md-2"/>
+                    <span class="d-none d-md-inline">Add address</span>
+                </a>
+            </div>
+        </div>
+    </t>
