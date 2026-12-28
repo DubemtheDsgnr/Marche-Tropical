@@ -271,3 +271,15 @@ html.mt-noscroll, html.mt-noscroll body { overflow: hidden; }
 .mt .mt-notice p b { color: #FFD166; }
 .mt .mt-notice .mt-notice-s { margin-top: 6px; font-size: 13px; color: #CFE3D4; }
 @media (max-width: 760px) { .mt .mt-notice { padding: 12px 14px; gap: 10px; } .mt .mt-notice-ico { width: 32px; height: 32px; } .mt .mt-notice p { font-size: 13px; } .mt .mt-notice .mt-notice-s { font-size: 12px; } }
+
+// notice banner runs the full width of the page; its text lines up with the page content
+.mt .mt-notice-wrap { max-width: none; width: 100%; margin: 0; padding: 0; }
+.mt .mt-notice { border-radius: 0; box-shadow: none; padding-top: 16px; padding-bottom: 16px;
+  padding-left: #{"max(16px, calc((100% - 1320px) / 2 + 24px))"}; padding-right: #{"max(16px, calc((100% - 1320px) / 2 + 24px))"}; }
+.mt .mt-notice .mt-notice-txt { max-width: 1100px; }
+
+// department bar: links spread evenly from All departments to Recipes on wide screens
+@media (min-width: 1100px) {
+  .mt-catnav .catnav-in { justify-content: space-between; gap: 8px; }
+  .mt-catnav .catnav-in > .vr { display: none; }
+}
