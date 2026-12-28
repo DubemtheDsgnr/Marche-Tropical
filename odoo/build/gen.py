@@ -441,7 +441,7 @@ def main():
 </template>
 <template id="mt_footer" inherit_id="website.layout" name="Marché Tropical: footer" priority="99">
   <xpath expr="//div[@id='footer']" position="replace">
-    <div id="footer" class="mt mt-footer" t-if="not no_footer">{to_xml(build_footer())}</div>
+    <div id="footer" class="mt mt-footer" t-if="not no_footer">{open(os.path.join(HERE, 'src_mod', 'content', 'footer.xml')).read()}</div>
   </xpath>
 </template>
 </odoo>
@@ -501,7 +501,7 @@ def main():
     open(f'{OUT}/data/website_data.xml', 'w').write(data)
     manifest = {
         'name': 'Marché Tropical Website',
-        'version': '19.0.1.4.5',
+        'version': '19.0.1.5.0',
         'category': 'Website',
         'summary': 'The Marché Tropical redesign: homepage, recipes, delivery page and brand styling for the shop',
         'author': 'DubemtheDsgnr',

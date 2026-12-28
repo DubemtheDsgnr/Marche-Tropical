@@ -305,3 +305,42 @@ html.mt-noscroll, html.mt-noscroll body { overflow: hidden; }
 .mt-hdrow .acct-menu a:hover, .mt-hdrow .acct-menu a:focus-visible { background: #FFF1E6; }
 .mt-hdrow .acct-who { padding: 8px 12px 10px; font-weight: 700; font-size: 14px; border-bottom: 1px solid #EEF1EF; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
 .mt-hdrow .acct-menu .acct-out { color: #B42318; border-top: 1px solid #EEF1EF; margin-top: 4px; border-radius: 0 0 8px 8px; }
+
+// ---------- footer: black with white text, detailed ----------
+.mt-footer { background: #000 !important; }
+.mt-footer .ftx { background: #000; color: #fff; padding-top: 56px; font-size: 14px; line-height: 1.6; }
+.mt-footer .ftx a, .mt-footer .ftx p, .mt-footer .ftx address, .mt-footer .ftx dt, .mt-footer .ftx dd, .mt-footer .ftx li { color: #fff !important; }
+.mt-footer .ftx a { text-decoration: none; }
+.mt-footer .ftx a:hover, .mt-footer .ftx a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.mt-footer .ftx-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 40px 32px; padding-bottom: 44px; }
+.mt-footer .ftx h4 { color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 14px; }
+.mt-footer .ftx .ftx-h2 { margin-top: 22px; }
+.mt-footer .ftx-col > a { display: block; padding: 4px 0; }
+.mt-footer .ftx-logo { display: inline-block; background: #fff; border-radius: 12px; padding: 6px 12px; margin-bottom: 16px; }
+.mt-footer .ftx-logo img { height: 54px; width: auto; aspect-ratio: 3 / 1; object-fit: cover; object-position: 50% 50%; display: block; }
+.mt-footer .ftx-brand p { margin: 0 0 16px; max-width: 34ch; }
+.mt-footer .ftx-badges { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.mt-footer .ftx-badges li { border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; }
+.mt-footer .ftx address { font-style: normal; margin: 0 0 6px; }
+.mt-footer .ftx-k { margin: 12px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.mt-footer .ftx-line { display: inline-block; padding: 2px 0; }
+.mt-footer .ftx-hours { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; }
+.mt-footer .ftx-hours dt { font-weight: 500; }
+.mt-footer .ftx-hours dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.mt-footer .ftx-p { margin: 0 0 6px; }
+.mt-footer .ftx-bottom { border-top: 1px solid rgba(255, 255, 255, .25); }
+.mt-footer .ftx-bottom-in { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 22px; }
+.mt-footer .ftx-bottom p { margin: 0; font-size: 13px; }
+.mt-footer .ftx-bottom-r { display: flex; align-items: center; gap: 18px; }
+.mt-footer .ftx-lang { display: inline-flex; gap: 4px; }
+.mt-footer .ftx-lang a { border: 1px solid rgba(255, 255, 255, .45); border-radius: 6px; padding: 3px 9px; font-size: 12px; font-weight: 700; }
+.mt-footer .ftx-lang a[aria-current="true"] { background: #fff; color: #000 !important; }
+.mt-footer .ftx-top-link { font-weight: 700; white-space: nowrap; }
+@media (max-width: 1100px) { .mt-footer .ftx-top { grid-template-columns: 1fr 1fr 1fr; } .mt-footer .ftx-brand { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  .mt-footer .ftx { padding-top: 40px; }
+  .mt-footer .ftx-top { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .mt-footer .ftx-col:nth-child(2), .mt-footer .ftx-col:nth-child(3) { grid-column: 1 / -1; }
+  .mt-footer .ftx-col > a { padding: 6px 0; }
+  .mt-footer .ftx-bottom-in { flex-direction: column; align-items: flex-start; }
+}
