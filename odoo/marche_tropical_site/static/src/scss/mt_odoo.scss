@@ -283,3 +283,15 @@ html.mt-noscroll, html.mt-noscroll body { overflow: hidden; }
   .mt-catnav .catnav-in { justify-content: space-between; gap: 8px; }
   .mt-catnav .catnav-in > .vr { display: none; }
 }
+
+// ---------- homepage: New in store (newest published products, filled live by Odoo) ----------
+.mt .mt-newin { padding-top: 40px; padding-bottom: 16px; }
+.mt .mt-newin .nw-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.mt .mt-newin h2 { margin: 4px 0 0; }
+.mt .mt-newin .nw-all { color: $mt-or; font-weight: 700; text-decoration: none; }
+.mt .mt-newgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; grid-auto-flow: row; overflow: visible; }
+@media (max-width: 760px) {
+  .mt .mt-newin { padding-top: 28px; }
+  .mt .mt-newgrid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 8px; }
+  .mt .mt-newgrid > * { scroll-snap-align: start; }
+}
