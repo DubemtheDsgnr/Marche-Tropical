@@ -306,46 +306,52 @@ html.mt-noscroll, html.mt-noscroll body { overflow: hidden; }
 .mt-hdrow .acct-who { padding: 8px 12px 10px; font-weight: 700; font-size: 14px; border-bottom: 1px solid #EEF1EF; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
 .mt-hdrow .acct-menu .acct-out { color: #B42318; border-top: 1px solid #EEF1EF; margin-top: 4px; border-radius: 0 0 8px 8px; }
 
-// ---------- footer: black with white text, detailed ----------
+// ---------- footer: black with white text, five aligned columns ----------
 .mt-footer { background: #000 !important; }
-.mt-footer .ftx { background: #000; color: #fff; padding-top: 56px; font-size: 14px; line-height: 1.6; }
+.mt-footer .ftx { background: #000; color: #fff; padding-top: 56px; font-size: 14px; line-height: 1.5; }
 .mt-footer .ftx a, .mt-footer .ftx p, .mt-footer .ftx address, .mt-footer .ftx dt, .mt-footer .ftx dd, .mt-footer .ftx li { color: #fff !important; }
 .mt-footer .ftx a { text-decoration: none; }
 .mt-footer .ftx a:hover, .mt-footer .ftx a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-.mt-footer .ftx-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 40px 32px; padding-bottom: 44px; }
-.mt-footer .ftx h4 { color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 14px; }
-.mt-footer .ftx .ftx-h2 { margin-top: 22px; }
-.mt-footer .ftx-col > a { display: block; padding: 4px 0; }
-.mt-footer .ftx-logo { display: inline-block; background: #fff; border-radius: 12px; padding: 6px 12px; margin-bottom: 16px; }
-.mt-footer .ftx-logo img { height: 54px; width: auto; aspect-ratio: 3 / 1; object-fit: cover; object-position: 50% 50%; display: block; }
-.mt-footer .ftx-brand p { margin: 0 0 16px; max-width: 34ch; }
-.mt-footer .ftx-badges { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.mt-footer .ftx-badges li { border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; }
-.mt-footer .ftx address { font-style: normal; margin: 0 0 6px; }
-.mt-footer .ftx-k { margin: 12px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
-.mt-footer .ftx-line { display: inline-block; padding: 2px 0; }
-.mt-footer .ftx-hours { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; }
-.mt-footer .ftx-hours dt { font-weight: 500; }
-.mt-footer .ftx-hours dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-.mt-footer .ftx-p { margin: 0 0 6px; }
-.mt-footer .ftx-bottom { border-top: 1px solid rgba(255, 255, 255, .25); }
-.mt-footer .ftx-bottom-in { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 22px; }
-.mt-footer .ftx-bottom p { margin: 0; font-size: 13px; }
-.mt-footer .ftx-bottom-r { display: flex; align-items: center; gap: 18px; }
+.mt-footer .ftx-top { display: grid; grid-template-columns: 1.25fr 1fr 1.15fr .8fr .9fr; column-gap: 40px; row-gap: 36px; align-items: start; padding-bottom: 48px; }
+.mt-footer .ftx h4 { color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; line-height: 16px; margin: 0 0 16px; }
+.mt-footer .ftx .ftx-h2 { margin-top: 28px; }
+.mt-footer .ftx-col > a { display: block; line-height: 20px; padding: 5px 0; }
+.mt-footer .ftx-col > a:first-of-type { padding-top: 0; }
+.mt-footer .ftx-more { display: inline-block !important; margin-top: 10px; font-weight: 700; }
+.mt-footer .ftx-logo { display: inline-block; background: #fff; border-radius: 10px; padding: 4px 10px; margin: -6px 0 16px; line-height: 0; }
+.mt-footer .ftx-logo img { height: 40px; width: auto; aspect-ratio: 3 / 1; object-fit: cover; object-position: 50% 50%; display: block; }
+.mt-footer .ftx-brand p { margin: 0 0 16px; max-width: 32ch; line-height: 1.6; }
+.mt-footer .ftx-badges { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.mt-footer .ftx-badges li { border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; line-height: 18px; }
+.mt-footer .ftx address { font-style: normal; margin: 0; line-height: 1.6; }
+.mt-footer .ftx-tbl { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 18px; row-gap: 6px; margin: 0; }
+.mt-footer .ftx-tbl dt { font-weight: 400; opacity: .8; white-space: nowrap; }
+.mt-footer .ftx-tbl dd { margin: 0; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mt-footer .ftx-bottom { border-top: 1px solid rgba(255, 255, 255, .2); }
+.mt-footer .ftx-bottom-in { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 8px; }
+.mt-footer .ftx-bottom p { margin: 0; font-size: 13px; opacity: .85; }
+.mt-footer .ftx-bottom-r { display: flex; align-items: center; gap: 16px; }
 .mt-footer .ftx-lang { display: inline-flex; gap: 4px; }
-.mt-footer .ftx-lang a { border: 1px solid rgba(255, 255, 255, .45); border-radius: 6px; padding: 3px 9px; font-size: 12px; font-weight: 700; }
+.mt-footer .ftx-lang a { border: 1px solid rgba(255, 255, 255, .45); border-radius: 6px; padding: 2px 9px; font-size: 12px; font-weight: 700; line-height: 20px; }
 .mt-footer .ftx-lang a[aria-current="true"] { background: #fff; color: #000 !important; }
-.mt-footer .ftx-top-link { font-weight: 700; white-space: nowrap; }
-@media (max-width: 1100px) { .mt-footer .ftx-top { grid-template-columns: 1fr 1fr 1fr; } .mt-footer .ftx-brand { grid-column: 1 / -1; } }
+.mt-footer .ftx-top-link { font-weight: 700; font-size: 13px; white-space: nowrap; }
+@media (max-width: 1200px) { .mt-footer .ftx-top { grid-template-columns: 1fr 1fr 1fr; } .mt-footer .ftx-brand { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 28px; align-items: start; } .mt-footer .ftx-brand .ftx-badges { flex-direction: row; flex-wrap: wrap; grid-column: 2; } .mt-footer .ftx-brand p { grid-column: 2; max-width: 60ch; } .mt-footer .ftx-logo { grid-row: 1 / span 2; margin-top: 0; } }
 @media (max-width: 760px) {
   .mt-footer .ftx { padding-top: 40px; }
-  .mt-footer .ftx-top { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .mt-footer .ftx-top { grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 32px; }
+  .mt-footer .ftx-brand { display: block; }
+  .mt-footer .ftx-brand .ftx-badges { flex-direction: row; flex-wrap: wrap; }
   .mt-footer .ftx-col:nth-child(2), .mt-footer .ftx-col:nth-child(3) { grid-column: 1 / -1; }
-  .mt-footer .ftx-col > a { padding: 6px 0; }
+  .mt-footer .ftx-col > a { padding: 7px 0; }
   .mt-footer .ftx-bottom-in { flex-direction: column; align-items: flex-start; }
 }
-// Odoo's own copyright strip under the footer: black like the footer, keep only the cookie policy link
-.o_footer_copyright { background: #000 !important; color: #fff !important; border-top: 1px solid rgba(255, 255, 255, .15); padding-top: 4px !important; padding-bottom: 10px !important; }
+
+// Odoo's own strip under the footer (cookie policy, powered by): same width and line as the footer bottom bar
+.o_footer_copyright { background: #000 !important; color: #fff !important; border-top: 0 !important; padding: 0 0 18px !important; }
+.o_footer_copyright > .container, .o_footer_copyright > .container-fluid { max-width: 1320px; padding-left: 24px; padding-right: 24px; }
+.o_footer_copyright .row { align-items: center; margin: 0; }
+.o_footer_copyright .row > * { padding-left: 0; padding-right: 0; }
 .o_footer_copyright .o_footer_copyright_name, .o_footer_copyright .js_language_selector, .o_footer_copyright .o_language_selector { display: none !important; }
-.o_footer_copyright a, .o_footer_copyright span, .o_footer_copyright div { color: #fff !important; }
-.o_footer_copyright a { font-size: 13px; }
+.o_footer_copyright, .o_footer_copyright a, .o_footer_copyright span, .o_footer_copyright div { color: rgba(255, 255, 255, .75) !important; font-size: 13px; }
+.o_footer_copyright .o_brand_promotion { text-align: right; }
+@media (max-width: 760px) { .o_footer_copyright > .container { padding-left: 16px; padding-right: 16px; } .o_footer_copyright .o_brand_promotion { text-align: left; margin-top: 6px; } }

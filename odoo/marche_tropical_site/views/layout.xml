@@ -5,8 +5,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap"/>
-    <link rel="stylesheet" href="/marche_tropical_site/static/src/css/mt.css?v=e2c12a62d8"/>
-    <script src="/marche_tropical_site/static/src/js/mt.js?v=e2c12a62d8" defer="defer"></script>
+    <link rel="stylesheet" href="/marche_tropical_site/static/src/css/mt.css?v=5ada2302bf"/>
+    <script src="/marche_tropical_site/static/src/js/mt.js?v=5ada2302bf" defer="defer"></script>
   </xpath>
 </template>
 <template id="mt_util" inherit_id="website.layout" name="Marché Tropical: delivery bar and departments" priority="90">
@@ -71,10 +71,10 @@
 <template id="mt_footer" inherit_id="website.layout" name="Marché Tropical: footer" priority="99">
   <xpath expr="//div[@id='footer']" position="replace">
     <div id="footer" class="mt mt-footer" t-if="not no_footer"><footer class="ftx">
-<t t-set="mt_fcats" t-value="request.env['product.public.category'].search([('parent_id', '=', False), ('website_id', 'in', [False, website.id])], limit=12)"/>
+<t t-set="mt_fcats" t-value="request.env['product.public.category'].search([('parent_id', '=', False), ('website_id', 'in', [False, website.id])], limit=6)"/>
 <div class="wrap ftx-top">
 <div class="ftx-brand">
-<a class="ftx-logo" href="/" aria-label="Marché Tropical home"><img src="/web/image/website/1/logo" alt="Marché Tropical" width="180" height="60"/></a>
+<a class="ftx-logo" href="/" aria-label="Marché Tropical home"><img src="/web/image/website/1/logo" alt="Marché Tropical" width="150" height="50"/></a>
 <p>African, Caribbean and Asian groceries from our shop in Remich, delivered across Luxembourg and to Perl and Sierck les Bains.</p>
 <ul class="ftx-badges">
 <li>Pay on delivery</li>
@@ -84,35 +84,38 @@
 </div>
 <div class="ftx-col">
 <h4>Visit us</h4>
-<address>39 Rue Enz<br/>5532 Remich, Luxembourg</address>
-<a class="ftx-line" href="https://www.google.com/maps/search/?api=1&amp;query=39+Rue+Enz+5532+Remich+Luxembourg" target="_blank" rel="noopener">Get directions</a>
-<p class="ftx-k">Shop</p><a class="ftx-line" href="tel:+35226774251">+352 26 77 42 51</a>
-<p class="ftx-k">Mobile</p><a class="ftx-line" href="tel:+352621751400">+352 621 75 14 00</a>
-<p class="ftx-k">Email</p><a class="ftx-line" href="mailto:info@marchetropical.lu">info@marchetropical.lu</a>
+<address>39 Rue Enz, 5532 Remich<br/>Luxembourg</address>
+<a class="ftx-more" href="https://www.google.com/maps/search/?api=1&amp;query=39+Rue+Enz+5532+Remich+Luxembourg" target="_blank" rel="noopener">Get directions →</a>
+<h4 class="ftx-h2">Contact</h4>
+<dl class="ftx-tbl">
+<dt>Shop</dt><dd><a href="tel:+35226774251">+352 26 77 42 51</a></dd>
+<dt>Mobile</dt><dd><a href="tel:+352621751400">+352 621 75 14 00</a></dd>
+<dt>Email</dt><dd><a href="mailto:info@marchetropical.lu">info@marchetropical.lu</a></dd>
+</dl>
 </div>
 <div class="ftx-col">
 <h4>Opening hours</h4>
-<dl class="ftx-hours">
-<dt>Monday</dt><dd>14:00 to 19:00</dd>
-<dt>Tuesday</dt><dd>14:00 to 19:00</dd>
-<dt>Wednesday</dt><dd>10:00 to 19:00</dd>
-<dt>Thursday</dt><dd>10:00 to 19:00</dd>
-<dt>Friday</dt><dd>10:00 to 19:00</dd>
-<dt>Saturday</dt><dd>10:00 to 19:00</dd>
+<dl class="ftx-tbl">
+<dt>Monday and Tuesday</dt><dd>14:00 to 19:00</dd>
+<dt>Wednesday to Saturday</dt><dd>10:00 to 19:00</dd>
 <dt>Sunday</dt><dd>Closed</dd>
 </dl>
 <h4 class="ftx-h2">Delivery</h4>
-<p class="ftx-p">Monday to Friday 20:00 to 22:00<br/>Saturday 11:00 to 20:00<br/>No delivery on Sunday</p>
-<a class="ftx-line" href="/delivery-conditions">Zones and fees</a>
+<dl class="ftx-tbl">
+<dt>Monday to Friday</dt><dd>20:00 to 22:00</dd>
+<dt>Saturday</dt><dd>11:00 to 20:00</dd>
+<dt>Sunday</dt><dd>No delivery</dd>
+</dl>
+<a class="ftx-more" href="/delivery-conditions">Zones and fees →</a>
 </div>
-<div class="ftx-col">
+<nav class="ftx-col" aria-label="Shop">
 <h4>Shop</h4>
 <a href="/shop">All products</a>
 <a href="/shop?order=publish_date+desc">New in store</a>
 <t t-foreach="mt_fcats" t-as="c"><a t-att-href="'/shop/category/%s' % request.env['ir.http']._slug(c)" t-out="c.name"/></t>
 <a href="/recipes">Recipes</a>
-</div>
-<div class="ftx-col">
+</nav>
+<nav class="ftx-col" aria-label="Help">
 <h4>Help</h4>
 <t t-if="request.env.user._is_public()"><a href="/web/login?redirect=/my">Sign in</a></t>
 <t t-else=""><a href="/my">My account</a><a href="/my/orders">My orders</a></t>
@@ -124,10 +127,10 @@
 <a href="/terms-conditions">Terms of sale</a>
 <a href="/legal-information">Legal information</a>
 <a href="/our-store">About our store</a>
-</div>
+</nav>
 </div>
 <div class="ftx-bottom"><div class="wrap ftx-bottom-in">
-<p>© <t t-out="datetime.date.today().year"/> Marché Tropical, a branch of Jubo Services, Médiation et Consultance Group (JSMCG) S.à r.l.-S. · LBR B255694 · VAT LU33134082 · Prices include VAT</p>
+<p>© <t t-out="datetime.date.today().year"/> Marché Tropical, a branch of Jubo Services, Médiation et Consultance Group (JSMCG) S.à r.l.-S. · LBR B255694 · VAT LU33134082</p>
 <div class="ftx-bottom-r">
 <t t-if="len(frontend_languages) &gt; 1"><span class="ftx-lang"><t t-foreach="frontend_languages.values()" t-as="lg"><a class="js_change_lang" t-att-href="url_localized(lang_code=lg.code, prefetch_langs=True, force_default_lang=True)" t-att-data-url_code="lg.url_code" t-att-aria-current="'true' if lg.code == lang else None" t-out="lg.url_code.split('_')[0].upper()"/></t></span></t>
 <a class="ftx-top-link" href="#top">Back to top ↑</a>
